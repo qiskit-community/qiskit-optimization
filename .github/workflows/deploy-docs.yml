@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   docs_publish:
-    if: ${{ startsWith(github.ref, 'refs/heads/stable') && contains('["t-imamichi","mtreinish","stefan-woerner","woodsp-ibm","dthuerck","Sofranac-Boro"]', github.actor) }}
+    if: ${{ startsWith(github.ref, 'refs/heads/stable') && contains('["t-imamichi","mtreinish","stefan-woerner","woodsp-ibm","dthuerck","Sofranac-Boro","1ucian0"]', github.actor) }}
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
