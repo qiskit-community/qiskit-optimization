@@ -465,7 +465,7 @@
 <span class="c1"># copyright notice, and modified files need to carry a notice indicating</span>
 <span class="c1"># that they have been altered from the originals.</span>
 
-<span class="sd">&quot;&quot;&quot;Quadratic expression interface.&quot;&quot;&quot;</span>
+<span class="sd">"""Quadratic expression interface."""</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">defaultdict</span>
@@ -484,7 +484,7 @@
 <div class="viewcode-block" id="QuadraticExpression">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.problems.QuadraticExpression.html#qiskit_optimization.problems.QuadraticExpression">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">QuadraticExpression</span><span class="p">(</span><span class="n">QuadraticProgramElement</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Representation of a quadratic expression by its coefficients.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Representation of a quadratic expression by its coefficients."""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -493,7 +493,7 @@
             <span class="n">ndarray</span> <span class="o">|</span> <span class="n">spmatrix</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]]</span> <span class="o">|</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span><span class="p">],</span> <span class="nb">float</span><span class="p">]</span>
         <span class="p">),</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Creates a new quadratic expression.</span>
+<span class="w">        </span><span class="sd">"""Creates a new quadratic expression.</span>
 
 <span class="sd">        The quadratic expression can be defined via an array, a list, a sparse matrix, or a</span>
 <span class="sd">        dictionary that uses variable names or indices as keys and stores the values internally as a</span>
@@ -504,19 +504,19 @@
 <span class="sd">            quadratic_program: The parent QuadraticProgram.</span>
 <span class="sd">            coefficients: The (sparse) representation of the coefficients.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">quadratic_program</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">coefficients</span> <span class="o">=</span> <span class="n">coefficients</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__getitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the coefficient where i, j can be a variable names or indices.</span>
+<span class="w">        </span><span class="sd">"""Returns the coefficient where i, j can be a variable names or indices.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            key: The tuple of indices or names of the variables corresponding to the coefficient.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            The coefficient corresponding to the addressed variables.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="o">=</span> <span class="n">key</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
             <span class="n">i</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">quadratic_program</span><span class="o">.</span><span class="n">variables_index</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
@@ -525,12 +525,12 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">coefficients</span><span class="p">[</span><span class="nb">min</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">),</span> <span class="nb">max</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">)]</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__setitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span><span class="p">],</span> <span class="n">value</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Sets the coefficient where i, j can be a variable names or indices.</span>
+<span class="w">        </span><span class="sd">"""Sets the coefficient where i, j can be a variable names or indices.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            key: The tuple of indices or names of the variables corresponding to the coefficient.</span>
 <span class="sd">            value: The coefficient corresponding to the addressed variables.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="o">=</span> <span class="n">key</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
             <span class="n">i</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">quadratic_program</span><span class="o">.</span><span class="n">variables_index</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
@@ -544,7 +544,7 @@
             <span class="n">ndarray</span> <span class="o">|</span> <span class="n">spmatrix</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]]</span> <span class="o">|</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span><span class="p">],</span> <span class="nb">float</span><span class="p">]</span>
         <span class="p">),</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">dok_matrix</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Maps given coefficients to a dok_matrix.</span>
+<span class="w">        </span><span class="sd">"""Maps given coefficients to a dok_matrix.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            coefficients: The coefficients to be mapped.</span>
@@ -554,7 +554,7 @@
 
 <span class="sd">        Raises:</span>
 <span class="sd">            QiskitOptimizationError: if coefficients are given in unsupported format.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">coefficients</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="n">ndarray</span><span class="p">,</span> <span class="n">spmatrix</span><span class="p">)):</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_triangle_matrix</span><span class="p">(</span><span class="n">dok_matrix</span><span class="p">(</span><span class="n">coefficients</span><span class="p">))</span>
         <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">coefficients</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
@@ -577,27 +577,27 @@
                 <span class="n">ret</span> <span class="o">=</span> <span class="n">dok_matrix</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span>
             <span class="k">return</span> <span class="n">ret</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unsupported format for coefficients: </span><span class="si">{</span><span class="n">coefficients</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported format for coefficients: </span><span class="si">{</span><span class="n">coefficients</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_triangle_matrix</span><span class="p">(</span><span class="n">mat</span><span class="p">:</span> <span class="n">dok_matrix</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">dok_matrix</span><span class="p">:</span>
-        <span class="n">lower</span> <span class="o">=</span> <span class="n">tril</span><span class="p">(</span><span class="n">mat</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">&quot;dok&quot;</span><span class="p">)</span>
+        <span class="n">lower</span> <span class="o">=</span> <span class="n">tril</span><span class="p">(</span><span class="n">mat</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"dok"</span><span class="p">)</span>
         <span class="c1"># `todok` is necessary because subtraction results in other format</span>
         <span class="k">return</span> <span class="p">(</span><span class="n">mat</span> <span class="o">+</span> <span class="n">lower</span><span class="o">.</span><span class="n">transpose</span><span class="p">()</span> <span class="o">-</span> <span class="n">lower</span><span class="p">)</span><span class="o">.</span><span class="n">todok</span><span class="p">()</span>
 
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_symmetric_matrix</span><span class="p">(</span><span class="n">mat</span><span class="p">:</span> <span class="n">dok_matrix</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">dok_matrix</span><span class="p">:</span>
-        <span class="n">upper</span> <span class="o">=</span> <span class="n">triu</span><span class="p">(</span><span class="n">mat</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">&quot;dok&quot;</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
+        <span class="n">upper</span> <span class="o">=</span> <span class="n">triu</span><span class="p">(</span><span class="n">mat</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"dok"</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
         <span class="c1"># `todok` is necessary because subtraction results in other format</span>
         <span class="k">return</span> <span class="p">(</span><span class="n">mat</span> <span class="o">+</span> <span class="n">upper</span><span class="o">.</span><span class="n">transpose</span><span class="p">()</span> <span class="o">-</span> <span class="n">upper</span><span class="p">)</span><span class="o">.</span><span class="n">todok</span><span class="p">()</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">coefficients</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">dok_matrix</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the coefficients of the quadratic expression.</span>
+<span class="w">        </span><span class="sd">"""Returns the coefficients of the quadratic expression.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            The coefficients of the quadratic expression.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_coefficients</span>
 
     <span class="nd">@coefficients</span><span class="o">.</span><span class="n">setter</span>
@@ -607,24 +607,24 @@
             <span class="n">ndarray</span> <span class="o">|</span> <span class="n">spmatrix</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]]</span> <span class="o">|</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span><span class="p">],</span> <span class="nb">float</span><span class="p">]</span>
         <span class="p">),</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Sets the coefficients of the quadratic expression.</span>
+<span class="w">        </span><span class="sd">"""Sets the coefficients of the quadratic expression.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            coefficients: The coefficients of the quadratic expression.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_coefficients</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_coeffs_to_dok_matrix</span><span class="p">(</span><span class="n">coefficients</span><span class="p">)</span>
 
 <div class="viewcode-block" id="QuadraticExpression.to_array">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.problems.QuadraticExpression.html#qiskit_optimization.problems.QuadraticExpression.to_array">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">to_array</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">symmetric</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the coefficients of the quadratic expression as array.</span>
+<span class="w">        </span><span class="sd">"""Returns the coefficients of the quadratic expression as array.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            symmetric: Determines whether the output is in a symmetric form or not.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            An array with the coefficients corresponding to the quadratic expression.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">coeffs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_symmetric_matrix</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_coefficients</span><span class="p">)</span> <span class="k">if</span> <span class="n">symmetric</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">_coefficients</span>
         <span class="k">return</span> <span class="n">coeffs</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span></div>
 
@@ -634,7 +634,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">to_dict</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">symmetric</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">use_name</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="nb">float</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the coefficients of the quadratic expression as dictionary, either using tuples</span>
+<span class="w">        </span><span class="sd">"""Returns the coefficients of the quadratic expression as dictionary, either using tuples</span>
 <span class="sd">        of variable names or indices as keys.</span>
 
 <span class="sd">        Args:</span>
@@ -643,7 +643,7 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            An dictionary with the coefficients corresponding to the quadratic expression.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">coeffs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_symmetric_matrix</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_coefficients</span><span class="p">)</span> <span class="k">if</span> <span class="n">symmetric</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">_coefficients</span>
         <span class="k">if</span> <span class="n">use_name</span><span class="p">:</span>
             <span class="k">return</span> <span class="p">{</span>
@@ -660,14 +660,14 @@
 <div class="viewcode-block" id="QuadraticExpression.evaluate">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.problems.QuadraticExpression.html#qiskit_optimization.problems.QuadraticExpression.evaluate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">evaluate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">ndarray</span> <span class="o">|</span> <span class="nb">list</span> <span class="o">|</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Evaluate the quadratic expression for given variables: x * Q * x.</span>
+<span class="w">        </span><span class="sd">"""Evaluate the quadratic expression for given variables: x * Q * x.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            x: The values of the variables to be evaluated.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            The value of the quadratic expression given the variable values.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cast_as_array</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
 
         <span class="c1"># compute x * Q * x for the quadratic expression</span>
@@ -680,17 +680,17 @@
 <div class="viewcode-block" id="QuadraticExpression.evaluate_gradient">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.problems.QuadraticExpression.html#qiskit_optimization.problems.QuadraticExpression.evaluate_gradient">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">evaluate_gradient</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">ndarray</span> <span class="o">|</span> <span class="nb">list</span> <span class="o">|</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Evaluate the gradient of the quadratic expression for given variables.</span>
+<span class="w">        </span><span class="sd">"""Evaluate the gradient of the quadratic expression for given variables.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            x: The values of the variables to be evaluated.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            The value of the gradient quadratic expression given the variable values.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cast_as_array</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
 
-        <span class="c1"># compute (Q&#39; + Q) * x for the quadratic expression</span>
+        <span class="c1"># compute (Q' + Q) * x for the quadratic expression</span>
         <span class="n">val</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">coefficients</span><span class="o">.</span><span class="n">transpose</span><span class="p">()</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">coefficients</span><span class="p">)</span> <span class="o">@</span> <span class="n">x</span>
 
         <span class="c1"># return the result</span>
@@ -698,7 +698,7 @@
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_cast_as_array</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">ndarray</span> <span class="o">|</span> <span class="nb">list</span> <span class="o">|</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">dok_matrix</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Converts input to an array if it is a dictionary or list.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Converts input to an array if it is a dictionary or list."""</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
             <span class="n">x_aux</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">quadratic_program</span><span class="o">.</span><span class="n">get_num_vars</span><span class="p">())</span>
             <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">x</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
@@ -712,25 +712,25 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">bounds</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ExpressionBounds</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the lower bound and the upper bound of the quadratic expression</span>
+<span class="w">        </span><span class="sd">"""Returns the lower bound and the upper bound of the quadratic expression</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            The lower bound and the upper bound of the quadratic expression</span>
 
 <span class="sd">        Raises:</span>
 <span class="sd">            QiskitOptimizationError: if the quadratic expression contains any unbounded variable</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">l_b</span> <span class="o">=</span> <span class="n">u_b</span> <span class="o">=</span> <span class="mf">0.0</span>
         <span class="k">for</span> <span class="p">(</span><span class="n">ind1</span><span class="p">,</span> <span class="n">ind2</span><span class="p">),</span> <span class="n">coeff</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
             <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">quadratic_program</span><span class="o">.</span><span class="n">get_variable</span><span class="p">(</span><span class="n">ind1</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">lowerbound</span> <span class="o">==</span> <span class="o">-</span><span class="n">INFINITY</span> <span class="ow">or</span> <span class="n">x</span><span class="o">.</span><span class="n">upperbound</span> <span class="o">==</span> <span class="n">INFINITY</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;Quadratic expression contains an unbounded variable: </span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span>
+                    <span class="sa">f</span><span class="s2">"Quadratic expression contains an unbounded variable: </span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span>
                 <span class="p">)</span>
             <span class="n">y</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">quadratic_program</span><span class="o">.</span><span class="n">get_variable</span><span class="p">(</span><span class="n">ind2</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">y</span><span class="o">.</span><span class="n">lowerbound</span> <span class="o">==</span> <span class="o">-</span><span class="n">INFINITY</span> <span class="ow">or</span> <span class="n">y</span><span class="o">.</span><span class="n">upperbound</span> <span class="o">==</span> <span class="n">INFINITY</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;Quadratic expression contains an unbounded variable: </span><span class="si">{</span><span class="n">y</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span>
+                    <span class="sa">f</span><span class="s2">"Quadratic expression contains an unbounded variable: </span><span class="si">{</span><span class="n">y</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span>
                 <span class="p">)</span>
             <span class="n">lst</span> <span class="o">=</span> <span class="p">[]</span>
             <span class="k">if</span> <span class="n">ind1</span> <span class="o">==</span> <span class="n">ind2</span><span class="p">:</span>
@@ -756,13 +756,13 @@
         <span class="c1"># pylint: disable=cyclic-import</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">..translators.prettyprint</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_TRUNCATE</span><span class="p">,</span> <span class="n">expr2str</span>
 
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;&lt;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">expr2str</span><span class="p">(</span><span class="n">quadratic</span><span class="o">=</span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">truncate</span><span class="o">=</span><span class="n">DEFAULT_TRUNCATE</span><span class="p">)</span><span class="si">}</span><span class="s2">&gt;&quot;</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"&lt;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">expr2str</span><span class="p">(</span><span class="n">quadratic</span><span class="o">=</span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">truncate</span><span class="o">=</span><span class="n">DEFAULT_TRUNCATE</span><span class="p">)</span><span class="si">}</span><span class="s2">&gt;"</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="c1"># pylint: disable=cyclic-import</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">..translators.prettyprint</span><span class="w"> </span><span class="kn">import</span> <span class="n">expr2str</span>
 
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">expr2str</span><span class="p">(</span><span class="n">quadratic</span><span class="o">=</span><span class="bp">self</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span></div>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">expr2str</span><span class="p">(</span><span class="n">quadratic</span><span class="o">=</span><span class="bp">self</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span></div>
 
 </pre></div>
         </article>
@@ -788,7 +788,7 @@
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2018, 2025, Qiskit Optimization Development Team
+                Copyright &#169; 2018, 2026, Qiskit Optimization Development Team
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             

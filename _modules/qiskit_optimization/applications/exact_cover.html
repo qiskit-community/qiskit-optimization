@@ -465,7 +465,7 @@
 <span class="c1"># copyright notice, and modified files need to carry a notice indicating</span>
 <span class="c1"># that they have been altered from the originals.</span>
 
-<span class="sd">&quot;&quot;&quot;An application class for the exact cover.&quot;&quot;&quot;</span>
+<span class="sd">"""An application class for the exact cover."""</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">cast</span>
 
@@ -481,18 +481,18 @@
 <div class="viewcode-block" id="ExactCover">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.applications.ExactCover.html#qiskit_optimization.applications.ExactCover">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ExactCover</span><span class="p">(</span><span class="n">OptimizationApplication</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Optimization application for the &quot;exact cover&quot; [1] problem.</span>
+<span class="w">    </span><span class="sd">"""Optimization application for the "exact cover" [1] problem.</span>
 
 <span class="sd">    References:</span>
-<span class="sd">        [1]: &quot;Exact cover&quot;,</span>
+<span class="sd">        [1]: "Exact cover",</span>
 <span class="sd">        https://en.wikipedia.org/wiki/Exact_cover</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">subsets</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Args:</span>
 <span class="sd">            subsets: A list of subsets</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_subsets</span> <span class="o">=</span> <span class="n">subsets</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_set</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">sub</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_subsets</span><span class="p">:</span>
@@ -502,15 +502,15 @@
 <div class="viewcode-block" id="ExactCover.to_quadratic_program">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.applications.ExactCover.html#qiskit_optimization.applications.ExactCover.to_quadratic_program">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">to_quadratic_program</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuadraticProgram</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Convert an exact cover instance into a</span>
+<span class="w">        </span><span class="sd">"""Convert an exact cover instance into a</span>
 <span class="sd">        :class:`~qiskit_optimization.problems.QuadraticProgram`</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            The :class:`~qiskit_optimization.problems.QuadraticProgram` created</span>
 <span class="sd">            from the exact cover instance.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">mdl</span> <span class="o">=</span> <span class="n">Model</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;Exact cover&quot;</span><span class="p">)</span>
-        <span class="n">x</span> <span class="o">=</span> <span class="p">{</span><span class="n">i</span><span class="p">:</span> <span class="n">mdl</span><span class="o">.</span><span class="n">binary_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;x_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_subsets</span><span class="p">))}</span>
+<span class="sd">        """</span>
+        <span class="n">mdl</span> <span class="o">=</span> <span class="n">Model</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Exact cover"</span><span class="p">)</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="p">{</span><span class="n">i</span><span class="p">:</span> <span class="n">mdl</span><span class="o">.</span><span class="n">binary_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"x_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_subsets</span><span class="p">))}</span>
         <span class="n">mdl</span><span class="o">.</span><span class="n">minimize</span><span class="p">(</span><span class="n">mdl</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">x</span><span class="p">))</span>
         <span class="k">for</span> <span class="n">element</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_set</span><span class="p">:</span>
             <span class="n">mdl</span><span class="o">.</span><span class="n">add_constraint</span><span class="p">(</span>
@@ -523,14 +523,14 @@
 <div class="viewcode-block" id="ExactCover.interpret">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.applications.ExactCover.html#qiskit_optimization.applications.ExactCover.interpret">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">interpret</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">result</span><span class="p">:</span> <span class="n">OptimizationResult</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Interpret a result as a list of subsets</span>
+<span class="w">        </span><span class="sd">"""Interpret a result as a list of subsets</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            result: The calculated result of the problem</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            A list of subsets whose corresponding variable is 1</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_result_to_x</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
         <span class="n">sub</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
@@ -563,7 +563,7 @@
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2018, 2025, Qiskit Optimization Development Team
+                Copyright &#169; 2018, 2026, Qiskit Optimization Development Team
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             

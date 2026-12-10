@@ -453,7 +453,16 @@
           </label>
         </div>
         <article role="main">
-          <br><br><br><section id="warmstartqaoaoptimizer">
+          <br><br><br><div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Qiskit Optimization is no longer officially supported by IBM</strong>.
+While you may continue to use or extend it under the Apache 2.0 license, please note that
+it is provided as-is and without official support. For a fully supported solution and
+extended mapping features, migrate to the
+<a class="reference external" href="https://github.com/Qiskit/qiskit-addon-opt-mapper">qiskit-addon-opt-mapper</a> library
+(<a class="reference external" href="https://qisk.it/migrate-to-opt-mapper">migration guide</a>).</p>
+</div>
+<section id="warmstartqaoaoptimizer">
 <h1>WarmStartQAOAOptimizer<a class="headerlink" href="#warmstartqaoaoptimizer" title="Link to this heading">¶</a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="qiskit_optimization.algorithms.WarmStartQAOAOptimizer">
@@ -476,16 +485,16 @@ and <code class="docutils literal notranslate"><span class="pre">epsilon</span><
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>pre_solver</strong> (<a class="reference internal" href="qiskit_optimization.algorithms.OptimizationAlgorithm.html#qiskit_optimization.algorithms.OptimizationAlgorithm" title="qiskit_optimization.algorithms.OptimizationAlgorithm"><em>OptimizationAlgorithm</em></a>) – An instance of an optimizer to solve the relaxed version of the problem.</p></li>
-<li><p><strong>relax_for_pre_solver</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.13)"><em>bool</em></a>) – True if the problem must be relaxed to the continuous case
+<li><p><strong>relax_for_pre_solver</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – True if the problem must be relaxed to the continuous case
 before passing it to the pre-solver.</p></li>
 <li><p><strong>qaoa</strong> (<a class="reference internal" href="qiskit_optimization.minimum_eigensolvers.QAOA.html#qiskit_optimization.minimum_eigensolvers.QAOA" title="qiskit_optimization.minimum_eigensolvers.QAOA"><em>QAOA</em></a>) – A QAOA instance to be used in the computations.</p></li>
-<li><p><strong>epsilon</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><em>float</em></a>) – the regularization parameter that changes the initial variables according to
+<li><p><strong>epsilon</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – the regularization parameter that changes the initial variables according to
 xi = epsilon if xi &lt; epsilon
 xi = 1-epsilon if xi &gt; epsilon.
 The regularization parameter epsilon should be between 0 and 0.5. When it
 is 0.5 then warm start corresponds to standard QAOA. If <code class="docutils literal notranslate"><span class="pre">circuit_factory</span></code> is
 specified then this parameter is ignored. Default value is 0.25.</p></li>
-<li><p><strong>num_initial_solutions</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>) – An optional number of relaxed (continuous) solutions to use.
+<li><p><strong>num_initial_solutions</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – An optional number of relaxed (continuous) solutions to use.
 Default value is 1.</p></li>
 <li><p><strong>warm_start_factory</strong> (<a class="reference internal" href="qiskit_optimization.algorithms.WarmStartQAOAFactory.html#qiskit_optimization.algorithms.WarmStartQAOAFactory" title="qiskit_optimization.algorithms.WarmStartQAOAFactory"><em>WarmStartQAOAFactory</em></a><em> | </em><em>None</em>) – An optional instance of the factory to warm start QAOA.
 This factory is used to create circuits for initial state and mixer.
@@ -494,8 +503,8 @@ an instance of <code class="xref py py-class docutils literal notranslate"><span
 is created using the value of the <code class="docutils literal notranslate"><span class="pre">epsilon</span></code> parameter.</p></li>
 <li><p><strong>aggregator</strong> (<a class="reference internal" href="qiskit_optimization.algorithms.BaseAggregator.html#qiskit_optimization.algorithms.BaseAggregator" title="qiskit_optimization.algorithms.BaseAggregator"><em>BaseAggregator</em></a><em> | </em><em>None</em>) – Class that aggregates different results. This is used if the pre-solver
 returns several initial states.</p></li>
-<li><p><strong>penalty</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><em>float</em></a><em> | </em><em>None</em>) – The penalty factor to be used, or <code class="docutils literal notranslate"><span class="pre">None</span></code> for applying a default logic.</p></li>
-<li><p><strong>converters</strong> (<a class="reference internal" href="qiskit_optimization.converters.QuadraticProgramConverter.html#qiskit_optimization.converters.QuadraticProgramConverter" title="qiskit_optimization.converters.QuadraticProgramConverter"><em>QuadraticProgramConverter</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)"><em>list</em></a><em>[</em><a class="reference internal" href="qiskit_optimization.converters.QuadraticProgramConverter.html#qiskit_optimization.converters.QuadraticProgramConverter" title="qiskit_optimization.converters.QuadraticProgramConverter"><em>QuadraticProgramConverter</em></a><em>] </em><em>| </em><em>None</em>) – The converters to use for converting a problem into a different form.
+<li><p><strong>penalty</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> | </em><em>None</em>) – The penalty factor to be used, or <code class="docutils literal notranslate"><span class="pre">None</span></code> for applying a default logic.</p></li>
+<li><p><strong>converters</strong> (<a class="reference internal" href="qiskit_optimization.converters.QuadraticProgramConverter.html#qiskit_optimization.converters.QuadraticProgramConverter" title="qiskit_optimization.converters.QuadraticProgramConverter"><em>QuadraticProgramConverter</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em>[</em><a class="reference internal" href="qiskit_optimization.converters.QuadraticProgramConverter.html#qiskit_optimization.converters.QuadraticProgramConverter" title="qiskit_optimization.converters.QuadraticProgramConverter"><em>QuadraticProgramConverter</em></a><em>] </em><em>| </em><em>None</em>) – The converters to use for converting a problem into a different form.
 By default, when None is specified, an internally created instance of
 <code class="xref py py-class docutils literal notranslate"><span class="pre">QuadraticProgramToQubo</span></code> will be used.</p></li>
 </ul>
@@ -526,7 +535,7 @@ to a QUBO, and otherwise, returns a message explaining the incompatibility.</p>
 <dd class="field-even"><p>A message describing the incompatibility.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)">str</a></p>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -543,7 +552,7 @@ to a QUBO, and otherwise, returns a message explaining the incompatibility.</p>
 <dd class="field-even"><p>Returns True if the problem is compatible, False otherwise.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.13)">bool</a></p>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)">bool</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -616,7 +625,7 @@ to try to solve the optimization problem.</p>
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2018, 2025, Qiskit Optimization Development Team
+                Copyright &#169; 2018, 2026, Qiskit Optimization Development Team
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             

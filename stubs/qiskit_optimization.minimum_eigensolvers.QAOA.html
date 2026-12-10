@@ -453,7 +453,16 @@
           </label>
         </div>
         <article role="main">
-          <br><br><br><section id="qaoa">
+          <br><br><br><div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Qiskit Optimization is no longer officially supported by IBM</strong>.
+While you may continue to use or extend it under the Apache 2.0 license, please note that
+it is provided as-is and without official support. For a fully supported solution and
+extended mapping features, migrate to the
+<a class="reference external" href="https://github.com/Qiskit/qiskit-addon-opt-mapper">qiskit-addon-opt-mapper</a> library
+(<a class="reference external" href="https://qisk.it/migrate-to-opt-mapper">migration guide</a>).</p>
+</div>
+<section id="qaoa">
 <h1>QAOA<a class="headerlink" href="#qaoa" title="Link to this heading">¶</a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="qiskit_optimization.minimum_eigensolvers.QAOA">
@@ -504,7 +513,7 @@ can either be an <a class="reference internal" href="qiskit_optimization.optimiz
 <dd><p>The integer parameter <span class="math notranslate nohighlight">\(p\)</span>. Has a minimum valid value of 1.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)">int</a></p>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)">int</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -537,7 +546,7 @@ float, this specifies the <span class="math notranslate nohighlight">\(\alpha \i
 value.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)">float</a> | Callable[[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)">list</a>[<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)">float</a>]], <a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)">float</a>] | None</p>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)">float</a> | Callable[[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)">list</a>[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)">float</a>]], <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)">float</a>] | None</p>
 </dd>
 </dl>
 </dd></dl>
@@ -551,7 +560,7 @@ evaluation count, the optimizer parameters for the ansatz, the evaluated value, 
 the metadata dictionary.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Callable[[<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)">int</a>, np.ndarray, <a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)">float</a>, <a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.13)">dict</a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)">str</a>, Any]], None] | None</p>
+<dd class="field-odd"><p>Callable[[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)">int</a>, np.ndarray, <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)">float</a>, <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)">dict</a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a>, Any]], None] | None</p>
 </dd>
 </dl>
 </dd></dl>
@@ -574,7 +583,7 @@ the metadata dictionary.</p>
 <li><p><strong>optimizer</strong> (<a class="reference internal" href="qiskit_optimization.optimizers.Optimizer.html#qiskit_optimization.optimizers.Optimizer" title="qiskit_optimization.optimizers.Optimizer"><em>Optimizer</em></a><em> | </em><a class="reference internal" href="qiskit_optimization.optimizers.Minimizer.html#qiskit_optimization.optimizers.Minimizer" title="qiskit_optimization.optimizers.Minimizer"><em>Minimizer</em></a>) – A classical optimizer to find the minimum energy. This can either be
 an <a class="reference internal" href="qiskit_optimization.optimizers.Optimizer.html#qiskit_optimization.optimizers.Optimizer" title="qiskit_optimization.optimizers.Optimizer"><code class="xref py py-class docutils literal notranslate"><span class="pre">Optimizer</span></code></a> or a callable implementing the <a class="reference internal" href="qiskit_optimization.optimizers.Minimizer.html#qiskit_optimization.optimizers.Minimizer" title="qiskit_optimization.optimizers.Minimizer"><code class="xref py py-class docutils literal notranslate"><span class="pre">Minimizer</span></code></a>
 protocol.</p></li>
-<li><p><strong>reps</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>) – The integer parameter <span class="math notranslate nohighlight">\(p\)</span>. Has a minimum valid value of 1.</p></li>
+<li><p><strong>reps</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – The integer parameter <span class="math notranslate nohighlight">\(p\)</span>. Has a minimum valid value of 1.</p></li>
 <li><p><strong>initial_state</strong> (<em>QuantumCircuit</em><em> | </em><em>None</em>) – An optional initial state to prepend the QAOA circuit with.</p></li>
 <li><p><strong>mixer</strong> (<em>QuantumCircuit</em><em> | </em><em>BaseOperator</em>) – The mixer Hamiltonian to evolve with or a custom quantum circuit. Allows support
 of optimizations in constrained subspaces [2, 3] as well as warm-starting the
@@ -584,10 +593,10 @@ optimizer. The length of the initial point must match the number of <code class=
 parameters. If <code class="docutils literal notranslate"><span class="pre">None</span></code>, a random point will be generated within certain parameter
 bounds. <code class="docutils literal notranslate"><span class="pre">QAOA</span></code> will look to the ansatz for these bounds. If the ansatz does not
 specify bounds, bounds of <span class="math notranslate nohighlight">\(-2\pi\)</span>, <span class="math notranslate nohighlight">\(2\pi\)</span> will be used.</p></li>
-<li><p><strong>aggregation</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><em>float</em></a><em> | </em><em>Callable</em><em>[</em><em>[</em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)"><em>list</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><em>float</em></a><em>]</em><em>]</em><em>, </em><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><em>float</em></a><em>] </em><em>| </em><em>None</em>) – A float or callable to specify how the objective function evaluated on the
+<li><p><strong>aggregation</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> | </em><em>Callable</em><em>[</em><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>]</em><em>]</em><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>] </em><em>| </em><em>None</em>) – A float or callable to specify how the objective function evaluated on the
 basis states should be aggregated. If a float, this specifies the <span class="math notranslate nohighlight">\(\alpha \in
 [0,1]\)</span> parameter for a CVaR expectation value.</p></li>
-<li><p><strong>callback</strong> (<em>Callable</em><em>[</em><em>[</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a><em>, </em><em>np.ndarray</em><em>, </em><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.13)"><em>dict</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a><em>, </em><em>Any</em><em>]</em><em>]</em><em>, </em><em>None</em><em>] </em><em>| </em><em>None</em>) – A callback that can access the intermediate data at each optimization step.
+<li><p><strong>callback</strong> (<em>Callable</em><em>[</em><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>np.ndarray</em><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>Any</em><em>]</em><em>]</em><em>, </em><em>None</em><em>] </em><em>| </em><em>None</em>) – A callback that can access the intermediate data at each optimization step.
 These data are: the evaluation count, the optimizer parameters for the ansatz, the
 evaluated value, the metadata dictionary.</p></li>
 <li><p><strong>pass_manager</strong> (<em>BasePassManager</em><em> | </em><em>None</em>) – A pass manager to transpile the circuits.</p></li>
@@ -610,7 +619,7 @@ evaluated value, the metadata dictionary.</p></li>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>operator</strong> (<em>BaseOperator</em>) – Diagonal qubit operator.</p></li>
-<li><p><strong>aux_operators</strong> (<em>ListOrDict</em><em>[</em><em>BaseOperator</em><em>] </em><em>| </em><em>None</em>) – Optional list of auxiliary operators to be evaluated with the
+<li><p><strong>aux_operators</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em>[</em><em>BaseOperator</em><em> | </em><em>None</em><em>] </em><em>| </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>BaseOperator</em><em>] </em><em>| </em><em>None</em>) – Optional list of auxiliary operators to be evaluated with the
 final state.</p></li>
 </ul>
 </dd>
@@ -618,7 +627,7 @@ final state.</p></li>
 <dd class="field-even"><p>A <a class="reference internal" href="qiskit_optimization.minimum_eigensolvers.SamplingMinimumEigensolverResult.html#qiskit_optimization.minimum_eigensolvers.SamplingMinimumEigensolverResult" title="qiskit_optimization.minimum_eigensolvers.SamplingMinimumEigensolverResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">SamplingMinimumEigensolverResult</span></code></a> containing the optimization result.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="qiskit_optimization.minimum_eigensolvers.SamplingVQEResult.html#qiskit_optimization.minimum_eigensolvers.SamplingVQEResult" title="qiskit_optimization.minimum_eigensolvers.SamplingVQEResult">SamplingVQEResult</a></p>
+<dd class="field-odd"><p><a class="reference internal" href="qiskit_optimization.minimum_eigensolvers.SamplingVQEResult.html#qiskit_optimization.minimum_eigensolvers.SamplingVQEResult" title="qiskit_optimization.minimum_eigensolvers.sampling_vqe.SamplingVQEResult"><em>SamplingVQEResult</em></a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -635,7 +644,7 @@ they will be ignored.</p>
 <dd class="field-odd"><p>True if aux_operator expectations can be evaluated, False otherwise</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.13)">bool</a></p>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)">bool</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -685,7 +694,7 @@ they will be ignored.</p>
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2018, 2025, Qiskit Optimization Development Team
+                Copyright &#169; 2018, 2026, Qiskit Optimization Development Team
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             

@@ -465,7 +465,7 @@
 <span class="c1"># copyright notice, and modified files need to carry a notice indicating</span>
 <span class="c1"># that they have been altered from the originals.</span>
 
-<span class="sd">&quot;&quot;&quot;Translator between a docplex.mp model and a quadratic program&quot;&quot;&quot;</span>
+<span class="sd">"""Translator between a docplex.mp model and a quadratic program"""</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">isclose</span>
@@ -496,7 +496,7 @@
 <div class="viewcode-block" id="to_docplex_mp">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.translators.to_docplex_mp.html#qiskit_optimization.translators.to_docplex_mp">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">to_docplex_mp</span><span class="p">(</span><span class="n">quadratic_program</span><span class="p">:</span> <span class="n">QuadraticProgram</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Model</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Returns a docplex.mp model corresponding to a quadratic program.</span>
+<span class="w">    </span><span class="sd">"""Returns a docplex.mp model corresponding to a quadratic program.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        quadratic_program: The quadratic program to be translated.</span>
@@ -506,7 +506,7 @@
 
 <span class="sd">    Raises:</span>
 <span class="sd">        QiskitOptimizationError: if the model contains non-supported elements (should never happen).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># initialize model</span>
     <span class="n">mdl</span> <span class="o">=</span> <span class="n">Model</span><span class="p">(</span><span class="n">quadratic_program</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
 
@@ -521,7 +521,7 @@
             <span class="n">var</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">mdl</span><span class="o">.</span><span class="n">integer_var</span><span class="p">(</span><span class="n">lb</span><span class="o">=</span><span class="n">x</span><span class="o">.</span><span class="n">lowerbound</span><span class="p">,</span> <span class="n">ub</span><span class="o">=</span><span class="n">x</span><span class="o">.</span><span class="n">upperbound</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">x</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="c1"># should never happen</span>
-            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Internal error: unsupported variable type: </span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">vartype</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Internal error: unsupported variable type: </span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">vartype</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="c1"># add objective</span>
     <span class="n">objective</span> <span class="o">=</span> <span class="p">(</span>
@@ -557,7 +557,7 @@
             <span class="n">mdl</span><span class="o">.</span><span class="n">add_constraint</span><span class="p">(</span><span class="n">linear_expr</span> <span class="o">&lt;=</span> <span class="n">rhs</span><span class="p">,</span> <span class="n">ctname</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="c1"># should never happen</span>
-            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Internal error: unsupported constraint sense: </span><span class="si">{</span><span class="n">sense</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Internal error: unsupported constraint sense: </span><span class="si">{</span><span class="n">sense</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="c1"># add quadratic constraints</span>
     <span class="k">for</span> <span class="n">q_constraint</span> <span class="ow">in</span> <span class="n">quadratic_program</span><span class="o">.</span><span class="n">quadratic_constraints</span><span class="p">:</span>
@@ -584,7 +584,7 @@
             <span class="n">mdl</span><span class="o">.</span><span class="n">add_constraint</span><span class="p">(</span><span class="n">quadratic_expr</span> <span class="o">&lt;=</span> <span class="n">rhs</span><span class="p">,</span> <span class="n">ctname</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="c1"># should never happen</span>
-            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Internal error: unsupported constraint sense: </span><span class="si">{</span><span class="n">sense</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Internal error: unsupported constraint sense: </span><span class="si">{</span><span class="n">sense</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">mdl</span></div>
 
@@ -594,13 +594,13 @@
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_FromDocplexMp</span><span class="p">:</span>
-    <span class="n">_sense_dict</span> <span class="o">=</span> <span class="p">{</span><span class="n">ComparisonType</span><span class="o">.</span><span class="n">EQ</span><span class="p">:</span> <span class="s2">&quot;==&quot;</span><span class="p">,</span> <span class="n">ComparisonType</span><span class="o">.</span><span class="n">LE</span><span class="p">:</span> <span class="s2">&quot;&lt;=&quot;</span><span class="p">,</span> <span class="n">ComparisonType</span><span class="o">.</span><span class="n">GE</span><span class="p">:</span> <span class="s2">&quot;&gt;=&quot;</span><span class="p">}</span>
+    <span class="n">_sense_dict</span> <span class="o">=</span> <span class="p">{</span><span class="n">ComparisonType</span><span class="o">.</span><span class="n">EQ</span><span class="p">:</span> <span class="s2">"=="</span><span class="p">,</span> <span class="n">ComparisonType</span><span class="o">.</span><span class="n">LE</span><span class="p">:</span> <span class="s2">"&lt;="</span><span class="p">,</span> <span class="n">ComparisonType</span><span class="o">.</span><span class="n">GE</span><span class="p">:</span> <span class="s2">"&gt;="</span><span class="p">}</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model</span><span class="p">:</span> <span class="n">Model</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Args:</span>
 <span class="sd">            model: Docplex model</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_model</span><span class="p">:</span> <span class="n">Model</span> <span class="o">=</span> <span class="n">model</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_quadratic_program</span><span class="p">:</span> <span class="n">QuadraticProgram</span> <span class="o">=</span> <span class="n">QuadraticProgram</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_var_names</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Var</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
@@ -616,7 +616,7 @@
             <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">vartype</span><span class="p">,</span> <span class="n">IntegerVarType</span><span class="p">):</span>
                 <span class="n">x_new</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_quadratic_program</span><span class="o">.</span><span class="n">integer_var</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">lb</span><span class="p">,</span> <span class="n">x</span><span class="o">.</span><span class="n">ub</span><span class="p">,</span> <span class="n">x</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unsupported variable type: </span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">vartype</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported variable type: </span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">vartype</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_var_names</span><span class="p">[</span><span class="n">x</span><span class="p">]</span> <span class="o">=</span> <span class="n">x_new</span><span class="o">.</span><span class="n">name</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_var_bounds</span><span class="p">[</span><span class="n">x</span><span class="o">.</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">x_new</span><span class="o">.</span><span class="n">lowerbound</span><span class="p">,</span> <span class="n">x_new</span><span class="o">.</span><span class="n">upperbound</span><span class="p">)</span>
 
@@ -639,7 +639,7 @@
         <span class="k">return</span> <span class="n">linear</span><span class="p">,</span> <span class="n">quad</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">quadratic_program</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">indicator_big_m</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuadraticProgram</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Generate a quadratic program corresponding to the input Docplex model.</span>
+<span class="w">        </span><span class="sd">"""Generate a quadratic program corresponding to the input Docplex model.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            indicator_big_m: The big-M value used for the big-M formulation to convert</span>
@@ -649,7 +649,7 @@
 <span class="sd">        Returns:</span>
 <span class="sd">            a quadratic program corresponding to the input Docplex model.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_quadratic_program</span> <span class="o">=</span> <span class="n">QuadraticProgram</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_model</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
 
         <span class="c1"># prepare variables</span>
@@ -679,14 +679,14 @@
         <span class="k">for</span> <span class="n">constraint</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_model</span><span class="o">.</span><span class="n">iter_linear_constraints</span><span class="p">():</span>
             <span class="n">linear</span><span class="p">,</span> <span class="n">sense</span><span class="p">,</span> <span class="n">rhs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_linear_constraint</span><span class="p">(</span><span class="n">constraint</span><span class="p">)</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">linear</span><span class="p">:</span>  <span class="c1"># lhs == 0</span>
-                <span class="n">warn</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Trivial constraint: </span><span class="si">{</span><span class="n">constraint</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+                <span class="n">warn</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Trivial constraint: </span><span class="si">{</span><span class="n">constraint</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_quadratic_program</span><span class="o">.</span><span class="n">linear_constraint</span><span class="p">(</span><span class="n">linear</span><span class="p">,</span> <span class="n">sense</span><span class="p">,</span> <span class="n">rhs</span><span class="p">,</span> <span class="n">constraint</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
 
         <span class="c1"># set quadratic constraints</span>
         <span class="k">for</span> <span class="n">constraint</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_model</span><span class="o">.</span><span class="n">iter_quadratic_constraints</span><span class="p">():</span>
             <span class="n">linear</span><span class="p">,</span> <span class="n">quadratic</span><span class="p">,</span> <span class="n">sense</span><span class="p">,</span> <span class="n">rhs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_quadratic_constraint</span><span class="p">(</span><span class="n">constraint</span><span class="p">)</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">linear</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">quadratic</span><span class="p">:</span>  <span class="c1"># lhs == 0</span>
-                <span class="n">warn</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Trivial constraint: </span><span class="si">{</span><span class="n">constraint</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+                <span class="n">warn</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Trivial constraint: </span><span class="si">{</span><span class="n">constraint</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_quadratic_program</span><span class="o">.</span><span class="n">quadratic_constraint</span><span class="p">(</span>
                 <span class="n">linear</span><span class="p">,</span> <span class="n">quadratic</span><span class="p">,</span> <span class="n">sense</span><span class="p">,</span> <span class="n">rhs</span><span class="p">,</span> <span class="n">constraint</span><span class="o">.</span><span class="n">name</span>
             <span class="p">)</span>
@@ -695,8 +695,8 @@
         <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">constraint</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_model</span><span class="o">.</span><span class="n">iter_indicator_constraints</span><span class="p">()):</span>
             <span class="n">linear</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_linear_constraint</span><span class="p">(</span><span class="n">constraint</span><span class="o">.</span><span class="n">linear_constraint</span><span class="p">)</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">linear</span><span class="p">:</span>  <span class="c1"># lhs == 0</span>
-                <span class="n">warn</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Trivial constraint: </span><span class="si">{</span><span class="n">constraint</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
-            <span class="n">prefix</span> <span class="o">=</span> <span class="n">constraint</span><span class="o">.</span><span class="n">name</span> <span class="ow">or</span> <span class="sa">f</span><span class="s2">&quot;ind</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">&quot;</span>
+                <span class="n">warn</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Trivial constraint: </span><span class="si">{</span><span class="n">constraint</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+            <span class="n">prefix</span> <span class="o">=</span> <span class="n">constraint</span><span class="o">.</span><span class="n">name</span> <span class="ow">or</span> <span class="sa">f</span><span class="s2">"ind</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">"</span>
             <span class="n">linear_constraints</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_indicator_constraints</span><span class="p">(</span><span class="n">constraint</span><span class="p">,</span> <span class="n">prefix</span><span class="p">,</span> <span class="n">indicator_big_m</span><span class="p">)</span>
             <span class="k">for</span> <span class="n">linear</span><span class="p">,</span> <span class="n">sense</span><span class="p">,</span> <span class="n">rhs</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">linear_constraints</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_quadratic_program</span><span class="o">.</span><span class="n">linear_constraint</span><span class="p">(</span><span class="n">linear</span><span class="p">,</span> <span class="n">sense</span><span class="p">,</span> <span class="n">rhs</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
@@ -705,7 +705,7 @@
 
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_subtract</span><span class="p">(</span><span class="n">dict1</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="n">dict2</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate dict1 - dict2&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Calculate dict1 - dict2"""</span>
         <span class="n">ret</span> <span class="o">=</span> <span class="n">dict1</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
         <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">val2</span> <span class="ow">in</span> <span class="n">dict2</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
             <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">dict1</span><span class="p">:</span>
@@ -726,13 +726,13 @@
         <span class="c1"># for linear constraints we may get an instance of Var instead of expression,</span>
         <span class="c1"># e.g. x + y = z</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">left_expr</span><span class="p">,</span> <span class="p">(</span><span class="n">Expr</span><span class="p">,</span> <span class="n">Var</span><span class="p">)):</span>
-            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unsupported expression: </span><span class="si">{</span><span class="n">left_expr</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">left_expr</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported expression: </span><span class="si">{</span><span class="n">left_expr</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">left_expr</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">right_expr</span><span class="p">,</span> <span class="p">(</span><span class="n">Expr</span><span class="p">,</span> <span class="n">Var</span><span class="p">)):</span>
             <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Unsupported expression: </span><span class="si">{</span><span class="n">right_expr</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">right_expr</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span>
+                <span class="sa">f</span><span class="s2">"Unsupported expression: </span><span class="si">{</span><span class="n">right_expr</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">right_expr</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
             <span class="p">)</span>
         <span class="k">if</span> <span class="n">constraint</span><span class="o">.</span><span class="n">sense</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sense_dict</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unsupported constraint sense: </span><span class="si">{</span><span class="n">constraint</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported constraint sense: </span><span class="si">{</span><span class="n">constraint</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">left_expr</span><span class="p">,</span> <span class="n">Var</span><span class="p">):</span>
             <span class="n">left_expr</span> <span class="o">=</span> <span class="n">left_expr</span> <span class="o">+</span> <span class="mi">0</span>  <span class="c1"># Var + 0 -&gt; LinearExpr</span>
@@ -752,13 +752,13 @@
         <span class="n">left_expr</span> <span class="o">=</span> <span class="n">constraint</span><span class="o">.</span><span class="n">get_left_expr</span><span class="p">()</span>
         <span class="n">right_expr</span> <span class="o">=</span> <span class="n">constraint</span><span class="o">.</span><span class="n">get_right_expr</span><span class="p">()</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">left_expr</span><span class="p">,</span> <span class="p">(</span><span class="n">Expr</span><span class="p">,</span> <span class="n">Var</span><span class="p">)):</span>
-            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unsupported expression: </span><span class="si">{</span><span class="n">left_expr</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">left_expr</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported expression: </span><span class="si">{</span><span class="n">left_expr</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">left_expr</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">right_expr</span><span class="p">,</span> <span class="p">(</span><span class="n">Expr</span><span class="p">,</span> <span class="n">Var</span><span class="p">)):</span>
             <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Unsupported expression: </span><span class="si">{</span><span class="n">right_expr</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">right_expr</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span>
+                <span class="sa">f</span><span class="s2">"Unsupported expression: </span><span class="si">{</span><span class="n">right_expr</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">right_expr</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
             <span class="p">)</span>
         <span class="k">if</span> <span class="n">constraint</span><span class="o">.</span><span class="n">sense</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sense_dict</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unsupported constraint sense: </span><span class="si">{</span><span class="n">constraint</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported constraint sense: </span><span class="si">{</span><span class="n">constraint</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">left_expr</span><span class="p">,</span> <span class="n">Var</span><span class="p">):</span>
             <span class="n">left_expr</span> <span class="o">=</span> <span class="n">left_expr</span> <span class="o">+</span> <span class="mi">0</span>  <span class="c1"># Var + 0 -&gt; LinearExpr</span>
@@ -804,7 +804,7 @@
         <span class="n">linear</span><span class="p">,</span> <span class="n">sense</span><span class="p">,</span> <span class="n">rhs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_linear_constraint</span><span class="p">(</span><span class="n">linear_constraint</span><span class="p">)</span>
         <span class="n">linear_lb</span><span class="p">,</span> <span class="n">linear_ub</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_linear_bounds</span><span class="p">(</span><span class="n">linear</span><span class="p">)</span>
         <span class="n">ret</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="k">if</span> <span class="n">sense</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;&lt;=&quot;</span><span class="p">,</span> <span class="s2">&quot;==&quot;</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="n">sense</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"&lt;="</span><span class="p">,</span> <span class="s2">"=="</span><span class="p">]:</span>
             <span class="n">big_m</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">linear_ub</span> <span class="o">-</span> <span class="n">rhs</span><span class="p">)</span> <span class="k">if</span> <span class="n">indicator_big_m</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">indicator_big_m</span>
             <span class="k">if</span> <span class="n">active_value</span><span class="p">:</span>
                 <span class="c1"># rhs += big_m * (1 - binary_var)</span>
@@ -814,9 +814,9 @@
                 <span class="c1"># rhs += big_m * binary_var</span>
                 <span class="n">linear2</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_subtract</span><span class="p">(</span><span class="n">linear</span><span class="p">,</span> <span class="p">{</span><span class="n">binary_var</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="n">big_m</span><span class="p">})</span>
                 <span class="n">rhs2</span> <span class="o">=</span> <span class="n">rhs</span>
-            <span class="n">name2</span> <span class="o">=</span> <span class="n">name</span> <span class="o">+</span> <span class="s2">&quot;_LE&quot;</span> <span class="k">if</span> <span class="n">sense</span> <span class="o">==</span> <span class="s2">&quot;==&quot;</span> <span class="k">else</span> <span class="n">name</span>
-            <span class="n">ret</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">linear2</span><span class="p">,</span> <span class="s2">&quot;&lt;=&quot;</span><span class="p">,</span> <span class="n">rhs2</span><span class="p">,</span> <span class="n">name2</span><span class="p">))</span>
-        <span class="k">if</span> <span class="n">sense</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;&gt;=&quot;</span><span class="p">,</span> <span class="s2">&quot;==&quot;</span><span class="p">]:</span>
+            <span class="n">name2</span> <span class="o">=</span> <span class="n">name</span> <span class="o">+</span> <span class="s2">"_LE"</span> <span class="k">if</span> <span class="n">sense</span> <span class="o">==</span> <span class="s2">"=="</span> <span class="k">else</span> <span class="n">name</span>
+            <span class="n">ret</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">linear2</span><span class="p">,</span> <span class="s2">"&lt;="</span><span class="p">,</span> <span class="n">rhs2</span><span class="p">,</span> <span class="n">name2</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">sense</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"&gt;="</span><span class="p">,</span> <span class="s2">"=="</span><span class="p">]:</span>
             <span class="n">big_m</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">rhs</span> <span class="o">-</span> <span class="n">linear_lb</span><span class="p">)</span> <span class="k">if</span> <span class="n">indicator_big_m</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">indicator_big_m</span>
             <span class="k">if</span> <span class="n">active_value</span><span class="p">:</span>
                 <span class="c1"># rhs += -big_m * (1 - binary_var)</span>
@@ -826,11 +826,11 @@
                 <span class="c1"># rhs += -big_m * binary_var</span>
                 <span class="n">linear2</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_subtract</span><span class="p">(</span><span class="n">linear</span><span class="p">,</span> <span class="p">{</span><span class="n">binary_var</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="o">-</span><span class="n">big_m</span><span class="p">})</span>
                 <span class="n">rhs2</span> <span class="o">=</span> <span class="n">rhs</span>
-            <span class="n">name2</span> <span class="o">=</span> <span class="n">name</span> <span class="o">+</span> <span class="s2">&quot;_GE&quot;</span> <span class="k">if</span> <span class="n">sense</span> <span class="o">==</span> <span class="s2">&quot;==&quot;</span> <span class="k">else</span> <span class="n">name</span>
-            <span class="n">ret</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">linear2</span><span class="p">,</span> <span class="s2">&quot;&gt;=&quot;</span><span class="p">,</span> <span class="n">rhs2</span><span class="p">,</span> <span class="n">name2</span><span class="p">))</span>
-        <span class="k">if</span> <span class="n">sense</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;&lt;=&quot;</span><span class="p">,</span> <span class="s2">&quot;&gt;=&quot;</span><span class="p">,</span> <span class="s2">&quot;==&quot;</span><span class="p">]:</span>
+            <span class="n">name2</span> <span class="o">=</span> <span class="n">name</span> <span class="o">+</span> <span class="s2">"_GE"</span> <span class="k">if</span> <span class="n">sense</span> <span class="o">==</span> <span class="s2">"=="</span> <span class="k">else</span> <span class="n">name</span>
+            <span class="n">ret</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">linear2</span><span class="p">,</span> <span class="s2">"&gt;="</span><span class="p">,</span> <span class="n">rhs2</span><span class="p">,</span> <span class="n">name2</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">sense</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"&lt;="</span><span class="p">,</span> <span class="s2">"&gt;="</span><span class="p">,</span> <span class="s2">"=="</span><span class="p">]:</span>
             <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Internal error: invalid sense of indicator constraint: </span><span class="si">{</span><span class="n">sense</span><span class="si">}</span><span class="s2">&quot;</span>
+                <span class="sa">f</span><span class="s2">"Internal error: invalid sense of indicator constraint: </span><span class="si">{</span><span class="n">sense</span><span class="si">}</span><span class="s2">"</span>
             <span class="p">)</span>
         <span class="k">return</span> <span class="n">ret</span>
 
@@ -838,7 +838,7 @@
 <div class="viewcode-block" id="from_docplex_mp">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.translators.from_docplex_mp.html#qiskit_optimization.translators.from_docplex_mp">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">from_docplex_mp</span><span class="p">(</span><span class="n">model</span><span class="p">:</span> <span class="n">Model</span><span class="p">,</span> <span class="n">indicator_big_m</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuadraticProgram</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Translate a docplex.mp model into a quadratic program.</span>
+<span class="w">    </span><span class="sd">"""Translate a docplex.mp model into a quadratic program.</span>
 
 <span class="sd">    Note that this supports the following features of docplex:</span>
 
@@ -858,29 +858,29 @@
 
 <span class="sd">    Raises:</span>
 <span class="sd">        QiskitOptimizationError: if the model contains unsupported elements.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">Model</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;The model is not compatible: </span><span class="si">{</span><span class="n">model</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"The model is not compatible: </span><span class="si">{</span><span class="n">model</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">model</span><span class="o">.</span><span class="n">number_of_user_cut_constraints</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="s2">&quot;User cut constraints are not supported&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="s2">"User cut constraints are not supported"</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">model</span><span class="o">.</span><span class="n">number_of_lazy_constraints</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="s2">&quot;Lazy constraints are not supported&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="s2">"Lazy constraints are not supported"</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">model</span><span class="o">.</span><span class="n">number_of_sos</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="s2">&quot;SOS sets are not supported&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="s2">"SOS sets are not supported"</span><span class="p">)</span>
 
     <span class="c1"># check constraint type</span>
     <span class="k">for</span> <span class="n">constraint</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">iter_constraints</span><span class="p">():</span>
         <span class="c1"># If any constraint is not linear/quadratic/indicator constraints, it raises an error.</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">constraint</span><span class="p">,</span> <span class="n">LinearConstraint</span><span class="p">):</span>
             <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">constraint</span><span class="p">,</span> <span class="n">NotEqualConstraint</span><span class="p">):</span>
-                <span class="c1"># Notice that NotEqualConstraint is a subclass of Docplex&#39;s LinearConstraint,</span>
+                <span class="c1"># Notice that NotEqualConstraint is a subclass of Docplex's LinearConstraint,</span>
                 <span class="c1"># but it cannot be handled by optimization.</span>
-                <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unsupported constraint: </span><span class="si">{</span><span class="n">constraint</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported constraint: </span><span class="si">{</span><span class="n">constraint</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">elif</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">constraint</span><span class="p">,</span> <span class="p">(</span><span class="n">QuadraticConstraint</span><span class="p">,</span> <span class="n">IndicatorConstraint</span><span class="p">)):</span>
-            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unsupported constraint: </span><span class="si">{</span><span class="n">constraint</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported constraint: </span><span class="si">{</span><span class="n">constraint</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">_FromDocplexMp</span><span class="p">(</span><span class="n">model</span><span class="p">)</span><span class="o">.</span><span class="n">quadratic_program</span><span class="p">(</span><span class="n">indicator_big_m</span><span class="p">)</span></div>
 
@@ -908,7 +908,7 @@
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2018, 2025, Qiskit Optimization Development Team
+                Copyright &#169; 2018, 2026, Qiskit Optimization Development Team
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             

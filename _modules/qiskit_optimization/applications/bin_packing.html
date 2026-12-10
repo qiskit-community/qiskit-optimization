@@ -465,7 +465,7 @@
 <span class="c1"># copyright notice, and modified files need to carry a notice indicating</span>
 <span class="c1"># that they have been altered from the originals.</span>
 
-<span class="sd">&quot;&quot;&quot;An application class for the bin packing.&quot;&quot;&quot;</span>
+<span class="sd">"""An application class for the bin packing."""</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 
@@ -483,9 +483,9 @@
 <span class="k">else</span><span class="p">:</span>
 
     <span class="k">class</span><span class="w"> </span><span class="nc">Figure</span><span class="p">:</span>  <span class="c1"># type: ignore</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Empty Figure class</span>
+<span class="w">        </span><span class="sd">"""Empty Figure class</span>
 <span class="sd">        Replacement Figure for when matplotlib is not present.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="k">pass</span>
 
@@ -493,23 +493,23 @@
 <div class="viewcode-block" id="BinPacking">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.applications.BinPacking.html#qiskit_optimization.applications.BinPacking">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">BinPacking</span><span class="p">(</span><span class="n">OptimizationApplication</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Optimization application for the &quot;bin packing&quot; [1] problem.</span>
+<span class="w">    </span><span class="sd">"""Optimization application for the "bin packing" [1] problem.</span>
 
 <span class="sd">    References:</span>
-<span class="sd">        [1]: &quot;Bin packing&quot;,</span>
+<span class="sd">        [1]: "Bin packing",</span>
 <span class="sd">        `https://en.wikipedia.org/wiki/Bin_packing_problem</span>
 <span class="sd">        &lt;https://en.wikipedia.org/wiki/Bin_packing_problem&gt;`_</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">weights</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">max_weight</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">max_number_of_bins</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Args:</span>
 <span class="sd">            weights: A list of the weights of items</span>
 <span class="sd">            max_weight: The maximum bin weight capacity</span>
 <span class="sd">            max_number_of_bins: The maximum number of bins by default equal to the number of items</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_weights</span> <span class="o">=</span> <span class="n">weights</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_max_weight</span> <span class="o">=</span> <span class="n">max_weight</span>
         <span class="k">if</span> <span class="n">max_number_of_bins</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -520,19 +520,19 @@
 <div class="viewcode-block" id="BinPacking.to_quadratic_program">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.applications.BinPacking.html#qiskit_optimization.applications.BinPacking.to_quadratic_program">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">to_quadratic_program</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuadraticProgram</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Convert a bin packing problem instance into a</span>
+<span class="w">        </span><span class="sd">"""Convert a bin packing problem instance into a</span>
 <span class="sd">        :class:`~qiskit_optimization.problems.QuadraticProgram`</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            The :class:`~qiskit_optimization.problems.QuadraticProgram` created</span>
 <span class="sd">            from the bin packing problem instance.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">mdl</span> <span class="o">=</span> <span class="n">Model</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;BinPacking&quot;</span><span class="p">)</span>
+<span class="sd">        """</span>
+        <span class="n">mdl</span> <span class="o">=</span> <span class="n">Model</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"BinPacking"</span><span class="p">)</span>
         <span class="n">num_bins</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_max_number_of_bins</span>
         <span class="n">num_items</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_weights</span><span class="p">)</span>
-        <span class="n">y</span> <span class="o">=</span> <span class="n">mdl</span><span class="o">.</span><span class="n">binary_var_list</span><span class="p">(</span><span class="n">num_bins</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;y&quot;</span><span class="p">)</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="n">mdl</span><span class="o">.</span><span class="n">binary_var_list</span><span class="p">(</span><span class="n">num_bins</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"y"</span><span class="p">)</span>
         <span class="n">mdl</span><span class="o">.</span><span class="n">minimize</span><span class="p">(</span><span class="n">mdl</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">y</span><span class="p">))</span>
-        <span class="n">x</span> <span class="o">=</span> <span class="n">mdl</span><span class="o">.</span><span class="n">binary_var_matrix</span><span class="p">(</span><span class="n">num_items</span><span class="p">,</span> <span class="n">num_bins</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;x&quot;</span><span class="p">)</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">mdl</span><span class="o">.</span><span class="n">binary_var_matrix</span><span class="p">(</span><span class="n">num_items</span><span class="p">,</span> <span class="n">num_bins</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"x"</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_items</span><span class="p">):</span>
             <span class="c1"># First set of constraints: the items must be in any bin</span>
             <span class="n">mdl</span><span class="o">.</span><span class="n">add_constraint</span><span class="p">(</span><span class="n">mdl</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_bins</span><span class="p">))</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span>
@@ -549,14 +549,14 @@
 <div class="viewcode-block" id="BinPacking.interpret">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.applications.BinPacking.html#qiskit_optimization.applications.BinPacking.interpret">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">interpret</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">result</span><span class="p">:</span> <span class="n">OptimizationResult</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Interpret a result as item indices</span>
+<span class="w">        </span><span class="sd">"""Interpret a result as item indices</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            result : The calculated result of the problem</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            items_in_bins: A list of lists with the items in each bin</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_result_to_x</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
         <span class="n">num_items</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_weights</span><span class="p">)</span>
         <span class="n">num_bins</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_max_number_of_bins</span>
@@ -572,7 +572,7 @@
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.applications.BinPacking.html#qiskit_optimization.applications.BinPacking.get_figure">[docs]</a>
     <span class="nd">@_optionals</span><span class="o">.</span><span class="n">HAS_MATPLOTLIB</span><span class="o">.</span><span class="n">require_in_call</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_figure</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">result</span><span class="p">:</span> <span class="n">OptimizationResult</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Figure</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get plot of the solution of the Bin Packing Problem.</span>
+<span class="w">        </span><span class="sd">"""Get plot of the solution of the Bin Packing Problem.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            result : The calculated result of the problem</span>
@@ -580,10 +580,10 @@
 <span class="sd">        Returns:</span>
 <span class="sd">            fig: A plot of the solution, where x and y represent the bins and</span>
 <span class="sd">            sum of the weights respectively.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 
-        <span class="n">colors</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">colormaps</span><span class="p">[</span><span class="s2">&quot;jet&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">resampled</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_weights</span><span class="p">))</span>
+        <span class="n">colors</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">colormaps</span><span class="p">[</span><span class="s2">"jet"</span><span class="p">]</span><span class="o">.</span><span class="n">resampled</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_weights</span><span class="p">))</span>
         <span class="n">items_in_bins</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">interpret</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
         <span class="n">num_bins</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">items_in_bins</span><span class="p">)</span>
         <span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
@@ -594,7 +594,7 @@
                     <span class="n">_</span><span class="p">,</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">_weights</span><span class="p">[</span><span class="n">item</span><span class="p">],</span>
                     <span class="n">bottom</span><span class="o">=</span><span class="n">sum_items</span><span class="p">,</span>
-                    <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;Item </span><span class="si">{</span><span class="n">item</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+                    <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Item </span><span class="si">{</span><span class="n">item</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
                     <span class="n">color</span><span class="o">=</span><span class="n">colors</span><span class="p">(</span><span class="n">item</span><span class="p">),</span>
                 <span class="p">)</span>
                 <span class="n">sum_items</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_weights</span><span class="p">[</span><span class="n">item</span><span class="p">]</span>
@@ -602,13 +602,13 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">_max_weight</span><span class="p">,</span>
             <span class="o">-</span><span class="mf">0.5</span><span class="p">,</span>
             <span class="n">num_bins</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">,</span>
-            <span class="n">linestyle</span><span class="o">=</span><span class="s2">&quot;--&quot;</span><span class="p">,</span>
-            <span class="n">color</span><span class="o">=</span><span class="s2">&quot;tab:red&quot;</span><span class="p">,</span>
-            <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Max Weight&quot;</span><span class="p">,</span>
+            <span class="n">linestyle</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span>
+            <span class="n">color</span><span class="o">=</span><span class="s2">"tab:red"</span><span class="p">,</span>
+            <span class="n">label</span><span class="o">=</span><span class="s2">"Max Weight"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="n">axes</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">num_bins</span><span class="p">))</span>
-        <span class="n">axes</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;Bin&quot;</span><span class="p">)</span>
-        <span class="n">axes</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;Weight&quot;</span><span class="p">)</span>
+        <span class="n">axes</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Bin"</span><span class="p">)</span>
+        <span class="n">axes</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"Weight"</span><span class="p">)</span>
         <span class="n">axes</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
         <span class="k">return</span> <span class="n">fig</span></div>
 </div>
@@ -637,7 +637,7 @@
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2018, 2025, Qiskit Optimization Development Team
+                Copyright &#169; 2018, 2026, Qiskit Optimization Development Team
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             

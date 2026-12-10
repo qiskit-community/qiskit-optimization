@@ -465,7 +465,7 @@
 <span class="c1"># copyright notice, and modified files need to carry a notice indicating</span>
 <span class="c1"># that they have been altered from the originals.</span>
 
-<span class="sd">&quot;&quot;&quot;The Quantum Random Access Encoding module.&quot;&quot;&quot;</span>
+<span class="sd">"""The Quantum Random Access Encoding module."""</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">defaultdict</span>
@@ -482,7 +482,7 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_z_to_31p_qrac_basis_circuit</span><span class="p">(</span><span class="n">bases</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">bit_flip</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuantumCircuit</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the circuit that implements the rotation to the (3,1,p)-QRAC.</span>
+<span class="w">    </span><span class="sd">"""Return the circuit that implements the rotation to the (3,1,p)-QRAC.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        bases: The basis, 0, 1, 2, or 3, for the qubit.</span>
@@ -493,7 +493,7 @@
 
 <span class="sd">    Raises:</span>
 <span class="sd">        ValueError: If the basis is not 0, 1, 2, or 3</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">circ</span> <span class="o">=</span> <span class="n">QuantumCircuit</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">bases</span><span class="p">))</span>
     <span class="n">BETA</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arccos</span><span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>  <span class="c1"># pylint: disable=invalid-name</span>
 
@@ -511,12 +511,12 @@
         <span class="k">elif</span> <span class="n">base</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
             <span class="n">circ</span><span class="o">.</span><span class="n">r</span><span class="p">(</span><span class="n">BETA</span><span class="p">,</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mi">4</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unknown basis: </span><span class="si">{</span><span class="n">base</span><span class="si">}</span><span class="s2">. Basis must be 0, 1, 2, or 3.&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unknown basis: </span><span class="si">{</span><span class="n">base</span><span class="si">}</span><span class="s2">. Basis must be 0, 1, 2, or 3."</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">circ</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_z_to_21p_qrac_basis_circuit</span><span class="p">(</span><span class="n">bases</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">bit_flip</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuantumCircuit</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the circuit that implements the rotation to the (2,1,p)-QRAC.</span>
+<span class="w">    </span><span class="sd">"""Return the circuit that implements the rotation to the (2,1,p)-QRAC.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        bases: The basis, 0, 1, for the qubit.</span>
@@ -527,7 +527,7 @@
 
 <span class="sd">    Raises:</span>
 <span class="sd">        ValueError: if the basis is not 0 or 1</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">circ</span> <span class="o">=</span> <span class="n">QuantumCircuit</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">bases</span><span class="p">))</span>
 
     <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">base</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">reversed</span><span class="p">(</span><span class="n">bases</span><span class="p">)):</span>
@@ -540,12 +540,12 @@
         <span class="k">elif</span> <span class="n">base</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
             <span class="n">circ</span><span class="o">.</span><span class="n">r</span><span class="p">(</span><span class="o">-</span><span class="mi">3</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mi">4</span><span class="p">,</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unknown basis: </span><span class="si">{</span><span class="n">base</span><span class="si">}</span><span class="s2">. Basis must be 0, 1.&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unknown basis: </span><span class="si">{</span><span class="n">base</span><span class="si">}</span><span class="s2">. Basis must be 0, 1."</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">circ</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_qrac_state_prep_1q</span><span class="p">(</span><span class="n">bit_list</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">QuantumCircuit</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return the circuit that prepares the state for a (1,1,p), (2,1,p), or (3,1,p)-QRAC.</span>
 
 <span class="sd">    Args:</span>
@@ -559,12 +559,12 @@
 <span class="sd">    Raises:</span>
 <span class="sd">        TypeError: if the number of arguments is not 1, 2, or 3</span>
 <span class="sd">        ValueError: if any of the arguments are not 0 or 1</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># pylint: disable=C0401</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">bit_list</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;qrac_state_prep_1q requires 1, 2, or 3 arguments, not </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">bit_list</span><span class="p">)</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"qrac_state_prep_1q requires 1, 2, or 3 arguments, not </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">bit_list</span><span class="p">)</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">bit</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">bit</span> <span class="ow">in</span> <span class="n">bit_list</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Each argument to qrac_state_prep_1q must be 0 or 1.&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Each argument to qrac_state_prep_1q must be 0 or 1."</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">bit_list</span><span class="p">)</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
         <span class="c1"># Prepare (3,1,p)-qrac</span>
@@ -612,7 +612,7 @@
     <span class="n">q2vars</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]],</span>
     <span class="n">max_vars_per_qubit</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuantumCircuit</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Prepares a multi qubit QRAC state.</span>
+<span class="w">    </span><span class="sd">"""Prepares a multi qubit QRAC state.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        x: The state of each decision variable (0 or 1).</span>
@@ -628,7 +628,7 @@
 <span class="sd">        ValueError: If any qubit is associated with more than `max_vars_per_qubit` variables.</span>
 <span class="sd">        ValueError: If a decision variable in ``q2vars`` is not included in `x`.</span>
 <span class="sd">        ValueError: If there are unused decision variables in `x` after mapping to qubits.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># Create a set of all remaining decision variables</span>
     <span class="n">remaining_dvars</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
     <span class="c1"># Create a list to store the binary mappings of each qubit to its corresponding decision variables</span>
@@ -637,9 +637,9 @@
     <span class="k">for</span> <span class="n">qi_vars</span> <span class="ow">in</span> <span class="n">q2vars</span><span class="p">:</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">qi_vars</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">max_vars_per_qubit</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="s2">&quot;Each qubit is expected to be associated with at most &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;`max_vars_per_qubit` (</span><span class="si">{</span><span class="n">max_vars_per_qubit</span><span class="si">}</span><span class="s2">) variables, &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;not </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">qi_vars</span><span class="p">)</span><span class="si">}</span><span class="s2"> variables.&quot;</span>
+                <span class="s2">"Each qubit is expected to be associated with at most "</span>
+                <span class="sa">f</span><span class="s2">"`max_vars_per_qubit` (</span><span class="si">{</span><span class="n">max_vars_per_qubit</span><span class="si">}</span><span class="s2">) variables, "</span>
+                <span class="sa">f</span><span class="s2">"not </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">qi_vars</span><span class="p">)</span><span class="si">}</span><span class="s2"> variables."</span>
             <span class="p">)</span>
         <span class="c1"># Create a list to store the binary mapping of the current qubit</span>
         <span class="n">qi_bits</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
@@ -650,12 +650,12 @@
             <span class="k">try</span><span class="p">:</span>
                 <span class="n">qi_bits</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">dvar</span><span class="p">])</span>
             <span class="k">except</span> <span class="ne">IndexError</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Decision variable not included in dvars: </span><span class="si">{</span><span class="n">dvar</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Decision variable not included in dvars: </span><span class="si">{</span><span class="n">dvar</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
             <span class="k">try</span><span class="p">:</span>
                 <span class="n">remaining_dvars</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">dvar</span><span class="p">)</span>
             <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;Unused decision variable(s) in dvars: </span><span class="si">{</span><span class="n">remaining_dvars</span><span class="si">}</span><span class="s2">&quot;</span>
+                    <span class="sa">f</span><span class="s2">"Unused decision variable(s) in dvars: </span><span class="si">{</span><span class="n">remaining_dvars</span><span class="si">}</span><span class="s2">"</span>
                 <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
 
         <span class="c1"># Pad with zeros if necessary</span>
@@ -666,7 +666,7 @@
 
     <span class="c1"># Raise an error if not all decision variables are used</span>
     <span class="k">if</span> <span class="n">remaining_dvars</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Not all dvars were included in q2vars: </span><span class="si">{</span><span class="n">remaining_dvars</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Not all dvars were included in q2vars: </span><span class="si">{</span><span class="n">remaining_dvars</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="c1"># Prepare the individual qrac circuit and combine them into a multi qubit circuit</span>
     <span class="n">qracs</span> <span class="o">=</span> <span class="p">[</span><span class="n">_qrac_state_prep_1q</span><span class="p">(</span><span class="n">qi_bits</span><span class="p">)</span> <span class="k">for</span> <span class="n">qi_bits</span> <span class="ow">in</span> <span class="n">variable_mappings</span><span class="p">]</span>
@@ -677,28 +677,28 @@
 <div class="viewcode-block" id="QuantumRandomAccessEncoding">
 <a class="viewcode-back" href="../../../../stubs/qiskit_optimization.algorithms.qrao.QuantumRandomAccessEncoding.html#qiskit_optimization.algorithms.qrao.QuantumRandomAccessEncoding">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">QuantumRandomAccessEncoding</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;This class specifies a Quantum Random Access Code that can be used to encode</span>
+<span class="w">    </span><span class="sd">"""This class specifies a Quantum Random Access Code that can be used to encode</span>
 <span class="sd">    the binary variables of a QUBO (quadratic unconstrained binary optimization</span>
 <span class="sd">    problem).</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="c1"># This defines the convention of the Pauli operators (and their ordering)</span>
     <span class="c1"># for each encoding.</span>
     <span class="n">_OPERATORS</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="p">(</span><span class="n">SparsePauliOp</span><span class="p">(</span><span class="s2">&quot;Z&quot;</span><span class="p">),),</span>  <span class="c1"># (1,1,1) QRAC</span>
-        <span class="p">(</span><span class="n">SparsePauliOp</span><span class="p">(</span><span class="s2">&quot;X&quot;</span><span class="p">),</span> <span class="n">SparsePauliOp</span><span class="p">(</span><span class="s2">&quot;Z&quot;</span><span class="p">)),</span>  <span class="c1"># (2,1,p) QRAC, p ≈ 0.85</span>
-        <span class="p">(</span><span class="n">SparsePauliOp</span><span class="p">(</span><span class="s2">&quot;X&quot;</span><span class="p">),</span> <span class="n">SparsePauliOp</span><span class="p">(</span><span class="s2">&quot;Y&quot;</span><span class="p">),</span> <span class="n">SparsePauliOp</span><span class="p">(</span><span class="s2">&quot;Z&quot;</span><span class="p">)),</span>  <span class="c1"># (3,1,p) QRAC, p ≈ 0.79</span>
+        <span class="p">(</span><span class="n">SparsePauliOp</span><span class="p">(</span><span class="s2">"Z"</span><span class="p">),),</span>  <span class="c1"># (1,1,1) QRAC</span>
+        <span class="p">(</span><span class="n">SparsePauliOp</span><span class="p">(</span><span class="s2">"X"</span><span class="p">),</span> <span class="n">SparsePauliOp</span><span class="p">(</span><span class="s2">"Z"</span><span class="p">)),</span>  <span class="c1"># (2,1,p) QRAC, p ≈ 0.85</span>
+        <span class="p">(</span><span class="n">SparsePauliOp</span><span class="p">(</span><span class="s2">"X"</span><span class="p">),</span> <span class="n">SparsePauliOp</span><span class="p">(</span><span class="s2">"Y"</span><span class="p">),</span> <span class="n">SparsePauliOp</span><span class="p">(</span><span class="s2">"Z"</span><span class="p">)),</span>  <span class="c1"># (3,1,p) QRAC, p ≈ 0.79</span>
     <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">max_vars_per_qubit</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Args:</span>
 <span class="sd">            max_vars_per_qubit: The maximum number of decision variables per qubit.</span>
 <span class="sd">                Integer values 1, 2 and 3 are supported (default to 3).</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">max_vars_per_qubit</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;max_vars_per_qubit must be 1, 2, or 3&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"max_vars_per_qubit must be 1, 2, or 3"</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_ops</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_OPERATORS</span><span class="p">[</span><span class="n">max_vars_per_qubit</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_qubit_op</span><span class="p">:</span> <span class="n">SparsePauliOp</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
@@ -710,94 +710,94 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">num_qubits</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Number of qubits&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Number of qubits"""</span>
         <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_q2vars</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">num_vars</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Number of decision variables&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Number of decision variables"""</span>
         <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_var2op</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">max_vars_per_qubit</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Maximum number of variables per qubit&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Maximum number of variables per qubit"""</span>
         <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_ops</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">var2op</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">SparsePauliOp</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Maps each decision variable to ``(qubit_index, operator)``&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Maps each decision variable to ``(qubit_index, operator)``"""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_var2op</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">q2vars</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Each element contains the list of decision variable indices encoded on that qubit&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Each element contains the list of decision variable indices encoded on that qubit"""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_q2vars</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">compression_ratio</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Compression ratio. Number of decision variables divided by number of qubits&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Compression ratio. Number of decision variables divided by number of qubits"""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">num_vars</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">num_qubits</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">minimum_recovery_probability</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Minimum recovery probability, as set by ``max_vars_per_qubit``&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Minimum recovery probability, as set by ``max_vars_per_qubit``"""</span>
         <span class="n">n</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_vars_per_qubit</span>
         <span class="k">return</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">n</span><span class="p">))</span> <span class="o">/</span> <span class="mi">2</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">qubit_op</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SparsePauliOp</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Relaxed Hamiltonian operator.</span>
+<span class="w">        </span><span class="sd">"""Relaxed Hamiltonian operator.</span>
 
 <span class="sd">        Raises:</span>
 <span class="sd">            RuntimeError: If the objective function has not been set yet. Use the ``encode`` method</span>
 <span class="sd">                to construct the Hamiltonian, or make sure that the objective function has been set.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_qubit_op</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
-                <span class="s2">&quot;Cannot return the relaxed Hamiltonian operator: no objective function has been &quot;</span>
-                <span class="s2">&quot;provided yet. Use the ``encode`` method to construct the Hamiltonian, or make &quot;</span>
-                <span class="s2">&quot;sure that the objective function has been set.&quot;</span>
+                <span class="s2">"Cannot return the relaxed Hamiltonian operator: no objective function has been "</span>
+                <span class="s2">"provided yet. Use the ``encode`` method to construct the Hamiltonian, or make "</span>
+                <span class="s2">"sure that the objective function has been set."</span>
             <span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_qubit_op</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">offset</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Relaxed Hamiltonian offset</span>
+<span class="w">        </span><span class="sd">"""Relaxed Hamiltonian offset</span>
 
 <span class="sd">        Raises:</span>
 <span class="sd">            RuntimeError: If the offset has not been set yet. Use the ``encode`` method to construct</span>
 <span class="sd">                the Hamiltonian, or make sure that the objective function has been set.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_offset</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
-                <span class="s2">&quot;Cannot return the relaxed Hamiltonian offset: The offset attribute cannot be &quot;</span>
-                <span class="s2">&quot;accessed until the ``encode`` method has been called to generate the qubit &quot;</span>
-                <span class="s2">&quot;Hamiltonian. Please call ``encode`` first.&quot;</span>
+                <span class="s2">"Cannot return the relaxed Hamiltonian offset: The offset attribute cannot be "</span>
+                <span class="s2">"accessed until the ``encode`` method has been called to generate the qubit "</span>
+                <span class="s2">"Hamiltonian. Please call ``encode`` first."</span>
             <span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_offset</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">problem</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuadraticProgram</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;The ``QuadraticProgram``  encoding a QUBO optimization problem</span>
+<span class="w">        </span><span class="sd">"""The ``QuadraticProgram``  encoding a QUBO optimization problem</span>
 
 <span class="sd">        Raises:</span>
 <span class="sd">            RuntimeError: If the ``QuadraticProgram`` has not been set yet. Use the ``encode``</span>
 <span class="sd">                method to set the problem.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_problem</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
-                <span class="s2">&quot;This object has not been associated with a ``QuadraticProgram``. &quot;</span>
-                <span class="s2">&quot;Please use the ``encode`` method to set the problem.&quot;</span>
+                <span class="s2">"This object has not been associated with a ``QuadraticProgram``. "</span>
+                <span class="s2">"Please use the ``encode`` method to set the problem."</span>
             <span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_problem</span>
 
 <div class="viewcode-block" id="QuantumRandomAccessEncoding.freeze">
 <a class="viewcode-back" href="../../../../stubs/qiskit_optimization.algorithms.qrao.QuantumRandomAccessEncoding.html#qiskit_optimization.algorithms.qrao.QuantumRandomAccessEncoding.freeze">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">freeze</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Freeze the object to prevent further modification.</span>
+<span class="w">        </span><span class="sd">"""Freeze the object to prevent further modification.</span>
 
 <span class="sd">        Once an instance of this class is frozen, ``encode`` can no longer be called.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_frozen</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_qubit_op</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_qubit_op</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">atol</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_frozen</span> <span class="o">=</span> <span class="kc">True</span></div>
@@ -805,11 +805,11 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">frozen</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Whether the object is frozen or not.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Whether the object is frozen or not."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_frozen</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_add_variables</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">variables</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Add variables to the Encoding object.</span>
+<span class="w">        </span><span class="sd">"""Add variables to the Encoding object.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            variables: A list of variable indices to be added.</span>
@@ -818,7 +818,7 @@
 <span class="sd">            ValueError: If added variables are not unique.</span>
 <span class="sd">            ValueError: If added variables collide with existing ones.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># NOTE: If this is called multiple times, it *always* adds an</span>
         <span class="c1"># additional qubit (see final line), even if aggregating them into a</span>
         <span class="c1"># single call would have resulted in fewer qubits.</span>
@@ -829,12 +829,12 @@
 
         <span class="c1"># Check if variables are unique</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">variables</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">variables</span><span class="p">)):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Added variables must be unique&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Added variables must be unique"</span><span class="p">)</span>
 
         <span class="c1"># Check if variables collide with existing ones</span>
         <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">variables</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_var2op</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Added variables cannot collide with existing ones&quot;</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Added variables cannot collide with existing ones"</span><span class="p">)</span>
 
         <span class="c1"># Calculate the number of new qubits required for the added variables.</span>
         <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_ops</span><span class="p">)</span>
@@ -851,12 +851,12 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">_q2vars</span><span class="p">[</span><span class="n">qubit_index</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_add_term</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">w</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">*</span><span class="n">variables</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Add a term to the Hamiltonian.</span>
+<span class="w">        </span><span class="sd">"""Add a term to the Hamiltonian.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            weight: the coefficient for the term</span>
 <span class="sd">            *variables: the list of variables for the term</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Eq. (31) in https://arxiv.org/abs/2111.03167 assumes a weight-2</span>
         <span class="c1"># Pauli operator.  To generalize, we replace the `d` in that equation</span>
         <span class="c1"># with `d_prime`, defined as follows:</span>
@@ -871,7 +871,7 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">_qubit_op</span> <span class="o">+=</span> <span class="n">op</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_term2op</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">variables</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SparsePauliOp</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Construct a ``SparsePauliOp`` that is a tensor product of encoded decision variables.</span>
+<span class="w">        </span><span class="sd">"""Construct a ``SparsePauliOp`` that is a tensor product of encoded decision variables.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            *variables: The indices of the decision variables to encode.</span>
@@ -883,13 +883,13 @@
 <span class="sd">            QiskitOptimizationError: If any of the decision variables to be encoded collide in qubit</span>
 <span class="sd">            space.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">ops</span> <span class="o">=</span> <span class="p">[</span><span class="n">SparsePauliOp</span><span class="p">(</span><span class="s2">&quot;I&quot;</span><span class="p">)]</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">num_qubits</span>
+<span class="sd">        """</span>
+        <span class="n">ops</span> <span class="o">=</span> <span class="p">[</span><span class="n">SparsePauliOp</span><span class="p">(</span><span class="s2">"I"</span><span class="p">)]</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">num_qubits</span>
         <span class="n">done</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
         <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">variables</span><span class="p">:</span>
             <span class="n">pos</span><span class="p">,</span> <span class="n">op</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_var2op</span><span class="p">[</span><span class="n">x</span><span class="p">]</span>
             <span class="k">if</span> <span class="n">pos</span> <span class="ow">in</span> <span class="n">done</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Collision of variables: </span><span class="si">{</span><span class="n">variables</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Collision of variables: </span><span class="si">{</span><span class="n">variables</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
             <span class="n">ops</span><span class="p">[</span><span class="n">pos</span><span class="p">]</span> <span class="o">=</span> <span class="n">op</span>
             <span class="n">done</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">pos</span><span class="p">)</span>
         <span class="n">pauli_op</span> <span class="o">=</span> <span class="n">reduce</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="n">x</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="n">y</span><span class="p">),</span> <span class="n">ops</span><span class="p">)</span>
@@ -899,7 +899,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">_generate_ising_coefficients</span><span class="p">(</span>
         <span class="n">problem</span><span class="p">:</span> <span class="n">QuadraticProgram</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Generate coefficients of Hamiltonian from a given problem.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Generate coefficients of Hamiltonian from a given problem."""</span>
         <span class="n">num_vars</span> <span class="o">=</span> <span class="n">problem</span><span class="o">.</span><span class="n">get_num_vars</span><span class="p">()</span>
 
         <span class="c1"># set a sign corresponding to a maximized or minimized problem:</span>
@@ -936,14 +936,14 @@
 
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_find_variable_partition</span><span class="p">(</span><span class="n">quad</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Find the variable partition of the quad based on the node coloring of the graph</span>
+<span class="w">        </span><span class="sd">"""Find the variable partition of the quad based on the node coloring of the graph</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            coefficients of the quadratic part of the Hamiltonian.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            A dictionary of the variable partition of the quad based on the node coloring.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># pylint: disable=E1101</span>
         <span class="n">color2node</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">list</span><span class="p">)</span>
         <span class="n">num_nodes</span> <span class="o">=</span> <span class="n">quad</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
@@ -958,10 +958,10 @@
 <div class="viewcode-block" id="QuantumRandomAccessEncoding.encode">
 <a class="viewcode-back" href="../../../../stubs/qiskit_optimization.algorithms.qrao.QuantumRandomAccessEncoding.html#qiskit_optimization.algorithms.qrao.QuantumRandomAccessEncoding.encode">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">encode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">problem</span><span class="p">:</span> <span class="n">QuadraticProgram</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Encodes a given ``QuadraticProgram`` as a (n,1,p) Quantum Random Access Code (QRAC)</span>
 <span class="sd">        relaxed Hamiltonian. It accomplishes this by mapping each binary decision variable to one</span>
-<span class="sd">        qubit of the QRAC. The encoding is designed to ensure that the problem&#39;s objective function</span>
+<span class="sd">        qubit of the QRAC. The encoding is designed to ensure that the problem's objective function</span>
 <span class="sd">        commutes with the QRAC encoding.</span>
 
 <span class="sd">        After the function is called, it sets the following attributes:</span>
@@ -976,29 +976,29 @@
 <span class="sd">            QiskitOptimizationError: If this method is called more than once on the same object.</span>
 <span class="sd">            QiskitOptimizationError: If the problem contains non-binary variables.</span>
 <span class="sd">            QiskitOptimizationError: If the problem contains constraints.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Ensure the Encoding object is not already used</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_frozen</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span>
-                <span class="s2">&quot;Cannot reuse an Encoding object that has already been used. &quot;</span>
-                <span class="s2">&quot;Please create a new Encoding object and call encode() on it.&quot;</span>
+                <span class="s2">"Cannot reuse an Encoding object that has already been used. "</span>
+                <span class="s2">"Please create a new Encoding object and call encode() on it."</span>
             <span class="p">)</span>
 
         <span class="c1"># Check for non-binary variables</span>
         <span class="k">if</span> <span class="n">problem</span><span class="o">.</span><span class="n">get_num_vars</span><span class="p">()</span> <span class="o">&gt;</span> <span class="n">problem</span><span class="o">.</span><span class="n">get_num_binary_vars</span><span class="p">():</span>
             <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span>
-                <span class="s2">&quot;All variables must be binary. &quot;</span>
-                <span class="s2">&quot;Please convert integer variables to binary variables using the&quot;</span>
-                <span class="s2">&quot;``QuadraticProgramToQubo`` converter. &quot;</span>
-                <span class="s2">&quot;Continuous variables are not supported by the QRAO algorithm.&quot;</span>
+                <span class="s2">"All variables must be binary. "</span>
+                <span class="s2">"Please convert integer variables to binary variables using the"</span>
+                <span class="s2">"``QuadraticProgramToQubo`` converter. "</span>
+                <span class="s2">"Continuous variables are not supported by the QRAO algorithm."</span>
             <span class="p">)</span>
 
         <span class="c1"># Check for constraints</span>
         <span class="k">if</span> <span class="n">problem</span><span class="o">.</span><span class="n">linear_constraints</span> <span class="ow">or</span> <span class="n">problem</span><span class="o">.</span><span class="n">quadratic_constraints</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span>
-                <span class="s2">&quot;The problem cannot contain constraints. &quot;</span>
-                <span class="s2">&quot;Please convert constraints to penalty terms of the objective function using the &quot;</span>
-                <span class="s2">&quot;``QuadraticProgramToQubo`` converter.&quot;</span>
+                <span class="s2">"The problem cannot contain constraints. "</span>
+                <span class="s2">"Please convert constraints to penalty terms of the objective function using the "</span>
+                <span class="s2">"``QuadraticProgramToQubo`` converter."</span>
             <span class="p">)</span>
 
         <span class="n">num_vars</span> <span class="o">=</span> <span class="n">problem</span><span class="o">.</span><span class="n">get_num_vars</span><span class="p">()</span>
@@ -1031,7 +1031,7 @@
 <div class="viewcode-block" id="QuantumRandomAccessEncoding.state_preparation_circuit">
 <a class="viewcode-back" href="../../../../stubs/qiskit_optimization.algorithms.qrao.QuantumRandomAccessEncoding.html#qiskit_optimization.algorithms.qrao.QuantumRandomAccessEncoding.state_preparation_circuit">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">state_preparation_circuit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">QuantumCircuit</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Generate a circuit that prepares the state corresponding to the given binary string.</span>
 
 <span class="sd">        Args:</span>
@@ -1039,7 +1039,7 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            A QuantumCircuit that prepares the state corresponding to the given binary string.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="n">_qrac_state_prep_multi_qubit</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">q2vars</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_vars_per_qubit</span><span class="p">)</span></div>
 </div>
 
@@ -1067,7 +1067,7 @@
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2018, 2025, Qiskit Optimization Development Team
+                Copyright &#169; 2018, 2026, Qiskit Optimization Development Team
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             

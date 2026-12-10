@@ -453,29 +453,38 @@
           </label>
         </div>
         <article role="main">
-          <br><br><br><section id="multistartoptimizer">
+          <br><br><br><div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Qiskit Optimization is no longer officially supported by IBM</strong>.
+While you may continue to use or extend it under the Apache 2.0 license, please note that
+it is provided as-is and without official support. For a fully supported solution and
+extended mapping features, migrate to the
+<a class="reference external" href="https://github.com/Qiskit/qiskit-addon-opt-mapper">qiskit-addon-opt-mapper</a> library
+(<a class="reference external" href="https://qisk.it/migrate-to-opt-mapper">migration guide</a>).</p>
+</div>
+<section id="multistartoptimizer">
 <h1>MultiStartOptimizer<a class="headerlink" href="#multistartoptimizer" title="Link to this heading">¶</a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="qiskit_optimization.algorithms.MultiStartOptimizer">
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">MultiStartOptimizer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">trials</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clip</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/qiskit_optimization/algorithms/multistart_optimizer.html#MultiStartOptimizer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qiskit_optimization.algorithms.MultiStartOptimizer" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference internal" href="qiskit_optimization.algorithms.OptimizationAlgorithm.html#qiskit_optimization.algorithms.OptimizationAlgorithm" title="qiskit_optimization.algorithms.optimization_algorithm.OptimizationAlgorithm"><code class="xref py py-class docutils literal notranslate"><span class="pre">OptimizationAlgorithm</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/abc.html#abc.ABC" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ABC</span></code></a></p>
+<dd><p>Bases: <a class="reference internal" href="qiskit_optimization.algorithms.OptimizationAlgorithm.html#qiskit_optimization.algorithms.OptimizationAlgorithm" title="qiskit_optimization.algorithms.optimization_algorithm.OptimizationAlgorithm"><code class="xref py py-class docutils literal notranslate"><span class="pre">OptimizationAlgorithm</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/abc.html#abc.ABC" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ABC</span></code></a></p>
 <p>An abstract class that implements multi start optimization and should be sub-classed by
 other optimizers.</p>
 <p>Constructs an instance of this optimizer.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>trials</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>) – The number of trials for multi-start method. The first trial is solved with
+<li><p><strong>trials</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – The number of trials for multi-start method. The first trial is solved with
 the initial guess of zero. If more than one trial is specified then
 initial guesses are uniformly drawn from <code class="docutils literal notranslate"><span class="pre">[lowerbound,</span> <span class="pre">upperbound]</span></code>
 with potential clipping.</p></li>
-<li><p><strong>clip</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><em>float</em></a>) – Clipping parameter for the initial guesses in the multi-start method.
+<li><p><strong>clip</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Clipping parameter for the initial guesses in the multi-start method.
 If a variable is unbounded then the lower bound and/or upper bound are replaced
 with the <code class="docutils literal notranslate"><span class="pre">-clip</span></code> or <code class="docutils literal notranslate"><span class="pre">clip</span></code> values correspondingly for the initial guesses.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(in Python v3.13)"><strong>ValueError</strong></a> – if the variable trials has a value smaller than 1.</p>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – if the variable trials has a value smaller than 1.</p>
 </dd>
 </dl>
 <p class="rubric">Attributes</p>
@@ -514,7 +523,7 @@ with the <code class="docutils literal notranslate"><span class="pre">-clip</spa
 <dd class="field-even"><p>Returns the incompatibility message. If the message is empty no issues were found.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)">str</a></p>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -531,7 +540,7 @@ with the <code class="docutils literal notranslate"><span class="pre">-clip</spa
 <dd class="field-even"><p>Returns True if the problem is compatible, False otherwise.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.13)">bool</a></p>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)">bool</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -543,7 +552,7 @@ with the <code class="docutils literal notranslate"><span class="pre">-clip</spa
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>minimize</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Callable" title="(in Python v3.13)"><em>Callable</em></a><em>[</em><em>[</em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.3)"><em>ndarray</em></a><em>]</em><em>, </em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.13)"><em>tuple</em></a><em>[</em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.3)"><em>ndarray</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.13)"><em>Any</em></a><em>]</em><em>]</em>) – A callable object that minimizes the problem specified</p></li>
+<li><p><strong>minimize</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Callable" title="(in Python v3.15)"><em>Callable</em></a><em>[</em><em>[</em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a><em>]</em><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em>[</em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><em>Any</em></a><em>]</em><em>]</em>) – A callable object that minimizes the problem specified</p></li>
 <li><p><strong>problem</strong> (<a class="reference internal" href="qiskit_optimization.QuadraticProgram.html#qiskit_optimization.QuadraticProgram" title="qiskit_optimization.problems.quadratic_program.QuadraticProgram"><em>QuadraticProgram</em></a>) – A problem to solve</p></li>
 </ul>
 </dd>
@@ -622,7 +631,7 @@ with the <code class="docutils literal notranslate"><span class="pre">-clip</spa
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2018, 2025, Qiskit Optimization Development Team
+                Copyright &#169; 2018, 2026, Qiskit Optimization Development Team
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             

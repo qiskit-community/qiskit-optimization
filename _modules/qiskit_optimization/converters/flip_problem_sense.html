@@ -465,7 +465,7 @@
 <span class="c1"># copyright notice, and modified files need to carry a notice indicating</span>
 <span class="c1"># that they have been altered from the originals.</span>
 
-<span class="sd">&quot;&quot;&quot;Converters to flip problem sense, e.g. maximization to minimization and vice versa.&quot;&quot;&quot;</span>
+<span class="sd">"""Converters to flip problem sense, e.g. maximization to minimization and vice versa."""</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
@@ -479,21 +479,21 @@
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_FlipProblemSense</span><span class="p">(</span><span class="n">QuadraticProgramConverter</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Flip the sense of a problem, e.g. converts from maximization to minimization and</span>
-<span class="sd">    vice versa, regardless of the current sense.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Flip the sense of a problem, e.g. converts from maximization to minimization and</span>
+<span class="sd">    vice versa, regardless of the current sense."""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_src_num_vars</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">convert</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">problem</span><span class="p">:</span> <span class="n">QuadraticProgram</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuadraticProgram</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Flip the sense of a problem.</span>
+<span class="w">        </span><span class="sd">"""Flip the sense of a problem.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            problem: The problem to be flipped.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            A converted problem, that has the flipped sense.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="c1"># copy original number of variables as reference.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_src_num_vars</span> <span class="o">=</span> <span class="n">problem</span><span class="o">.</span><span class="n">get_num_vars</span><span class="p">()</span>
@@ -512,7 +512,7 @@
         <span class="k">return</span> <span class="n">desired_problem</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_get_desired_sense</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">problem</span><span class="p">:</span> <span class="n">QuadraticProgram</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ObjSense</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Computes a desired sense of the problem. By default, flip the sense.</span>
 
 <span class="sd">        Args:</span>
@@ -521,14 +521,14 @@
 <span class="sd">        Returns:</span>
 <span class="sd">            A desired sense, if the problem was a minimization problem, then the sense is</span>
 <span class="sd">            maximization and vice versa.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">problem</span><span class="o">.</span><span class="n">objective</span><span class="o">.</span><span class="n">sense</span> <span class="o">==</span> <span class="n">ObjSense</span><span class="o">.</span><span class="n">MAXIMIZE</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">ObjSense</span><span class="o">.</span><span class="n">MINIMIZE</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">ObjSense</span><span class="o">.</span><span class="n">MAXIMIZE</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">interpret</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Convert the result of the converted problem back to that of the original problem.</span>
+<span class="w">        </span><span class="sd">"""Convert the result of the converted problem back to that of the original problem.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            x: The result of the converted problem or the given result in case of FAILURE.</span>
@@ -539,11 +539,11 @@
 <span class="sd">        Raises:</span>
 <span class="sd">            QiskitOptimizationError: if the number of variables in the result differs from</span>
 <span class="sd">                                     that of the original problem.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_src_num_vars</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;The number of variables in the passed result differs from &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;that of the original problem, should be </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_src_num_vars</span><span class="si">}</span><span class="s2">, but got </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="si">}</span><span class="s2">.&quot;</span>
+                <span class="sa">f</span><span class="s2">"The number of variables in the passed result differs from "</span>
+                <span class="sa">f</span><span class="s2">"that of the original problem, should be </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_src_num_vars</span><span class="si">}</span><span class="s2">, but got </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="si">}</span><span class="s2">."</span>
             <span class="p">)</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
 
@@ -551,8 +551,8 @@
 <div class="viewcode-block" id="MaximizeToMinimize">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.converters.MaximizeToMinimize.html#qiskit_optimization.converters.MaximizeToMinimize">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">MaximizeToMinimize</span><span class="p">(</span><span class="n">_FlipProblemSense</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert a maximization problem to a minimization problem only if it is a maximization</span>
-<span class="sd">    problem, otherwise problem&#39;s sense is unchanged.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Convert a maximization problem to a minimization problem only if it is a maximization</span>
+<span class="sd">    problem, otherwise problem's sense is unchanged."""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_get_desired_sense</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">problem</span><span class="p">:</span> <span class="n">QuadraticProgram</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ObjSense</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">ObjSense</span><span class="o">.</span><span class="n">MINIMIZE</span></div>
@@ -562,8 +562,8 @@
 <div class="viewcode-block" id="MinimizeToMaximize">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.converters.MinimizeToMaximize.html#qiskit_optimization.converters.MinimizeToMaximize">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">MinimizeToMaximize</span><span class="p">(</span><span class="n">_FlipProblemSense</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert a minimization problem to a maximization problem only if it is a minimization</span>
-<span class="sd">    problem, otherwise problem&#39;s sense is unchanged.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Convert a minimization problem to a maximization problem only if it is a minimization</span>
+<span class="sd">    problem, otherwise problem's sense is unchanged."""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_get_desired_sense</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">problem</span><span class="p">:</span> <span class="n">QuadraticProgram</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ObjSense</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">ObjSense</span><span class="o">.</span><span class="n">MAXIMIZE</span></div>
@@ -592,7 +592,7 @@
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2018, 2025, Qiskit Optimization Development Team
+                Copyright &#169; 2018, 2026, Qiskit Optimization Development Team
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             

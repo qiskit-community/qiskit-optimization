@@ -465,7 +465,7 @@
 <span class="c1"># copyright notice, and modified files need to carry a notice indicating</span>
 <span class="c1"># that they have been altered from the originals.</span>
 
-<span class="sd">&quot;&quot;&quot;Implementation of the warm start QAOA optimizer.&quot;&quot;&quot;</span>
+<span class="sd">"""Implementation of the warm start QAOA optimizer."""</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
@@ -488,13 +488,13 @@
 <div class="viewcode-block" id="BaseAggregator">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.algorithms.BaseAggregator.html#qiskit_optimization.algorithms.BaseAggregator">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">BaseAggregator</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;A base abstract class for aggregates results&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""A base abstract class for aggregates results"""</span>
 
 <div class="viewcode-block" id="BaseAggregator.aggregate">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.algorithms.BaseAggregator.html#qiskit_optimization.algorithms.BaseAggregator.aggregate">[docs]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">aggregate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">results</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">MinimumEigenOptimizationResult</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">SolutionSample</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Aggregates the results.</span>
 
 <span class="sd">        Args:</span>
@@ -502,7 +502,7 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">             Aggregated samples.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">raise</span> <span class="ne">NotImplementedError</span></div>
 </div>
 
@@ -511,25 +511,25 @@
 <div class="viewcode-block" id="MeanAggregator">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.algorithms.MeanAggregator.html#qiskit_optimization.algorithms.MeanAggregator">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">MeanAggregator</span><span class="p">(</span><span class="n">BaseAggregator</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Aggregates the results by averaging the probability of each sample.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Aggregates the results by averaging the probability of each sample."""</span>
 
 <div class="viewcode-block" id="MeanAggregator.aggregate">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.algorithms.MeanAggregator.html#qiskit_optimization.algorithms.MeanAggregator.aggregate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">aggregate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">results</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">MinimumEigenOptimizationResult</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">SolutionSample</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Args:</span>
 <span class="sd">            results: List of result objects that need to be combined.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">             Aggregated samples by averaging them.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="c1"># Use a dict for fast solution look-up</span>
         <span class="c1"># Key: sample code, value: tuple of fval, probability</span>
         <span class="n">dict_samples</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
 
         <span class="k">def</span><span class="w"> </span><span class="nf">_to_string</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-            <span class="k">return</span> <span class="s2">&quot;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">v</span><span class="p">))</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">x</span><span class="p">)</span>
+            <span class="k">return</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">v</span><span class="p">))</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">x</span><span class="p">)</span>
 
         <span class="k">def</span><span class="w"> </span><span class="nf">_from_string</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="nb">float</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">string</span><span class="p">])</span>
@@ -569,14 +569,14 @@
 <div class="viewcode-block" id="WarmStartQAOAFactory">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.algorithms.WarmStartQAOAFactory.html#qiskit_optimization.algorithms.WarmStartQAOAFactory">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">WarmStartQAOAFactory</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    A factory that produces quantum circuits for the QAOA implementation. The methods of this</span>
 <span class="sd">    factory can be overridden to modify behavior of QAOA. This implementation generates quantum</span>
 <span class="sd">    circuits for initial state and mixer to warm start QAOA.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">epsilon</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Args:</span>
 <span class="sd">            epsilon: the regularization parameter that changes the initial variables according to</span>
 <span class="sd">                xi = epsilon if xi &lt; epsilon</span>
@@ -586,18 +586,18 @@
 
 <span class="sd">        Raises:</span>
 <span class="sd">            QiskitOptimizationError: if ``epsilon`` is not in the range [0, 0.5].</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">epsilon</span> <span class="o">&lt;</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="n">epsilon</span> <span class="o">&gt;</span> <span class="mf">0.5</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Epsilon for warm-start QAOA needs to be between 0 and 0.5, &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;actual value: </span><span class="si">{</span><span class="n">epsilon</span><span class="si">}</span><span class="s2">&quot;</span>
+                <span class="sa">f</span><span class="s2">"Epsilon for warm-start QAOA needs to be between 0 and 0.5, "</span>
+                <span class="sa">f</span><span class="s2">"actual value: </span><span class="si">{</span><span class="n">epsilon</span><span class="si">}</span><span class="s2">"</span>
             <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_epsilon</span> <span class="o">=</span> <span class="n">epsilon</span>
 
 <div class="viewcode-block" id="WarmStartQAOAFactory.create_initial_variables">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.algorithms.WarmStartQAOAFactory.html#qiskit_optimization.algorithms.WarmStartQAOAFactory.create_initial_variables">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">create_initial_variables</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">solution</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Creates initial variable values to warm start QAOA.</span>
 
 <span class="sd">        Args:</span>
@@ -605,7 +605,7 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            A list of initial variables constructed from a relaxed solution.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">initial_variables</span> <span class="o">=</span> <span class="p">[]</span>
 
         <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="n">solution</span><span class="p">:</span>
@@ -622,7 +622,7 @@
 <div class="viewcode-block" id="WarmStartQAOAFactory.create_initial_state">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.algorithms.WarmStartQAOAFactory.html#qiskit_optimization.algorithms.WarmStartQAOAFactory.create_initial_state">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">create_initial_state</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">initial_variables</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">QuantumCircuit</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Creates an initial state quantum circuit to warm start QAOA.</span>
 
 <span class="sd">        Args:</span>
@@ -630,7 +630,7 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            A quantum circuit that represents initial state.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">circuit</span> <span class="o">=</span> <span class="n">QuantumCircuit</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">initial_variables</span><span class="p">))</span>
 
         <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">relaxed_value</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">initial_variables</span><span class="p">):</span>
@@ -643,7 +643,7 @@
 <div class="viewcode-block" id="WarmStartQAOAFactory.create_mixer">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.algorithms.WarmStartQAOAFactory.html#qiskit_optimization.algorithms.WarmStartQAOAFactory.create_mixer">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">create_mixer</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">initial_variables</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">QuantumCircuit</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Creates an evolved mixer circuit as Ry(theta)Rz(-2beta)Ry(-theta).</span>
 
 <span class="sd">        Args:</span>
@@ -651,9 +651,9 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            A quantum circuit to be used as a mixer in QAOA.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">circuit</span> <span class="o">=</span> <span class="n">QuantumCircuit</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">initial_variables</span><span class="p">))</span>
-        <span class="n">beta</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span><span class="s2">&quot;beta&quot;</span><span class="p">)</span>
+        <span class="n">beta</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span><span class="s2">"beta"</span><span class="p">)</span>
 
         <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">relaxed_value</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">initial_variables</span><span class="p">):</span>
             <span class="n">theta</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">arcsin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">relaxed_value</span><span class="p">))</span>
@@ -670,7 +670,7 @@
 <div class="viewcode-block" id="WarmStartQAOAOptimizer">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.algorithms.WarmStartQAOAOptimizer.html#qiskit_optimization.algorithms.WarmStartQAOAOptimizer">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">WarmStartQAOAOptimizer</span><span class="p">(</span><span class="n">MinimumEigenOptimizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;A meta-algorithm that uses a pre-solver to solve a relaxed version of the problem.</span>
+<span class="w">    </span><span class="sd">"""A meta-algorithm that uses a pre-solver to solve a relaxed version of the problem.</span>
 <span class="sd">    Users must implement their own pre solvers by inheriting from the base class.</span>
 
 <span class="sd">    References:</span>
@@ -678,7 +678,7 @@
 <span class="sd">        [1]: Daniel J. Egger et al., Warm-starting quantum optimization.</span>
 <span class="sd">            `arXiv:2009.10095 &lt;https://arxiv.org/abs/2009.10095&gt;`_</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>  <span class="c1"># pylint: disable=too-many-positional-arguments</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -692,7 +692,7 @@
         <span class="n">penalty</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">converters</span><span class="p">:</span> <span class="n">QuadraticProgramConverter</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="n">QuadraticProgramConverter</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initializes the optimizer. For correct initialization either</span>
+<span class="w">        </span><span class="sd">"""Initializes the optimizer. For correct initialization either</span>
 <span class="sd">            ``epsilon`` or ``circuit_factory`` must be passed. If only ``epsilon`` is specified</span>
 <span class="sd">            (either an explicit value or the default one), then an instance of</span>
 <span class="sd">            :class:`~qiskit.optimization.algorithms.WarmStartQAOACircuitFactory` is created.</span>
@@ -726,11 +726,11 @@
 
 <span class="sd">        Raises:</span>
 <span class="sd">            QiskitOptimizationError: if ``epsilon`` is not in the range [0, 0.5].</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">epsilon</span> <span class="o">&lt;</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="n">epsilon</span> <span class="o">&gt;</span> <span class="mf">0.5</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Epsilon for warm-start QAOA needs to be between 0 and 0.5, &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;actual value: </span><span class="si">{</span><span class="n">epsilon</span><span class="si">}</span><span class="s2">&quot;</span>
+                <span class="sa">f</span><span class="s2">"Epsilon for warm-start QAOA needs to be between 0 and 0.5, "</span>
+                <span class="sa">f</span><span class="s2">"actual value: </span><span class="si">{</span><span class="n">epsilon</span><span class="si">}</span><span class="s2">"</span>
             <span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_pre_solver</span> <span class="o">=</span> <span class="n">pre_solver</span>
@@ -752,7 +752,7 @@
 <div class="viewcode-block" id="WarmStartQAOAOptimizer.solve">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.algorithms.WarmStartQAOAOptimizer.html#qiskit_optimization.algorithms.WarmStartQAOAOptimizer.solve">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">solve</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">problem</span><span class="p">:</span> <span class="n">QuadraticProgram</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MinimumEigenOptimizationResult</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Tries to solves the given problem using the optimizer.</span>
+<span class="w">        </span><span class="sd">"""Tries to solves the given problem using the optimizer.</span>
 
 <span class="sd">        The pre-solver is run to warm-start the solver. Next, the optimizer is run</span>
 <span class="sd">        to try to solve the optimization problem.</span>
@@ -764,18 +764,18 @@
 <span class="sd">            The result of the optimizer applied to the problem.</span>
 
 <span class="sd">        Raises:</span>
-<span class="sd">            QiskitOptimizationError: If problem not compatible or the presolver can&#39;t solve</span>
+<span class="sd">            QiskitOptimizationError: If problem not compatible or the presolver can't solve</span>
 <span class="sd">                a problem.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="n">message</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_compatibility_msg</span><span class="p">(</span><span class="n">problem</span><span class="p">)</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">message</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Incompatible problem: </span><span class="si">{</span><span class="n">message</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Incompatible problem: </span><span class="si">{</span><span class="n">message</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="c1"># convert problem to minimization QUBO or another form if converters are specified</span>
         <span class="n">converted_problem</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_convert</span><span class="p">(</span><span class="n">problem</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_converters</span><span class="p">)</span>
 
-        <span class="c1"># if the pre-solver can&#39;t solve the problem then it should be relaxed.</span>
+        <span class="c1"># if the pre-solver can't solve the problem then it should be relaxed.</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_relax_for_pre_solver</span><span class="p">:</span>
             <span class="n">pre_solver_problem</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_relax_problem</span><span class="p">(</span><span class="n">converted_problem</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
@@ -784,7 +784,7 @@
         <span class="n">opt_result</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pre_solver</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">pre_solver_problem</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">opt_result</span><span class="o">.</span><span class="n">status</span> <span class="o">!=</span> <span class="n">OptimizationResultStatus</span><span class="o">.</span><span class="n">SUCCESS</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Presolver returned status </span><span class="si">{</span><span class="n">opt_result</span><span class="o">.</span><span class="n">status</span><span class="si">}</span><span class="s2">, &quot;</span> <span class="sa">f</span><span class="s2">&quot;the problem can&#39;t be solved&quot;</span>
+                <span class="sa">f</span><span class="s2">"Presolver returned status </span><span class="si">{</span><span class="n">opt_result</span><span class="o">.</span><span class="n">status</span><span class="si">}</span><span class="s2">, "</span> <span class="sa">f</span><span class="s2">"the problem can't be solved"</span>
             <span class="p">)</span>
 
         <span class="c1"># we pick only a certain number of the pre-solved solutions.</span>
@@ -807,7 +807,7 @@
             <span class="n">results</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_solve_internal</span><span class="p">(</span><span class="n">operator</span><span class="p">,</span> <span class="n">offset</span><span class="p">,</span> <span class="n">converted_problem</span><span class="p">,</span> <span class="n">problem</span><span class="p">))</span>
 
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">results</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
-            <span class="c1"># there&#39;s no need to call _interpret, it is already done by MinimumEigenOptimizer</span>
+            <span class="c1"># there's no need to call _interpret, it is already done by MinimumEigenOptimizer</span>
             <span class="k">return</span> <span class="n">results</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">samples</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_aggregator</span><span class="o">.</span><span class="n">aggregate</span><span class="p">(</span><span class="n">results</span><span class="p">)</span>
@@ -828,7 +828,7 @@
 
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_relax_problem</span><span class="p">(</span><span class="n">problem</span><span class="p">:</span> <span class="n">QuadraticProgram</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuadraticProgram</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Change all variables to continuous.</span>
 
 <span class="sd">        Args:</span>
@@ -836,7 +836,7 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            A copy of the original problem where all variables are continuous.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">relaxed_problem</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">problem</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">variable</span> <span class="ow">in</span> <span class="n">relaxed_problem</span><span class="o">.</span><span class="n">variables</span><span class="p">:</span>
             <span class="n">variable</span><span class="o">.</span><span class="n">vartype</span> <span class="o">=</span> <span class="n">VarType</span><span class="o">.</span><span class="n">CONTINUOUS</span>
@@ -867,7 +867,7 @@
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2018, 2025, Qiskit Optimization Development Team
+                Copyright &#169; 2018, 2026, Qiskit Optimization Development Team
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             

@@ -453,7 +453,16 @@
           </label>
         </div>
         <article role="main">
-          <br><br><br><section id="cobylaoptimizer">
+          <br><br><br><div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Qiskit Optimization is no longer officially supported by IBM</strong>.
+While you may continue to use or extend it under the Apache 2.0 license, please note that
+it is provided as-is and without official support. For a fully supported solution and
+extended mapping features, migrate to the
+<a class="reference external" href="https://github.com/Qiskit/qiskit-addon-opt-mapper">qiskit-addon-opt-mapper</a> library
+(<a class="reference external" href="https://qisk.it/migrate-to-opt-mapper">migration guide</a>).</p>
+</div>
+<section id="cobylaoptimizer">
 <h1>CobylaOptimizer<a class="headerlink" href="#cobylaoptimizer" title="Link to this heading">¶</a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="qiskit_optimization.algorithms.CobylaOptimizer">
@@ -481,18 +490,18 @@ continuous variables.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>rhobeg</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><em>float</em></a>) – Reasonable initial changes to the variables.</p></li>
-<li><p><strong>rhoend</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><em>float</em></a>) – Final accuracy in the optimization (not precisely guaranteed).
+<li><p><strong>rhobeg</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Reasonable initial changes to the variables.</p></li>
+<li><p><strong>rhoend</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Final accuracy in the optimization (not precisely guaranteed).
 This is a lower bound on the size of the trust region.</p></li>
-<li><p><strong>disp</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a><em> | </em><em>None</em>) – Controls the frequency of output; 0 implies no output.
+<li><p><strong>disp</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> | </em><em>None</em>) – Controls the frequency of output; 0 implies no output.
 Feasible values are {0, 1, 2, 3}.</p></li>
-<li><p><strong>maxfun</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>) – Maximum number of function evaluations.</p></li>
-<li><p><strong>catol</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><em>float</em></a>) – Absolute tolerance for constraint violations.</p></li>
-<li><p><strong>trials</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>) – The number of trials for multi-start method. The first trial is solved with
+<li><p><strong>maxfun</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Maximum number of function evaluations.</p></li>
+<li><p><strong>catol</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Absolute tolerance for constraint violations.</p></li>
+<li><p><strong>trials</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – The number of trials for multi-start method. The first trial is solved with
 the initial guess of zero. If more than one trial is specified then
 initial guesses are uniformly drawn from <code class="docutils literal notranslate"><span class="pre">[lowerbound,</span> <span class="pre">upperbound]</span></code>
 with potential clipping.</p></li>
-<li><p><strong>clip</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><em>float</em></a>) – Clipping parameter for the initial guesses in the multi-start method.
+<li><p><strong>clip</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Clipping parameter for the initial guesses in the multi-start method.
 If a variable is unbounded then the lower bound and/or upper bound are replaced
 with the <code class="docutils literal notranslate"><span class="pre">-clip</span></code> or <code class="docutils literal notranslate"><span class="pre">clip</span></code> values correspondingly for the initial guesses.</p></li>
 </ul>
@@ -536,7 +545,7 @@ continuous variables, and otherwise, returns a message explaining the incompatib
 <dd class="field-even"><p>Returns a string describing the incompatibility.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)">str</a></p>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -553,7 +562,7 @@ continuous variables, and otherwise, returns a message explaining the incompatib
 <dd class="field-even"><p>Returns True if the problem is compatible, False otherwise.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.13)">bool</a></p>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)">bool</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -565,7 +574,7 @@ continuous variables, and otherwise, returns a message explaining the incompatib
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>minimize</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Callable" title="(in Python v3.13)"><em>Callable</em></a><em>[</em><em>[</em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.3)"><em>ndarray</em></a><em>]</em><em>, </em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.13)"><em>tuple</em></a><em>[</em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.3)"><em>ndarray</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.13)"><em>Any</em></a><em>]</em><em>]</em>) – A callable object that minimizes the problem specified</p></li>
+<li><p><strong>minimize</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Callable" title="(in Python v3.15)"><em>Callable</em></a><em>[</em><em>[</em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a><em>]</em><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em>[</em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><em>Any</em></a><em>]</em><em>]</em>) – A callable object that minimizes the problem specified</p></li>
 <li><p><strong>problem</strong> (<a class="reference internal" href="qiskit_optimization.QuadraticProgram.html#qiskit_optimization.QuadraticProgram" title="qiskit_optimization.problems.quadratic_program.QuadraticProgram"><em>QuadraticProgram</em></a>) – A problem to solve</p></li>
 </ul>
 </dd>
@@ -644,7 +653,7 @@ continuous variables, and otherwise, returns a message explaining the incompatib
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2018, 2025, Qiskit Optimization Development Team
+                Copyright &#169; 2018, 2026, Qiskit Optimization Development Team
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             

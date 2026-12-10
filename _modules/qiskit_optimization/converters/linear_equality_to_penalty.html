@@ -465,7 +465,7 @@
 <span class="c1"># copyright notice, and modified files need to carry a notice indicating</span>
 <span class="c1"># that they have been altered from the originals.</span>
 
-<span class="sd">&quot;&quot;&quot;Converter to convert a problem with equality constraints to unconstrained with penalty terms.&quot;&quot;&quot;</span>
+<span class="sd">"""Converter to convert a problem with equality constraints to unconstrained with penalty terms."""</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
@@ -485,15 +485,15 @@
 <div class="viewcode-block" id="LinearEqualityToPenalty">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.converters.LinearEqualityToPenalty.html#qiskit_optimization.converters.LinearEqualityToPenalty">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">LinearEqualityToPenalty</span><span class="p">(</span><span class="n">QuadraticProgramConverter</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert a problem with only equality constraints to unconstrained with penalty terms.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Convert a problem with only equality constraints to unconstrained with penalty terms."""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">penalty</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Args:</span>
 <span class="sd">            penalty: Penalty factor to scale equality constraints that are added to objective.</span>
 <span class="sd">                     If None is passed, a penalty factor will be automatically calculated on</span>
 <span class="sd">                     every conversion.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_src_num_vars</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_penalty</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">penalty</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_should_define_penalty</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">penalty</span> <span class="ow">is</span> <span class="kc">None</span>
@@ -501,7 +501,7 @@
 <div class="viewcode-block" id="LinearEqualityToPenalty.convert">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.converters.LinearEqualityToPenalty.html#qiskit_optimization.converters.LinearEqualityToPenalty.convert">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">convert</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">problem</span><span class="p">:</span> <span class="n">QuadraticProgram</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuadraticProgram</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Convert a problem with equality constraints into an unconstrained problem.</span>
+<span class="w">        </span><span class="sd">"""Convert a problem with equality constraints into an unconstrained problem.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            problem: The problem to be solved, that does not contain inequality constraints.</span>
@@ -511,7 +511,7 @@
 
 <span class="sd">        Raises:</span>
 <span class="sd">            QiskitOptimizationError: If an inequality constraint exists.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="c1"># create empty QuadraticProgram model</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_src_num_vars</span> <span class="o">=</span> <span class="n">problem</span><span class="o">.</span><span class="n">get_num_vars</span><span class="p">()</span>
@@ -532,7 +532,7 @@
             <span class="k">elif</span> <span class="n">x</span><span class="o">.</span><span class="n">vartype</span> <span class="o">==</span> <span class="n">Variable</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">INTEGER</span><span class="p">:</span>
                 <span class="n">dst</span><span class="o">.</span><span class="n">integer_var</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">lowerbound</span><span class="p">,</span> <span class="n">x</span><span class="o">.</span><span class="n">upperbound</span><span class="p">,</span> <span class="n">x</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unsupported vartype: </span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">vartype</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported vartype: </span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">vartype</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="c1"># get original objective terms</span>
         <span class="n">offset</span> <span class="o">=</span> <span class="n">problem</span><span class="o">.</span><span class="n">objective</span><span class="o">.</span><span class="n">constant</span>
@@ -545,8 +545,8 @@
 
             <span class="k">if</span> <span class="n">constraint</span><span class="o">.</span><span class="n">sense</span> <span class="o">!=</span> <span class="n">Constraint</span><span class="o">.</span><span class="n">Sense</span><span class="o">.</span><span class="n">EQ</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span>
-                    <span class="s2">&quot;An inequality constraint exists. &quot;</span>
-                    <span class="s2">&quot;The method supports only equality constraints.&quot;</span>
+                    <span class="s2">"An inequality constraint exists. "</span>
+                    <span class="s2">"The method supports only equality constraints."</span>
                 <span class="p">)</span>
 
             <span class="n">constant</span> <span class="o">=</span> <span class="n">constraint</span><span class="o">.</span><span class="n">rhs</span>
@@ -569,7 +569,7 @@
                     <span class="c1"># else create new key and value in the quadratic term dict</span>
 
                     <span class="c1"># according to implementation of quadratic terms in OptimizationModel,</span>
-                    <span class="c1"># don&#39;t need to multiply by 2, since loops run over (x, y) and (y, x).</span>
+                    <span class="c1"># don't need to multiply by 2, since loops run over (x, y) and (y, x).</span>
                     <span class="n">tup</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">j</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span>  <span class="c1"># type: ignore[assignment]</span>
                     <span class="n">quadratic</span><span class="p">[</span><span class="n">tup</span><span class="p">]</span> <span class="o">=</span> <span class="n">quadratic</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">tup</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">+</span> <span class="n">sense</span> <span class="o">*</span> <span class="n">penalty</span> <span class="o">*</span> <span class="n">coef_1</span> <span class="o">*</span> <span class="n">coef_2</span>
 
@@ -586,14 +586,14 @@
 
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_auto_define_penalty</span><span class="p">(</span><span class="n">problem</span><span class="p">:</span> <span class="n">QuadraticProgram</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Automatically define the penalty coefficient.</span>
+<span class="w">        </span><span class="sd">"""Automatically define the penalty coefficient.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            Return the minimum valid penalty factor calculated</span>
 <span class="sd">            from the upper bound and the lower bound of the objective function.</span>
 <span class="sd">            If a constraint has a float coefficient,</span>
 <span class="sd">            return the default value for the penalty factor.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">default_penalty</span> <span class="o">=</span> <span class="mf">1e5</span>
 
         <span class="c1"># Check coefficients of constraints.</span>
@@ -604,10 +604,10 @@
             <span class="n">terms</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">constraint</span><span class="o">.</span><span class="n">linear</span><span class="o">.</span><span class="n">to_array</span><span class="p">()</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
         <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">term</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">term</span><span class="o">.</span><span class="n">is_integer</span><span class="p">()</span> <span class="k">for</span> <span class="n">term</span> <span class="ow">in</span> <span class="n">terms</span><span class="p">):</span>
             <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-                <span class="s2">&quot;Warning: Using </span><span class="si">%f</span><span class="s2"> for the penalty coefficient because &quot;</span>
-                <span class="s2">&quot;a float coefficient exists in constraints. </span><span class="se">\n</span><span class="s2">&quot;</span>
-                <span class="s2">&quot;The value could be too small. &quot;</span>
-                <span class="s2">&quot;If so, set the penalty coefficient manually.&quot;</span><span class="p">,</span>
+                <span class="s2">"Warning: Using </span><span class="si">%f</span><span class="s2"> for the penalty coefficient because "</span>
+                <span class="s2">"a float coefficient exists in constraints. </span><span class="se">\n</span><span class="s2">"</span>
+                <span class="s2">"The value could be too small. "</span>
+                <span class="s2">"If so, set the penalty coefficient manually."</span><span class="p">,</span>
                 <span class="n">default_penalty</span><span class="p">,</span>
             <span class="p">)</span>
             <span class="k">return</span> <span class="n">default_penalty</span>
@@ -619,7 +619,7 @@
 <div class="viewcode-block" id="LinearEqualityToPenalty.interpret">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.converters.LinearEqualityToPenalty.html#qiskit_optimization.converters.LinearEqualityToPenalty.interpret">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">interpret</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Convert the result of the converted problem back to that of the original problem</span>
+<span class="w">        </span><span class="sd">"""Convert the result of the converted problem back to that of the original problem</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            x: The result of the converted problem or the given result in case of FAILURE.</span>
@@ -630,33 +630,33 @@
 <span class="sd">        Raises:</span>
 <span class="sd">            QiskitOptimizationError: if the number of variables in the result differs from</span>
 <span class="sd">                                     that of the original problem.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_src_num_vars</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span>
-                <span class="s2">&quot;The number of variables in the passed result differs from &quot;</span>
-                <span class="s2">&quot;that of the original problem.&quot;</span>
+                <span class="s2">"The number of variables in the passed result differs from "</span>
+                <span class="s2">"that of the original problem."</span>
             <span class="p">)</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">x</span><span class="p">)</span></div>
 
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">penalty</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the penalty factor used in conversion.</span>
+<span class="w">        </span><span class="sd">"""Returns the penalty factor used in conversion.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            The penalty factor used in conversion.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_penalty</span>
 
     <span class="nd">@penalty</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">penalty</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">penalty</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Set a new penalty factor.</span>
+<span class="w">        </span><span class="sd">"""Set a new penalty factor.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            penalty: The new penalty factor.</span>
 <span class="sd">                     If None is passed, a penalty factor will be automatically calculated</span>
 <span class="sd">                     on every conversion.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_penalty</span> <span class="o">=</span> <span class="n">penalty</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_should_define_penalty</span> <span class="o">=</span> <span class="n">penalty</span> <span class="ow">is</span> <span class="kc">None</span></div>
 
@@ -684,7 +684,7 @@
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2018, 2025, Qiskit Optimization Development Team
+                Copyright &#169; 2018, 2026, Qiskit Optimization Development Team
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             

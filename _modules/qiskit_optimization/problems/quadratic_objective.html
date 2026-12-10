@@ -465,7 +465,7 @@
 <span class="c1"># copyright notice, and modified files need to carry a notice indicating</span>
 <span class="c1"># that they have been altered from the originals.</span>
 
-<span class="sd">&quot;&quot;&quot;Quadratic Objective.&quot;&quot;&quot;</span>
+<span class="sd">"""Quadratic Objective."""</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
@@ -481,7 +481,7 @@
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">ObjSense</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Objective Sense Type.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Objective Sense Type."""</span>
 
     <span class="n">MINIMIZE</span> <span class="o">=</span> <span class="mi">1</span>
     <span class="n">MAXIMIZE</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
@@ -490,9 +490,9 @@
 <div class="viewcode-block" id="QuadraticObjective">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.problems.QuadraticObjective.html#qiskit_optimization.problems.QuadraticObjective">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">QuadraticObjective</span><span class="p">(</span><span class="n">QuadraticProgramElement</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Representation of quadratic objective function of the form:</span>
+<span class="w">    </span><span class="sd">"""Representation of quadratic objective function of the form:</span>
 <span class="sd">    constant + linear * x + x * quadratic * x.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">Sense</span> <span class="o">=</span> <span class="n">ObjSense</span>
 
@@ -506,7 +506,7 @@
         <span class="p">)</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">sense</span><span class="p">:</span> <span class="n">ObjSense</span> <span class="o">=</span> <span class="n">ObjSense</span><span class="o">.</span><span class="n">MINIMIZE</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Constructs a quadratic objective function.</span>
+<span class="w">        </span><span class="sd">"""Constructs a quadratic objective function.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            quadratic_program: The parent quadratic program.</span>
@@ -514,7 +514,7 @@
 <span class="sd">            linear: The coefficients of the linear part of the objective.</span>
 <span class="sd">            quadratic: The coefficients of the quadratic part of the objective.</span>
 <span class="sd">            sense: The optimization sense of the objective.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">quadratic_program</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_constant</span> <span class="o">=</span> <span class="n">constant</span>
         <span class="k">if</span> <span class="n">linear</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -527,29 +527,29 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">constant</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the constant part of the objective function.</span>
+<span class="w">        </span><span class="sd">"""Returns the constant part of the objective function.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            The constant part of the objective function.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_constant</span>
 
     <span class="nd">@constant</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">constant</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">constant</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Sets the constant part of the objective function.</span>
+<span class="w">        </span><span class="sd">"""Sets the constant part of the objective function.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            constant: The constant part of the objective function.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_constant</span> <span class="o">=</span> <span class="n">constant</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">linear</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LinearExpression</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the linear part of the objective function.</span>
+<span class="w">        </span><span class="sd">"""Returns the linear part of the objective function.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            The linear part of the objective function.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_linear</span>
 
     <span class="nd">@linear</span><span class="o">.</span><span class="n">setter</span>
@@ -557,21 +557,21 @@
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">linear</span><span class="p">:</span> <span class="n">ndarray</span> <span class="o">|</span> <span class="n">spmatrix</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Sets the coefficients of the linear part of the objective function.</span>
+<span class="w">        </span><span class="sd">"""Sets the coefficients of the linear part of the objective function.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            linear: The coefficients of the linear part of the objective function.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_linear</span> <span class="o">=</span> <span class="n">LinearExpression</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">quadratic_program</span><span class="p">,</span> <span class="n">linear</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">quadratic</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuadraticExpression</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the quadratic part of the objective function.</span>
+<span class="w">        </span><span class="sd">"""Returns the quadratic part of the objective function.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            The quadratic part of the objective function.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_quadratic</span>
 
     <span class="nd">@quadratic</span><span class="o">.</span><span class="n">setter</span>
@@ -581,36 +581,36 @@
             <span class="n">ndarray</span> <span class="o">|</span> <span class="n">spmatrix</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]]</span> <span class="o">|</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span><span class="p">],</span> <span class="nb">float</span><span class="p">]</span>
         <span class="p">),</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Sets the coefficients of the quadratic part of the objective function.</span>
+<span class="w">        </span><span class="sd">"""Sets the coefficients of the quadratic part of the objective function.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            quadratic: The coefficients of the quadratic part of the objective function.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_quadratic</span> <span class="o">=</span> <span class="n">QuadraticExpression</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">quadratic_program</span><span class="p">,</span> <span class="n">quadratic</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">sense</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ObjSense</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the sense of the objective function.</span>
+<span class="w">        </span><span class="sd">"""Returns the sense of the objective function.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            The sense of the objective function.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sense</span>
 
     <span class="nd">@sense</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">sense</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sense</span><span class="p">:</span> <span class="n">ObjSense</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Sets the sense of the objective function.</span>
+<span class="w">        </span><span class="sd">"""Sets the sense of the objective function.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            sense: The sense of the objective function.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_sense</span> <span class="o">=</span> <span class="n">sense</span>
 
 <div class="viewcode-block" id="QuadraticObjective.evaluate">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.problems.QuadraticObjective.html#qiskit_optimization.problems.QuadraticObjective.evaluate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">evaluate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">ndarray</span> <span class="o">|</span> <span class="nb">list</span> <span class="o">|</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Evaluate the quadratic objective for given variable values.</span>
+<span class="w">        </span><span class="sd">"""Evaluate the quadratic objective for given variable values.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            x: The values of the variables to be evaluated.</span>
@@ -621,12 +621,12 @@
 <span class="sd">        Raises:</span>
 <span class="sd">            QiskitOptimizationError: if the shape of the objective function does not match with</span>
 <span class="sd">                the number of variables.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">n</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">quadratic_program</span><span class="o">.</span><span class="n">get_num_vars</span><span class="p">()</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">linear</span><span class="o">.</span><span class="n">coefficients</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">quadratic</span><span class="o">.</span><span class="n">coefficients</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
             <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span>
-                <span class="s2">&quot;The shape of the objective function does not match with the number of variables. &quot;</span>
-                <span class="s2">&quot;Need to define the objective function after defining all variables&quot;</span>
+                <span class="s2">"The shape of the objective function does not match with the number of variables. "</span>
+                <span class="s2">"Need to define the objective function after defining all variables"</span>
             <span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">constant</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">linear</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">quadratic</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">x</span><span class="p">)</span></div>
 
@@ -634,7 +634,7 @@
 <div class="viewcode-block" id="QuadraticObjective.evaluate_gradient">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.problems.QuadraticObjective.html#qiskit_optimization.problems.QuadraticObjective.evaluate_gradient">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">evaluate_gradient</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">ndarray</span> <span class="o">|</span> <span class="nb">list</span> <span class="o">|</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Evaluate the gradient of the quadratic objective for given variable values.</span>
+<span class="w">        </span><span class="sd">"""Evaluate the gradient of the quadratic objective for given variable values.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            x: The values of the variables to be evaluated.</span>
@@ -645,12 +645,12 @@
 <span class="sd">        Raises:</span>
 <span class="sd">            QiskitOptimizationError: if the shape of the objective function does not match with</span>
 <span class="sd">                the number of variables.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">n</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">quadratic_program</span><span class="o">.</span><span class="n">get_num_vars</span><span class="p">()</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">linear</span><span class="o">.</span><span class="n">coefficients</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">quadratic</span><span class="o">.</span><span class="n">coefficients</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
             <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span>
-                <span class="s2">&quot;The shape of the objective function does not match with the number of variables. &quot;</span>
-                <span class="s2">&quot;Need to define the objective function after defining all variables&quot;</span>
+                <span class="s2">"The shape of the objective function does not match with the number of variables. "</span>
+                <span class="s2">"Need to define the objective function after defining all variables"</span>
             <span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">linear</span><span class="o">.</span><span class="n">evaluate_gradient</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">quadratic</span><span class="o">.</span><span class="n">evaluate_gradient</span><span class="p">(</span><span class="n">x</span><span class="p">)</span></div>
 
@@ -660,14 +660,14 @@
         <span class="kn">from</span><span class="w"> </span><span class="nn">..translators.prettyprint</span><span class="w"> </span><span class="kn">import</span> <span class="n">expr2str</span><span class="p">,</span> <span class="n">DEFAULT_TRUNCATE</span>
 
         <span class="n">expr_str</span> <span class="o">=</span> <span class="n">expr2str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">constant</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">linear</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">quadratic</span><span class="p">,</span> <span class="n">DEFAULT_TRUNCATE</span><span class="p">)</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;&lt;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_sense</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">expr_str</span><span class="si">}</span><span class="s2">&gt;&quot;</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"&lt;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_sense</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">expr_str</span><span class="si">}</span><span class="s2">&gt;"</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="c1"># pylint: disable=cyclic-import</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">..translators.prettyprint</span><span class="w"> </span><span class="kn">import</span> <span class="n">expr2str</span>
 
         <span class="n">expr_str</span> <span class="o">=</span> <span class="n">expr2str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">constant</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">linear</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">quadratic</span><span class="p">)</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_sense</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">expr_str</span><span class="si">}</span><span class="s2">&quot;</span></div>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_sense</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">expr_str</span><span class="si">}</span><span class="s2">"</span></div>
 
 </pre></div>
         </article>
@@ -693,7 +693,7 @@
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2018, 2025, Qiskit Optimization Development Team
+                Copyright &#169; 2018, 2026, Qiskit Optimization Development Team
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             

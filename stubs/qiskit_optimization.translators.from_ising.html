@@ -453,7 +453,16 @@
           </label>
         </div>
         <article role="main">
-          <br><br><br><section id="from-ising">
+          <br><br><br><div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Qiskit Optimization is no longer officially supported by IBM</strong>.
+While you may continue to use or extend it under the Apache 2.0 license, please note that
+it is provided as-is and without official support. For a fully supported solution and
+extended mapping features, migrate to the
+<a class="reference external" href="https://github.com/Qiskit/qiskit-addon-opt-mapper">qiskit-addon-opt-mapper</a> library
+(<a class="reference external" href="https://qisk.it/migrate-to-opt-mapper">migration guide</a>).</p>
+</div>
+<section id="from-ising">
 <h1>from_ising<a class="headerlink" href="#from-ising" title="Link to this heading">¶</a></h1>
 <dl class="py function">
 <dt class="sig sig-object py" id="qiskit_optimization.translators.from_ising">
@@ -466,8 +475,8 @@ See <a class="reference external" href="https://github.com/Qiskit/qiskit-terra/i
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>qubit_op</strong> (<em>BaseOperator</em>) – The qubit operator of the problem.</p></li>
-<li><p><strong>offset</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><em>float</em></a>) – The constant term in the Ising Hamiltonian.</p></li>
-<li><p><strong>linear</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.13)"><em>bool</em></a>) – If linear is True, <span class="math notranslate nohighlight">\(x^2\)</span> is treated as a linear term
+<li><p><strong>offset</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – The constant term in the Ising Hamiltonian.</p></li>
+<li><p><strong>linear</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – If linear is True, <span class="math notranslate nohighlight">\(x^2\)</span> is treated as a linear term
 since <span class="math notranslate nohighlight">\(x^2 = x\)</span> for <span class="math notranslate nohighlight">\(x \in \{0,1\}\)</span>.
 Otherwise, <span class="math notranslate nohighlight">\(x^2\)</span> is treat as a quadratic term.
 The default value is False.</p></li>
@@ -532,7 +541,7 @@ The default value is False.</p></li>
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2018, 2025, Qiskit Optimization Development Team
+                Copyright &#169; 2018, 2026, Qiskit Optimization Development Team
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             

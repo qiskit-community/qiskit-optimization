@@ -465,7 +465,7 @@
 <span class="c1"># copyright notice, and modified files need to carry a notice indicating</span>
 <span class="c1"># that they have been altered from the originals.</span>
 
-<span class="sd">&quot;&quot;&quot;Variable interface&quot;&quot;&quot;</span>
+<span class="sd">"""Variable interface"""</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
@@ -477,7 +477,7 @@
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">VarType</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Constants defining variable type.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Constants defining variable type."""</span>
 
     <span class="n">CONTINUOUS</span> <span class="o">=</span> <span class="mi">0</span>
     <span class="n">BINARY</span> <span class="o">=</span> <span class="mi">1</span>
@@ -487,7 +487,7 @@
 <div class="viewcode-block" id="Variable">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.problems.Variable.html#qiskit_optimization.problems.Variable">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Variable</span><span class="p">(</span><span class="n">QuadraticProgramElement</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Representation of a variable.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Representation of a variable."""</span>
 
     <span class="n">Type</span> <span class="o">=</span> <span class="n">VarType</span>
 
@@ -499,7 +499,7 @@
         <span class="n">upperbound</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">INFINITY</span><span class="p">,</span>
         <span class="n">vartype</span><span class="p">:</span> <span class="n">VarType</span> <span class="o">=</span> <span class="n">VarType</span><span class="o">.</span><span class="n">CONTINUOUS</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Creates a new Variable.</span>
+<span class="w">        </span><span class="sd">"""Creates a new Variable.</span>
 
 <span class="sd">        The variables is exposed by the top-level `QuadraticProgram` class</span>
 <span class="sd">        in `QuadraticProgram.variables`.  This constructor is not meant to be used</span>
@@ -514,9 +514,9 @@
 
 <span class="sd">        Raises:</span>
 <span class="sd">            QiskitOptimizationError: if lowerbound is greater than upperbound.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">lowerbound</span> <span class="o">&gt;</span> <span class="n">upperbound</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="s2">&quot;Lowerbound is greater than upperbound!&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="s2">"Lowerbound is greater than upperbound!"</span><span class="p">)</span>
 
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">quadratic_program</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_name</span> <span class="o">=</span> <span class="n">name</span>
@@ -526,99 +526,99 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the name of the variable.</span>
+<span class="w">        </span><span class="sd">"""Returns the name of the variable.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            The name of the variable.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_name</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">lowerbound</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the lowerbound of the variable.</span>
+<span class="w">        </span><span class="sd">"""Returns the lowerbound of the variable.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            The lower bound of the variable.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_lowerbound</span>
 
     <span class="nd">@lowerbound</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">lowerbound</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">lowerbound</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Sets the lowerbound of the variable.</span>
+<span class="w">        </span><span class="sd">"""Sets the lowerbound of the variable.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            lowerbound: The lower bound of the variable.</span>
 
 <span class="sd">        Raises:</span>
 <span class="sd">            QiskitOptimizationError: if lowerbound is greater than upperbound.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">lowerbound</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">upperbound</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="s2">&quot;Lowerbound is greater than upperbound!&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="s2">"Lowerbound is greater than upperbound!"</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_lowerbound</span> <span class="o">=</span> <span class="n">lowerbound</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">upperbound</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the upperbound of the variable.</span>
+<span class="w">        </span><span class="sd">"""Returns the upperbound of the variable.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            The upperbound of the variable.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_upperbound</span>
 
     <span class="nd">@upperbound</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">upperbound</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">upperbound</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Sets the upperbound of the variable.</span>
+<span class="w">        </span><span class="sd">"""Sets the upperbound of the variable.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            upperbound: The upperbound of the variable.</span>
 
 <span class="sd">        Raises:</span>
 <span class="sd">            QiskitOptimizationError: if upperbound is smaller than lowerbound.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">lowerbound</span> <span class="o">&gt;</span> <span class="n">upperbound</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="s2">&quot;Lowerbound is greater than upperbound!&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="s2">"Lowerbound is greater than upperbound!"</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_upperbound</span> <span class="o">=</span> <span class="n">upperbound</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">vartype</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">VarType</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the type of the variable.</span>
+<span class="w">        </span><span class="sd">"""Returns the type of the variable.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            The variable type.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_vartype</span>
 
     <span class="nd">@vartype</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">vartype</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vartype</span><span class="p">:</span> <span class="n">VarType</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Sets the type of the variable.</span>
+<span class="w">        </span><span class="sd">"""Sets the type of the variable.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            vartype: The variable type.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_vartype</span> <span class="o">=</span> <span class="n">vartype</span>
 
 <div class="viewcode-block" id="Variable.as_tuple">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.problems.Variable.html#qiskit_optimization.problems.Variable.as_tuple">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">as_tuple</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">int</span><span class="p">,</span> <span class="n">VarType</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns a tuple corresponding to this variable.</span>
+<span class="w">        </span><span class="sd">"""Returns a tuple corresponding to this variable.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            A tuple corresponding to this variable consisting of name, lowerbound, upperbound and</span>
 <span class="sd">            variable type.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">lowerbound</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">upperbound</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">vartype</span></div>
 
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;&lt;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="si">}</span><span class="s2">&gt;&quot;</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"&lt;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="si">}</span><span class="s2">&gt;"</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_vartype</span> <span class="o">==</span> <span class="n">VarType</span><span class="o">.</span><span class="n">BINARY</span><span class="p">:</span>
-            <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_vartype</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="si">}</span><span class="s2">)&quot;</span>
-        <span class="n">lowerbound</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_lowerbound</span> <span class="o">==</span> <span class="o">-</span><span class="n">INFINITY</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_lowerbound</span><span class="si">}</span><span class="s2"> &lt;= &quot;</span>
-        <span class="n">upperbound</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_upperbound</span> <span class="o">==</span> <span class="n">INFINITY</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">&quot; &lt;= </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_upperbound</span><span class="si">}</span><span class="s2">&quot;</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">lowerbound</span><span class="si">}{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}{</span><span class="n">upperbound</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_vartype</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="si">}</span><span class="s2">)&quot;</span></div>
+            <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_vartype</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="si">}</span><span class="s2">)"</span>
+        <span class="n">lowerbound</span> <span class="o">=</span> <span class="s2">""</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_lowerbound</span> <span class="o">==</span> <span class="o">-</span><span class="n">INFINITY</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_lowerbound</span><span class="si">}</span><span class="s2"> &lt;= "</span>
+        <span class="n">upperbound</span> <span class="o">=</span> <span class="s2">""</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_upperbound</span> <span class="o">==</span> <span class="n">INFINITY</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">" &lt;= </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_upperbound</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">lowerbound</span><span class="si">}{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}{</span><span class="n">upperbound</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_vartype</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="si">}</span><span class="s2">)"</span></div>
 
 </pre></div>
         </article>
@@ -644,7 +644,7 @@
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2018, 2025, Qiskit Optimization Development Team
+                Copyright &#169; 2018, 2026, Qiskit Optimization Development Team
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             

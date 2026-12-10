@@ -454,7 +454,16 @@
           </label>
         </div>
         <article role="main">
-          <div class="admonition note">
+          <div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Qiskit Optimization is no longer officially supported by IBM</strong>.
+While you may continue to use or extend it under the Apache 2.0 license, please note that
+it is provided as-is and without official support. For a fully supported solution and
+extended mapping features, migrate to the
+<a class="reference external" href="https://github.com/Qiskit/qiskit-addon-opt-mapper">qiskit-addon-opt-mapper</a> library
+(<a class="reference external" href="https://qisk.it/migrate-to-opt-mapper">migration guide</a>).</p>
+</div>
+<div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>This page was generated from <a class="reference external" href="https://github.com/qiskit-community/qiskit-optimization/blob/stable/0.7/docs/tutorials/11_using_classical_optimization_solvers_and_models.ipynb">docs/tutorials/11_using_classical_optimization_solvers_and_models.ipynb</a>.</p>
 </div>
@@ -479,10 +488,10 @@
 
 <span class="c1"># define a problem</span>
 <span class="n">qp</span> <span class="o">=</span> <span class="n">QuadraticProgram</span><span class="p">()</span>
-<span class="n">qp</span><span class="o">.</span><span class="n">binary_var</span><span class="p">(</span><span class="s2">&quot;x&quot;</span><span class="p">)</span>
-<span class="n">qp</span><span class="o">.</span><span class="n">integer_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;y&quot;</span><span class="p">,</span> <span class="n">lowerbound</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">upperbound</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
-<span class="n">qp</span><span class="o">.</span><span class="n">maximize</span><span class="p">(</span><span class="n">quadratic</span><span class="o">=</span><span class="p">{(</span><span class="s2">&quot;x&quot;</span><span class="p">,</span> <span class="s2">&quot;y&quot;</span><span class="p">):</span> <span class="mi">1</span><span class="p">})</span>
-<span class="n">qp</span><span class="o">.</span><span class="n">linear_constraint</span><span class="p">({</span><span class="s2">&quot;x&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="o">-</span><span class="mi">1</span><span class="p">},</span> <span class="s2">&quot;&lt;=&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="n">qp</span><span class="o">.</span><span class="n">binary_var</span><span class="p">(</span><span class="s2">"x"</span><span class="p">)</span>
+<span class="n">qp</span><span class="o">.</span><span class="n">integer_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"y"</span><span class="p">,</span> <span class="n">lowerbound</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">upperbound</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="n">qp</span><span class="o">.</span><span class="n">maximize</span><span class="p">(</span><span class="n">quadratic</span><span class="o">=</span><span class="p">{(</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">):</span> <span class="mi">1</span><span class="p">})</span>
+<span class="n">qp</span><span class="o">.</span><span class="n">linear_constraint</span><span class="p">({</span><span class="s2">"x"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">:</span> <span class="o">-</span><span class="mi">1</span><span class="p">},</span> <span class="s2">"&lt;="</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">qp</span><span class="o">.</span><span class="n">prettyprint</span><span class="p">())</span>
 </pre></div>
 </div>
@@ -518,10 +527,10 @@ Subject to
 <span class="n">cplex_result</span> <span class="o">=</span> <span class="n">CplexOptimizer</span><span class="p">()</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">qp</span><span class="p">)</span>
 <span class="n">gurobi_result</span> <span class="o">=</span> <span class="n">GurobiOptimizer</span><span class="p">()</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">qp</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;cplex&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"cplex"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">cplex_result</span><span class="o">.</span><span class="n">prettyprint</span><span class="p">())</span>
 <span class="nb">print</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;gurobi&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"gurobi"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">gurobi_result</span><span class="o">.</span><span class="n">prettyprint</span><span class="p">())</span>
 </pre></div>
 </div>
@@ -531,7 +540,7 @@ Subject to
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-Restricted license - for non-production use only - expires 2026-11-23
+Restricted license - for non-production use only - expires 2027-11-29
 cplex
 objective function value: 4.0
 variable values: x=1.0, y=4.0
@@ -548,7 +557,7 @@ status: SUCCESS
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">result</span> <span class="o">=</span> <span class="n">CplexOptimizer</span><span class="p">(</span><span class="n">disp</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">cplex_parameters</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;threads&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;timelimit&quot;</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">})</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">qp</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">result</span> <span class="o">=</span> <span class="n">CplexOptimizer</span><span class="p">(</span><span class="n">disp</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">cplex_parameters</span><span class="o">=</span><span class="p">{</span><span class="s2">"threads"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"timelimit"</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">})</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">qp</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">prettyprint</span><span class="p">())</span>
 </pre></div>
 </div>
@@ -558,7 +567,7 @@ status: SUCCESS
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-Version identifier: 22.1.2.0 | 2024-12-10 | f4cec290b
+Version identifier: 22.2.0.0 | 2026-07-01 | 7cae668b4
 CPXPARAM_Read_DataCheck                          1
 CPXPARAM_Threads                                 1
 CPXPARAM_TimeLimit                               0.10000000000000001
@@ -591,7 +600,7 @@ status: SUCCESS
 <span class="p">)</span>
 <span class="n">result</span> <span class="o">=</span> <span class="n">meo</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">qp</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">prettyprint</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">display the best 5 solution samples&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">display the best 5 solution samples"</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">sample</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">samples</span><span class="p">[:</span><span class="mi">5</span><span class="p">]:</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">sample</span><span class="p">)</span>
 </pre></div>
@@ -626,9 +635,9 @@ SolutionSample(x=array([0., 1.]), fval=np.float64(0.0), probability=0.10546875, 
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># docplex model</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">docplex.mp.model</span><span class="w"> </span><span class="kn">import</span> <span class="n">Model</span>
 
-<span class="n">docplex_model</span> <span class="o">=</span> <span class="n">Model</span><span class="p">(</span><span class="s2">&quot;docplex&quot;</span><span class="p">)</span>
-<span class="n">x</span> <span class="o">=</span> <span class="n">docplex_model</span><span class="o">.</span><span class="n">binary_var</span><span class="p">(</span><span class="s2">&quot;x&quot;</span><span class="p">)</span>
-<span class="n">y</span> <span class="o">=</span> <span class="n">docplex_model</span><span class="o">.</span><span class="n">integer_var</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">&quot;y&quot;</span><span class="p">)</span>
+<span class="n">docplex_model</span> <span class="o">=</span> <span class="n">Model</span><span class="p">(</span><span class="s2">"docplex"</span><span class="p">)</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">docplex_model</span><span class="o">.</span><span class="n">binary_var</span><span class="p">(</span><span class="s2">"x"</span><span class="p">)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">docplex_model</span><span class="o">.</span><span class="n">integer_var</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">)</span>
 <span class="n">docplex_model</span><span class="o">.</span><span class="n">maximize</span><span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="n">y</span><span class="p">)</span>
 <span class="n">docplex_model</span><span class="o">.</span><span class="n">add_constraint</span><span class="p">(</span><span class="n">x</span> <span class="o">&lt;=</span> <span class="n">y</span><span class="p">)</span>
 <span class="n">docplex_model</span><span class="o">.</span><span class="n">prettyprint</span><span class="p">()</span>
@@ -668,17 +677,17 @@ subject to {
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">gpy_display</span><span class="p">(</span><span class="n">mdl</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convenience function to pretty-print a Gurobipy-Model.&quot;&quot;&quot;</span>
-    <span class="k">with</span> <span class="n">NamedTemporaryFile</span><span class="p">(</span><span class="n">suffix</span><span class="o">=</span><span class="s2">&quot;.lp&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">tmp_file</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Convenience function to pretty-print a Gurobipy-Model."""</span>
+    <span class="k">with</span> <span class="n">NamedTemporaryFile</span><span class="p">(</span><span class="n">suffix</span><span class="o">=</span><span class="s2">".lp"</span><span class="p">)</span> <span class="k">as</span> <span class="n">tmp_file</span><span class="p">:</span>
         <span class="n">mdl</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">tmp_file</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
 
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">tmp_file</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">tmp_file</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">())</span>
 
 
-<span class="n">gurobipy_model</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span><span class="s2">&quot;gurobi&quot;</span><span class="p">)</span>
-<span class="n">x</span> <span class="o">=</span> <span class="n">gurobipy_model</span><span class="o">.</span><span class="n">addVar</span><span class="p">(</span><span class="n">vtype</span><span class="o">=</span><span class="n">gp</span><span class="o">.</span><span class="n">GRB</span><span class="o">.</span><span class="n">BINARY</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;x&quot;</span><span class="p">)</span>
-<span class="n">y</span> <span class="o">=</span> <span class="n">gurobipy_model</span><span class="o">.</span><span class="n">addVar</span><span class="p">(</span><span class="n">vtype</span><span class="o">=</span><span class="n">gp</span><span class="o">.</span><span class="n">GRB</span><span class="o">.</span><span class="n">INTEGER</span><span class="p">,</span> <span class="n">lb</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">ub</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;y&quot;</span><span class="p">)</span>
+<span class="n">gurobipy_model</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span><span class="s2">"gurobi"</span><span class="p">)</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">gurobipy_model</span><span class="o">.</span><span class="n">addVar</span><span class="p">(</span><span class="n">vtype</span><span class="o">=</span><span class="n">gp</span><span class="o">.</span><span class="n">GRB</span><span class="o">.</span><span class="n">BINARY</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"x"</span><span class="p">)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">gurobipy_model</span><span class="o">.</span><span class="n">addVar</span><span class="p">(</span><span class="n">vtype</span><span class="o">=</span><span class="n">gp</span><span class="o">.</span><span class="n">GRB</span><span class="o">.</span><span class="n">INTEGER</span><span class="p">,</span> <span class="n">lb</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">ub</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"y"</span><span class="p">)</span>
 <span class="n">gurobipy_model</span><span class="o">.</span><span class="n">setObjective</span><span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="n">y</span><span class="p">,</span> <span class="n">gp</span><span class="o">.</span><span class="n">GRB</span><span class="o">.</span><span class="n">MAXIMIZE</span><span class="p">)</span>
 <span class="n">gurobipy_model</span><span class="o">.</span><span class="n">addConstr</span><span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">y</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">)</span>
 <span class="n">gurobipy_model</span><span class="o">.</span><span class="n">update</span><span class="p">()</span>
@@ -715,10 +724,10 @@ End
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">qiskit_optimization.translators</span><span class="w"> </span><span class="kn">import</span> <span class="n">from_docplex_mp</span><span class="p">,</span> <span class="n">from_gurobipy</span>
 
 <span class="n">qp</span> <span class="o">=</span> <span class="n">from_docplex_mp</span><span class="p">(</span><span class="n">docplex_model</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;QuadraticProgram obtained from docpblex&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"QuadraticProgram obtained from docpblex"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">qp</span><span class="o">.</span><span class="n">prettyprint</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;-------------&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;QuadraticProgram obtained from gurobipy&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"-------------"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"QuadraticProgram obtained from gurobipy"</span><span class="p">)</span>
 <span class="n">qp2</span> <span class="o">=</span> <span class="n">from_gurobipy</span><span class="p">(</span><span class="n">gurobipy_model</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">qp2</span><span class="o">.</span><span class="n">prettyprint</span><span class="p">())</span>
 </pre></div>
@@ -772,11 +781,11 @@ Subject to
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">qiskit_optimization.translators</span><span class="w"> </span><span class="kn">import</span> <span class="n">to_docplex_mp</span><span class="p">,</span> <span class="n">to_gurobipy</span>
 
 <span class="n">gmod</span> <span class="o">=</span> <span class="n">to_gurobipy</span><span class="p">(</span><span class="n">from_docplex_mp</span><span class="p">(</span><span class="n">docplex_model</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;convert docplex to gurobipy via QuadraticProgram&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"convert docplex to gurobipy via QuadraticProgram"</span><span class="p">)</span>
 <span class="n">gpy_display</span><span class="p">(</span><span class="n">gmod</span><span class="p">)</span>
 
 <span class="n">dmod</span> <span class="o">=</span> <span class="n">to_docplex_mp</span><span class="p">(</span><span class="n">from_gurobipy</span><span class="p">(</span><span class="n">gurobipy_model</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">convert gurobipy to docplex via QuadraticProgram&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">convert gurobipy to docplex via QuadraticProgram"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">dmod</span><span class="o">.</span><span class="n">export_as_lp_string</span><span class="p">())</span>
 </pre></div>
 </div>
@@ -832,10 +841,10 @@ End
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ind_mod</span> <span class="o">=</span> <span class="n">Model</span><span class="p">(</span><span class="s2">&quot;docplex&quot;</span><span class="p">)</span>
-<span class="n">x</span> <span class="o">=</span> <span class="n">ind_mod</span><span class="o">.</span><span class="n">binary_var</span><span class="p">(</span><span class="s2">&quot;x&quot;</span><span class="p">)</span>
-<span class="n">y</span> <span class="o">=</span> <span class="n">ind_mod</span><span class="o">.</span><span class="n">integer_var</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">&quot;y&quot;</span><span class="p">)</span>
-<span class="n">z</span> <span class="o">=</span> <span class="n">ind_mod</span><span class="o">.</span><span class="n">integer_var</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">&quot;z&quot;</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ind_mod</span> <span class="o">=</span> <span class="n">Model</span><span class="p">(</span><span class="s2">"docplex"</span><span class="p">)</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">ind_mod</span><span class="o">.</span><span class="n">binary_var</span><span class="p">(</span><span class="s2">"x"</span><span class="p">)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">ind_mod</span><span class="o">.</span><span class="n">integer_var</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">)</span>
+<span class="n">z</span> <span class="o">=</span> <span class="n">ind_mod</span><span class="o">.</span><span class="n">integer_var</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">)</span>
 <span class="n">ind_mod</span><span class="o">.</span><span class="n">maximize</span><span class="p">(</span><span class="mi">3</span> <span class="o">*</span> <span class="n">x</span> <span class="o">+</span> <span class="n">y</span> <span class="o">-</span> <span class="n">z</span><span class="p">)</span>
 <span class="n">ind_mod</span><span class="o">.</span><span class="n">add_indicator</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">&gt;=</span> <span class="n">z</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">ind_mod</span><span class="o">.</span><span class="n">export_as_lp_string</span><span class="p">())</span>
@@ -882,9 +891,9 @@ End
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">qp</span> <span class="o">=</span> <span class="n">from_docplex_mp</span><span class="p">(</span><span class="n">ind_mod</span><span class="p">)</span>
 <span class="n">result</span> <span class="o">=</span> <span class="n">meo</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">qp</span><span class="p">)</span>  <span class="c1"># apply QAOA to QuadraticProgram</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;QAOA&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"QAOA"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">prettyprint</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;-----</span><span class="se">\n</span><span class="s2">CPLEX&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"-----</span><span class="se">\n</span><span class="s2">CPLEX"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">ind_mod</span><span class="o">.</span><span class="n">solve</span><span class="p">())</span>  <span class="c1"># apply CPLEX directly to the Docplex model</span>
 </pre></div>
 </div>
@@ -924,13 +933,13 @@ z=-1
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area rendered_html docutils container">
-<h3>Version Information</h3><table><tr><th>Software</th><th>Version</th></tr><tr><td><code>qiskit</code></td><td>2.1.2</td></tr><tr><td><code>qiskit_optimization</code></td><td>0.7.0</td></tr><tr><th colspan='2'>System information</th></tr><tr><td>Python version</td><td>3.9.23</td></tr><tr><td>OS</td><td>Linux</td></tr><tr><td colspan='2'>Wed Aug 20 14:17:44 2025 UTC</td></tr></table></div>
+<h3>Version Information</h3><table><tr><th>Software</th><th>Version</th></tr><tr><td><code>qiskit</code></td><td>2.6.3</td></tr><tr><td><code>qiskit_optimization</code></td><td>0.7.0</td></tr><tr><th colspan='2'>System information</th></tr><tr><td>Python version</td><td>3.10.22</td></tr><tr><td>OS</td><td>Linux</td></tr><tr><td colspan='2'>Thu Dec 10 14:15:06 2026 UTC</td></tr></table></div>
 </div>
 <div class="nboutput nblast docutils container">
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area rendered_html docutils container">
-<div style='width: 100%; background-color:#d5d9e0;padding-left: 10px; padding-bottom: 10px; padding-right: 10px; padding-top: 5px'><h3>This code is a part of a Qiskit project</h3><p>&copy; Copyright IBM 2017, 2025.</p><p>This code is licensed under the Apache License, Version 2.0. You may<br>obtain a copy of this license in the LICENSE.txt file in the root directory<br> of this source tree or at http://www.apache.org/licenses/LICENSE-2.0.<p>Any modifications or derivative works of this code must retain this<br>copyright notice, and modified files need to carry a notice indicating<br>that they have been altered from the originals.</p></div></div>
+<div style='width: 100%; background-color:#d5d9e0;padding-left: 10px; padding-bottom: 10px; padding-right: 10px; padding-top: 5px'><h3>This code is a part of a Qiskit project</h3><p>&copy; Copyright IBM 2017, 2026.</p><p>This code is licensed under the Apache License, Version 2.0. You may<br>obtain a copy of this license in the LICENSE.txt file in the root directory<br> of this source tree or at http://www.apache.org/licenses/LICENSE-2.0.<p>Any modifications or derivative works of this code must retain this<br>copyright notice, and modified files need to carry a notice indicating<br>that they have been altered from the originals.</p></div></div>
 </div>
 </section>
 </section>
@@ -977,7 +986,7 @@ z=-1
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2018, 2025, Qiskit Optimization Development Team
+                Copyright &#169; 2018, 2026, Qiskit Optimization Development Team
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             

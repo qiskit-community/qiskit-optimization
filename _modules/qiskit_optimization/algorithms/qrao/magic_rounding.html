@@ -465,7 +465,7 @@
 <span class="c1"># copyright notice, and modified files need to carry a notice indicating</span>
 <span class="c1"># that they have been altered from the originals.</span>
 
-<span class="sd">&quot;&quot;&quot;Magic basis rounding module&quot;&quot;&quot;</span>
+<span class="sd">"""Magic basis rounding module"""</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
@@ -491,61 +491,61 @@
 <div class="viewcode-block" id="MagicRounding">
 <a class="viewcode-back" href="../../../../stubs/qiskit_optimization.algorithms.qrao.MagicRounding.html#qiskit_optimization.algorithms.qrao.MagicRounding">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">MagicRounding</span><span class="p">(</span><span class="n">RoundingScheme</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Magic rounding scheme that measures in magic bases, and then uses the measurement results</span>
+<span class="w">    </span><span class="sd">"""Magic rounding scheme that measures in magic bases, and then uses the measurement results</span>
 <span class="sd">    to round the solution. Since the magic rounding is based on the measurement results, it</span>
 <span class="sd">    requires a quantum backend, which can be either hardware or a simulator.</span>
 
 <span class="sd">    The details are described in https://arxiv.org/abs/2111.03167.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">_DECODING</span> <span class="o">=</span> <span class="p">{</span>
         <span class="mi">3</span><span class="p">:</span> <span class="p">(</span>  <span class="c1"># Eq. (8)</span>
-            <span class="p">{</span><span class="s2">&quot;0&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="s2">&quot;1&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]},</span>  <span class="c1"># I mu+ I, I mu- I</span>
-            <span class="p">{</span><span class="s2">&quot;0&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="s2">&quot;1&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]},</span>  <span class="c1"># X mu+ X, X mu- X</span>
-            <span class="p">{</span><span class="s2">&quot;0&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="s2">&quot;1&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]},</span>  <span class="c1"># Y mu+ Y, Y mu- Y</span>
-            <span class="p">{</span><span class="s2">&quot;0&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="s2">&quot;1&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]},</span>  <span class="c1"># Z mu+ Z, Z mu- Z</span>
+            <span class="p">{</span><span class="s2">"0"</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="s2">"1"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]},</span>  <span class="c1"># I mu+ I, I mu- I</span>
+            <span class="p">{</span><span class="s2">"0"</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="s2">"1"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]},</span>  <span class="c1"># X mu+ X, X mu- X</span>
+            <span class="p">{</span><span class="s2">"0"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="s2">"1"</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]},</span>  <span class="c1"># Y mu+ Y, Y mu- Y</span>
+            <span class="p">{</span><span class="s2">"0"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="s2">"1"</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]},</span>  <span class="c1"># Z mu+ Z, Z mu- Z</span>
         <span class="p">),</span>
         <span class="mi">2</span><span class="p">:</span> <span class="p">(</span>  <span class="c1"># Sec. VII</span>
-            <span class="p">{</span><span class="s2">&quot;0&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="s2">&quot;1&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]},</span>  <span class="c1"># I xi+ I, I xi- I</span>
-            <span class="p">{</span><span class="s2">&quot;0&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="s2">&quot;1&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]},</span>  <span class="c1"># X xi+ X, X xi- X</span>
+            <span class="p">{</span><span class="s2">"0"</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="s2">"1"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]},</span>  <span class="c1"># I xi+ I, I xi- I</span>
+            <span class="p">{</span><span class="s2">"0"</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="s2">"1"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]},</span>  <span class="c1"># X xi+ X, X xi- X</span>
         <span class="p">),</span>
-        <span class="mi">1</span><span class="p">:</span> <span class="p">({</span><span class="s2">&quot;0&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">&quot;1&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">]},),</span>
+        <span class="mi">1</span><span class="p">:</span> <span class="p">({</span><span class="s2">"0"</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"1"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">]},),</span>
     <span class="p">}</span>
 
     <span class="c1"># Pauli op string to label index in ops</span>
-    <span class="n">_OP_INDICES</span> <span class="o">=</span> <span class="p">{</span><span class="mi">1</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;Z&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">},</span> <span class="mi">2</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;X&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;Z&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">},</span> <span class="mi">3</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;X&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;Y&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;Z&quot;</span><span class="p">:</span> <span class="mi">2</span><span class="p">}}</span>
+    <span class="n">_OP_INDICES</span> <span class="o">=</span> <span class="p">{</span><span class="mi">1</span><span class="p">:</span> <span class="p">{</span><span class="s2">"Z"</span><span class="p">:</span> <span class="mi">0</span><span class="p">},</span> <span class="mi">2</span><span class="p">:</span> <span class="p">{</span><span class="s2">"X"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"Z"</span><span class="p">:</span> <span class="mi">1</span><span class="p">},</span> <span class="mi">3</span><span class="p">:</span> <span class="p">{</span><span class="s2">"X"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"Y"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"Z"</span><span class="p">:</span> <span class="mi">2</span><span class="p">}}</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">sampler</span><span class="p">:</span> <span class="n">BaseSamplerV1</span> <span class="o">|</span> <span class="n">BaseSamplerV2</span><span class="p">,</span>
-        <span class="n">basis_sampling</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;uniform&quot;</span><span class="p">,</span>
+        <span class="n">basis_sampling</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"uniform"</span><span class="p">,</span>
         <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">pass_manager</span><span class="p">:</span> <span class="n">BasePassManager</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Args:</span>
 <span class="sd">            sampler: Sampler to use for sampling the magic bases.</span>
 <span class="sd">            basis_sampling: Method to use for sampling the magic bases.  Must</span>
-<span class="sd">                be either ``&quot;uniform&quot;`` (default) or ``&quot;weighted&quot;``.</span>
-<span class="sd">                ``&quot;uniform&quot;`` samples all magic bases uniformly, and is the</span>
+<span class="sd">                be either ``"uniform"`` (default) or ``"weighted"``.</span>
+<span class="sd">                ``"uniform"`` samples all magic bases uniformly, and is the</span>
 <span class="sd">                method described in https://arxiv.org/abs/2111.03167.</span>
-<span class="sd">                ``&quot;weighted&quot;`` attempts to choose bases strategically using the</span>
+<span class="sd">                ``"weighted"`` attempts to choose bases strategically using the</span>
 <span class="sd">                Pauli expectation values from the minimum eigensolver.</span>
 <span class="sd">                However, the approximation bounds given in</span>
-<span class="sd">                https://arxiv.org/abs/2111.03167 apply only to ``&quot;uniform&quot;``</span>
+<span class="sd">                https://arxiv.org/abs/2111.03167 apply only to ``"uniform"``</span>
 <span class="sd">                sampling.</span>
 <span class="sd">            seed: Seed for random number generator, which is used to sample the</span>
 <span class="sd">                magic bases.</span>
 <span class="sd">            pass_manager: Pass manager to transpile the circuits</span>
 
 <span class="sd">        Raises:</span>
-<span class="sd">            ValueError: If ``basis_sampling`` is not ``&quot;uniform&quot;`` or ``&quot;weighted&quot;``.</span>
+<span class="sd">            ValueError: If ``basis_sampling`` is not ``"uniform"`` or ``"weighted"``.</span>
 <span class="sd">            ValueError: If the sampler is not configured with a number of shots.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="n">basis_sampling</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;uniform&quot;</span><span class="p">,</span> <span class="s2">&quot;weighted&quot;</span><span class="p">):</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">basis_sampling</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"uniform"</span><span class="p">,</span> <span class="s2">"weighted"</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="n">basis_sampling</span><span class="si">}</span><span class="s2">&#39; is not an implemented sampling method. &quot;</span>
-                <span class="s2">&quot;Please choose either &#39;uniform&#39; or &#39;weighted&#39;.&quot;</span>
+                <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">basis_sampling</span><span class="si">}</span><span class="s2">' is not an implemented sampling method. "</span>
+                <span class="s2">"Please choose either 'uniform' or 'weighted'."</span>
             <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_sampler</span> <span class="o">=</span> <span class="n">sampler</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
@@ -553,48 +553,48 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_pass_manager</span> <span class="o">=</span> <span class="n">pass_manager</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_sampler</span><span class="p">,</span> <span class="n">BaseSamplerV1</span><span class="p">):</span>
             <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
-                <span class="s2">&quot;Using Sampler V1 is deprecated since 0.7.0. Instead use Sampler V2.&quot;</span><span class="p">,</span>
+                <span class="s2">"Using Sampler V1 is deprecated since 0.7.0. Instead use Sampler V2."</span><span class="p">,</span>
                 <span class="n">category</span><span class="o">=</span><span class="ne">DeprecationWarning</span><span class="p">,</span>
                 <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
             <span class="p">)</span>
 
-            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sampler</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;shots&quot;</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sampler</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"shots"</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                    <span class="s2">&quot;Magic rounding requires a sampler configured with a number of shots.&quot;</span>
+                    <span class="s2">"Magic rounding requires a sampler configured with a number of shots."</span>
                 <span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_shots</span> <span class="o">=</span> <span class="n">sampler</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">shots</span>
         <span class="k">else</span><span class="p">:</span>  <span class="c1"># BaseSamplerV2</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">sampler</span><span class="p">,</span> <span class="n">StatevectorSampler</span><span class="p">)</span> <span class="ow">and</span> <span class="n">pass_manager</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
-                    <span class="s2">&quot;Using Sampler V2 (other than StatevectorSampler) without a pass_manager &quot;</span>
-                    <span class="s2">&quot;may result in an error. Consider providing a pass_manager for proper &quot;</span>
-                    <span class="s2">&quot;circuit transpilation.&quot;</span><span class="p">,</span>
+                    <span class="s2">"Using Sampler V2 (other than StatevectorSampler) without a pass_manager "</span>
+                    <span class="s2">"may result in an error. Consider providing a pass_manager for proper "</span>
+                    <span class="s2">"circuit transpilation."</span><span class="p">,</span>
                     <span class="n">category</span><span class="o">=</span><span class="ne">UserWarning</span><span class="p">,</span>
                     <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
                 <span class="p">)</span>
 
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sampler</span><span class="o">.</span><span class="n">default_shots</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                    <span class="s2">&quot;Magic rounding requires a sampler configured with a number of shots.&quot;</span>
+                    <span class="s2">"Magic rounding requires a sampler configured with a number of shots."</span>
                 <span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_shots</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sampler</span><span class="o">.</span><span class="n">default_shots</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">sampler</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BaseSamplerV1</span> <span class="o">|</span> <span class="n">BaseSamplerV2</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the Sampler used to sample the magic bases.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Returns the Sampler used to sample the magic bases."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sampler</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">basis_sampling</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Basis sampling method (either ``&quot;uniform&quot;`` or ``&quot;weighted&quot;``).&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Basis sampling method (either ``"uniform"`` or ``"weighted"``)."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_basis_sampling</span>
 
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_make_circuits</span><span class="p">(</span>
         <span class="n">circuit</span><span class="p">:</span> <span class="n">QuantumCircuit</span><span class="p">,</span> <span class="n">bases</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">vars_per_qubit</span><span class="p">:</span> <span class="nb">int</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">QuantumCircuit</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Make a list of circuits to measure in the given magic bases.</span>
+<span class="w">        </span><span class="sd">"""Make a list of circuits to measure in the given magic bases.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            circuit: Quantum circuit to measure.</span>
@@ -606,9 +606,9 @@
 
 <span class="sd">        Raises:</span>
 <span class="sd">            ValueError: If ``vars_per_qubit`` is not 1, 2, or 3.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">vars_per_qubit</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;vars_per_qubit must be 1, 2, or 3.&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"vars_per_qubit must be 1, 2, or 3."</span><span class="p">)</span>
 
         <span class="n">circuits</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">basis</span> <span class="ow">in</span> <span class="n">bases</span><span class="p">:</span>
@@ -629,7 +629,7 @@
         <span class="n">basis_shots</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
         <span class="n">vars_per_qubit</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Given a quantum circuit to measure, a list of magic bases to measure, and a list of the</span>
 <span class="sd">        shots to use for each magic basis configuration, measure the provided circuit in the magic</span>
 <span class="sd">        bases given and return the counts dictionaries associated with each basis measurement.</span>
@@ -650,7 +650,7 @@
 <span class="sd">            QiskitOptimizationError: If the number of circuits and the results from the primitive</span>
 <span class="sd">                job are not the same.</span>
 <span class="sd">            QiskitOptimizationError: If some of the results from the primitive job are not collected.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">circuits</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_make_circuits</span><span class="p">(</span><span class="n">circuit</span><span class="p">,</span> <span class="n">bases</span><span class="p">,</span> <span class="n">vars_per_qubit</span><span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pass_manager</span><span class="p">:</span>
             <span class="n">circuits</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pass_manager</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">circuits</span><span class="p">)</span>
@@ -662,8 +662,8 @@
         <span class="n">basis_counts</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">circuits</span><span class="p">)</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">circuits</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">basis_shots</span><span class="p">):</span>
             <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span>
-                <span class="s2">&quot;Internal error: The number of circuits and the number of basis types must be the same, &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">circuits</span><span class="p">)</span><span class="si">}</span><span class="s2"> != </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">basis_shots</span><span class="p">)</span><span class="si">}</span><span class="s2">.&quot;</span>
+                <span class="s2">"Internal error: The number of circuits and the number of basis types must be the same, "</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">circuits</span><span class="p">)</span><span class="si">}</span><span class="s2"> != </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">basis_shots</span><span class="p">)</span><span class="si">}</span><span class="s2">."</span>
             <span class="p">)</span>
 
         <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">shots</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">basis_shots</span><span class="p">):</span>
@@ -676,7 +676,7 @@
                 <span class="n">result</span> <span class="o">=</span> <span class="n">job</span><span class="o">.</span><span class="n">result</span><span class="p">()</span>
             <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="n">AlgorithmError</span><span class="p">(</span>
-                    <span class="s2">&quot;The primitive job to evaluate the magic state failed.&quot;</span>
+                    <span class="s2">"The primitive job to evaluate the magic state failed."</span>
                 <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
 
             <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">SamplerResult</span><span class="p">):</span>
@@ -693,15 +693,15 @@
 
             <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">counts_list</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">indices</span><span class="p">):</span>
                 <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span>
-                    <span class="s2">&quot;Internal error: The number of circuits and the results from the primitive job &quot;</span>
-                    <span class="sa">f</span><span class="s2">&quot;must be the same, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">indices</span><span class="p">)</span><span class="si">}</span><span class="s2"> != </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">counts_list</span><span class="p">)</span><span class="si">}</span><span class="s2">.&quot;</span>
+                    <span class="s2">"Internal error: The number of circuits and the results from the primitive job "</span>
+                    <span class="sa">f</span><span class="s2">"must be the same, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">indices</span><span class="p">)</span><span class="si">}</span><span class="s2"> != </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">counts_list</span><span class="p">)</span><span class="si">}</span><span class="s2">."</span>
                 <span class="p">)</span>
             <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">counts</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">indices</span><span class="p">,</span> <span class="n">counts_list</span><span class="p">):</span>
                 <span class="n">basis_counts</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">counts</span>
 
         <span class="k">if</span> <span class="kc">None</span> <span class="ow">in</span> <span class="n">basis_counts</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span>
-                <span class="s2">&quot;Internal error: Some basis counts were not collected. Please check the primitive job.&quot;</span>
+                <span class="s2">"Internal error: Some basis counts were not collected. Please check the primitive job."</span>
             <span class="p">)</span>
 
         <span class="n">basis_counts</span> <span class="o">=</span> <span class="p">[</span>
@@ -718,7 +718,7 @@
         <span class="n">var2op</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">SparsePauliOp</span><span class="p">]],</span>
         <span class="n">vars_per_qubit</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Given a measurement outcome, a magic basis, and a mapping from decision variables to</span>
 <span class="sd">        Pauli operators, return the values of the decision variables.</span>
 
@@ -730,20 +730,20 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            The values of the decision variables.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">output_bits</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="c1"># iterate in order over decision variables</span>
         <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">op</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">var2op</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
             <span class="c1"># get the decoding outcome index for the variable</span>
             <span class="c1"># corresponding to this Pauli op.</span>
             <span class="n">op_index</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_OP_INDICES</span><span class="p">[</span><span class="n">vars_per_qubit</span><span class="p">][</span><span class="nb">str</span><span class="p">(</span><span class="n">op</span><span class="o">.</span><span class="n">paulis</span><span class="p">[</span><span class="mi">0</span><span class="p">])]</span>
-            <span class="c1"># get the bits associated to this magic basis&#39;</span>
+            <span class="c1"># get the bits associated to this magic basis'</span>
             <span class="c1"># measurement outcomes</span>
             <span class="n">bit_outcomes</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_DECODING</span><span class="p">[</span><span class="n">vars_per_qubit</span><span class="p">][</span><span class="n">basis</span><span class="p">[</span><span class="n">q</span><span class="p">]]</span>
             <span class="c1"># select which measurement outcome we observed</span>
             <span class="c1"># this gives up to 3 bits of information</span>
             <span class="n">magic_bits</span> <span class="o">=</span> <span class="n">bit_outcomes</span><span class="p">[</span><span class="n">bits</span><span class="p">[</span><span class="n">q</span><span class="p">]]</span>
-            <span class="c1"># Assign our variable&#39;s value depending on</span>
+            <span class="c1"># Assign our variable's value depending on</span>
             <span class="c1"># which pauli our variable was associated to</span>
             <span class="n">variable_value</span> <span class="o">=</span> <span class="n">magic_bits</span><span class="p">[</span><span class="n">op_index</span><span class="p">]</span>
             <span class="n">output_bits</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">variable_value</span><span class="p">)</span>
@@ -756,7 +756,7 @@
         <span class="n">var2op</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">SparsePauliOp</span><span class="p">]],</span>
         <span class="n">vars_per_qubit</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Given a list of bases, basis_shots, and basis_counts, convert</span>
 <span class="sd">        each observed bitstrings to its corresponding decision variable</span>
 <span class="sd">        configuration. Return the counts of each decision variable configuration.</span>
@@ -769,21 +769,21 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            A dictionary of counts for each decision variable configuration.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">dv_counts</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">base</span><span class="p">,</span> <span class="n">counts</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">bases</span><span class="p">,</span> <span class="n">basis_counts</span><span class="p">):</span>
             <span class="c1"># For each measurement outcome...</span>
             <span class="k">for</span> <span class="n">bitstr</span><span class="p">,</span> <span class="n">count</span> <span class="ow">in</span> <span class="n">counts</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
                 <span class="c1"># For each bit in the observed bit string...</span>
                 <span class="n">soln</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_unpack_measurement_outcome</span><span class="p">(</span><span class="n">bitstr</span><span class="p">,</span> <span class="n">base</span><span class="p">,</span> <span class="n">var2op</span><span class="p">,</span> <span class="n">vars_per_qubit</span><span class="p">)</span>
-                <span class="n">soln_str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">bit</span><span class="p">)</span> <span class="k">for</span> <span class="n">bit</span> <span class="ow">in</span> <span class="n">soln</span><span class="p">])</span>
+                <span class="n">soln_str</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">bit</span><span class="p">)</span> <span class="k">for</span> <span class="n">bit</span> <span class="ow">in</span> <span class="n">soln</span><span class="p">])</span>
                 <span class="n">dv_counts</span><span class="p">[</span><span class="n">soln_str</span><span class="p">]</span> <span class="o">+=</span> <span class="n">count</span>
         <span class="k">return</span> <span class="n">dv_counts</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_sample_bases_uniform</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">q2vars</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]],</span> <span class="n">vars_per_qubit</span><span class="p">:</span> <span class="nb">int</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Sample measurement bases for each qubit uniformly at random.</span>
 
 <span class="sd">        Args:</span>
@@ -802,7 +802,7 @@
 <span class="sd">                basis_shots: A 1D numpy array of shape (num_bases,), where each element</span>
 <span class="sd">                corresponds to the number of shots to use for the corresponding basis in</span>
 <span class="sd">                the bases array.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">bases_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="mi">2</span> <span class="o">**</span> <span class="p">(</span><span class="n">vars_per_qubit</span> <span class="o">-</span> <span class="mi">1</span><span class="p">),</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_shots</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">q2vars</span><span class="p">)))</span>
         <span class="n">bases</span><span class="p">,</span> <span class="n">basis_shots</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">bases_</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">return_counts</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">bases</span><span class="p">,</span> <span class="n">basis_shots</span>
@@ -810,7 +810,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">_sample_bases_weighted</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">q2vars</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]],</span> <span class="n">expectation_values</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">complex</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">vars_per_qubit</span><span class="p">:</span> <span class="nb">int</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Perform weighted sampling from the expectation values. The goal is to make smarter choices</span>
 <span class="sd">        about which bases to measure in using the expectation values.</span>
 
@@ -831,7 +831,7 @@
 <span class="sd">                basis_shots: A 1D numpy array of shape (num_bases,), where each element</span>
 <span class="sd">                corresponds to the number of shots to use for the corresponding basis in</span>
 <span class="sd">                the bases array.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># First, we make sure all Pauli expectation values have absolute value</span>
         <span class="c1"># at most 1.  Otherwise, some of the probabilities computed below might</span>
         <span class="c1"># be negative.</span>
@@ -845,8 +845,8 @@
                 <span class="n">x</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">clipped_expectation_values</span><span class="p">[</span><span class="n">dvars</span><span class="p">[</span><span class="mi">0</span><span class="p">]])</span>
                 <span class="n">y</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">clipped_expectation_values</span><span class="p">[</span><span class="n">dvars</span><span class="p">[</span><span class="mi">1</span><span class="p">]])</span> <span class="k">if</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">dvars</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">)</span> <span class="k">else</span> <span class="mi">0</span>
                 <span class="n">z</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">clipped_expectation_values</span><span class="p">[</span><span class="n">dvars</span><span class="p">[</span><span class="mi">2</span><span class="p">]])</span> <span class="k">if</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">dvars</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">2</span><span class="p">)</span> <span class="k">else</span> <span class="mi">0</span>
-                <span class="c1"># In the coefficient of the Pauli operator within the magic bases, &#39;p&#39; represents a</span>
-                <span class="c1"># positive sign, while &#39;m&#39; signifies a negative sign.</span>
+                <span class="c1"># In the coefficient of the Pauli operator within the magic bases, 'p' represents a</span>
+                <span class="c1"># positive sign, while 'm' signifies a negative sign.</span>
                 <span class="c1"># The four combinations of these signs are used to define the quantum system behavior</span>
                 <span class="c1">#  in the context of magic bases.</span>
                 <span class="c1"># ppp:   mu±   = .5(I ± 1/sqrt(3)( X + Y + Z))</span>
@@ -863,8 +863,8 @@
             <span class="k">elif</span> <span class="n">vars_per_qubit</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
                 <span class="n">x</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">clipped_expectation_values</span><span class="p">[</span><span class="n">dvars</span><span class="p">[</span><span class="mi">0</span><span class="p">]])</span>
                 <span class="n">z</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">clipped_expectation_values</span><span class="p">[</span><span class="n">dvars</span><span class="p">[</span><span class="mi">1</span><span class="p">]])</span> <span class="k">if</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">dvars</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">)</span> <span class="k">else</span> <span class="mi">0</span>
-                <span class="c1"># In the coefficient of the Pauli operator within the magic bases, &#39;p&#39; represents a</span>
-                <span class="c1"># positive sign, while &#39;m&#39; signifies a negative sign.</span>
+                <span class="c1"># In the coefficient of the Pauli operator within the magic bases, 'p' represents a</span>
+                <span class="c1"># positive sign, while 'm' signifies a negative sign.</span>
                 <span class="c1"># The two combinations of these signs are used to define the quantum system behavior</span>
                 <span class="c1">#  in the context of magic bases.</span>
                 <span class="c1"># pp:   xi±   = .5(I ± 1/sqrt(2)( X + Z ))</span>
@@ -890,7 +890,7 @@
 <div class="viewcode-block" id="MagicRounding.round">
 <a class="viewcode-back" href="../../../../stubs/qiskit_optimization.algorithms.qrao.MagicRounding.html#qiskit_optimization.algorithms.qrao.MagicRounding.round">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rounding_context</span><span class="p">:</span> <span class="n">RoundingContext</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RoundingResult</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Perform magic rounding using the given RoundingContext.</span>
+<span class="w">        </span><span class="sd">"""Perform magic rounding using the given RoundingContext.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            rounding_context: The context containing the information needed for the rounding.</span>
@@ -904,7 +904,7 @@
 <span class="sd">                weighted sampling.</span>
 <span class="sd">            QiskitOptimizationError: If the magic rounding did not return the expected number of shots.</span>
 <span class="sd">            QiskitOptimizationError: If the magic rounding did not return the expected number of bases.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">expectation_values</span> <span class="o">=</span> <span class="n">rounding_context</span><span class="o">.</span><span class="n">expectation_values</span>
         <span class="n">circuit</span> <span class="o">=</span> <span class="n">rounding_context</span><span class="o">.</span><span class="n">circuit</span>
         <span class="n">q2vars</span> <span class="o">=</span> <span class="n">rounding_context</span><span class="o">.</span><span class="n">encoding</span><span class="o">.</span><span class="n">q2vars</span>
@@ -913,22 +913,22 @@
 
         <span class="k">if</span> <span class="n">circuit</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="s2">&quot;No circuit was provided in the rounding context. &quot;</span>
-                <span class="s2">&quot;Magic rounding requires a circuit to be available. &quot;</span>
-                <span class="s2">&quot;Perhaps try Semi-deterministic rounding instead.&quot;</span>
+                <span class="s2">"No circuit was provided in the rounding context. "</span>
+                <span class="s2">"Magic rounding requires a circuit to be available. "</span>
+                <span class="s2">"Perhaps try Semi-deterministic rounding instead."</span>
             <span class="p">)</span>
 
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">basis_sampling</span> <span class="o">==</span> <span class="s2">&quot;uniform&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">basis_sampling</span> <span class="o">==</span> <span class="s2">"uniform"</span><span class="p">:</span>
             <span class="c1"># uniform sampling</span>
             <span class="n">bases</span><span class="p">,</span> <span class="n">basis_shots</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sample_bases_uniform</span><span class="p">(</span><span class="n">q2vars</span><span class="p">,</span> <span class="n">vars_per_qubit</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="c1"># weighted sampling</span>
             <span class="k">if</span> <span class="n">expectation_values</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                    <span class="s2">&quot;No expectation values were provided in the rounding context. &quot;</span>
-                    <span class="s2">&quot;Magic rounding with weighted sampling requires the expectation values of the &quot;</span>
-                    <span class="s2">&quot;``RoundingContext`` to be available, but they are not. &quot;</span>
-                    <span class="s1">&#39;Try `basis_sampling=&quot;uniform&quot;` instead.&#39;</span>
+                    <span class="s2">"No expectation values were provided in the rounding context. "</span>
+                    <span class="s2">"Magic rounding with weighted sampling requires the expectation values of the "</span>
+                    <span class="s2">"``RoundingContext`` to be available, but they are not. "</span>
+                    <span class="s1">'Try `basis_sampling="uniform"` instead.'</span>
                 <span class="p">)</span>
             <span class="n">bases</span><span class="p">,</span> <span class="n">basis_shots</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sample_bases_weighted</span><span class="p">(</span>
                 <span class="n">q2vars</span><span class="p">,</span> <span class="n">expectation_values</span><span class="p">,</span> <span class="n">vars_per_qubit</span>
@@ -959,13 +959,13 @@
         <span class="p">]</span>
         <span class="k">if</span> <span class="nb">sum</span><span class="p">(</span><span class="n">soln_counts</span><span class="o">.</span><span class="n">values</span><span class="p">())</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_shots</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Internal error: Magic rounding did not return the expected number of shots. &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;Expected </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_shots</span><span class="si">}</span><span class="s2">, got </span><span class="si">{</span><span class="nb">sum</span><span class="p">(</span><span class="n">soln_counts</span><span class="o">.</span><span class="n">values</span><span class="p">())</span><span class="si">}</span><span class="s2">.&quot;</span>
+                <span class="sa">f</span><span class="s2">"Internal error: Magic rounding did not return the expected number of shots. "</span>
+                <span class="sa">f</span><span class="s2">"Expected </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_shots</span><span class="si">}</span><span class="s2">, got </span><span class="si">{</span><span class="nb">sum</span><span class="p">(</span><span class="n">soln_counts</span><span class="o">.</span><span class="n">values</span><span class="p">())</span><span class="si">}</span><span class="s2">."</span>
             <span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">len</span><span class="p">(</span><span class="n">bases</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">basis_shots</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">basis_counts</span><span class="p">):</span>
             <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Internal error: sizes of bases(</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">bases</span><span class="p">)</span><span class="si">}</span><span class="s2">), basis_shots(</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">basis_shots</span><span class="p">)</span><span class="si">}</span><span class="s2">), &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;and basis_counts(</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">basis_counts</span><span class="p">)</span><span class="si">}</span><span class="s2">) are not equal.&quot;</span>
+                <span class="sa">f</span><span class="s2">"Internal error: sizes of bases(</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">bases</span><span class="p">)</span><span class="si">}</span><span class="s2">), basis_shots(</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">basis_shots</span><span class="p">)</span><span class="si">}</span><span class="s2">), "</span>
+                <span class="sa">f</span><span class="s2">"and basis_counts(</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">basis_counts</span><span class="p">)</span><span class="si">}</span><span class="s2">) are not equal."</span>
             <span class="p">)</span>
 
         <span class="c1"># Create a MagicRoundingResult object to return</span>
@@ -1002,7 +1002,7 @@
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2018, 2025, Qiskit Optimization Development Team
+                Copyright &#169; 2018, 2026, Qiskit Optimization Development Team
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             

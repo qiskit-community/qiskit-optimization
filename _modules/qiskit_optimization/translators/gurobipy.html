@@ -465,7 +465,7 @@
 <span class="c1"># copyright notice, and modified files need to carry a notice indicating</span>
 <span class="c1"># that they have been altered from the originals.</span>
 
-<span class="sd">&quot;&quot;&quot;Translator between a gurobipy model and a quadratic program&quot;&quot;&quot;</span>
+<span class="sd">"""Translator between a gurobipy model and a quadratic program"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">cast</span>
 
@@ -482,23 +482,23 @@
 <span class="k">else</span><span class="p">:</span>
 
     <span class="k">class</span><span class="w"> </span><span class="nc">Model</span><span class="p">:</span>  <span class="c1"># type: ignore</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Empty Model class</span>
+<span class="w">        </span><span class="sd">"""Empty Model class</span>
 <span class="sd">        Replacement if gurobipy.Model is not present.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="k">pass</span>
 
     <span class="k">class</span><span class="w"> </span><span class="nc">LinExpr</span><span class="p">:</span>  <span class="c1"># type: ignore</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Empty LinExpr class</span>
+<span class="w">        </span><span class="sd">"""Empty LinExpr class</span>
 <span class="sd">        Replacement if gurobipy.LinExpr is not present.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="k">pass</span>
 
     <span class="k">class</span><span class="w"> </span><span class="nc">QuadExpr</span><span class="p">:</span>  <span class="c1"># type: ignore</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Empty QuadExpr class</span>
+<span class="w">        </span><span class="sd">"""Empty QuadExpr class</span>
 <span class="sd">        Replacement if gurobipy.QuadExpr is not present.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="k">pass</span>
 
@@ -507,7 +507,7 @@
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.translators.to_gurobipy.html#qiskit_optimization.translators.to_gurobipy">[docs]</a>
 <span class="nd">@_optionals</span><span class="o">.</span><span class="n">HAS_GUROBIPY</span><span class="o">.</span><span class="n">require_in_call</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">to_gurobipy</span><span class="p">(</span><span class="n">quadratic_program</span><span class="p">:</span> <span class="n">QuadraticProgram</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Model</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Returns a gurobipy model corresponding to a quadratic program.</span>
+<span class="w">    </span><span class="sd">"""Returns a gurobipy model corresponding to a quadratic program.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        quadratic_program: The quadratic program to be translated.</span>
@@ -517,7 +517,7 @@
 
 <span class="sd">    Raises:</span>
 <span class="sd">        QiskitOptimizationError: if non-supported elements (should never happen).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># initialize model</span>
     <span class="c1"># pylint: disable=import-error</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">gurobipy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gp</span>
@@ -539,7 +539,7 @@
             <span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="c1"># should never happen</span>
-            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unsupported variable type: </span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">vartype</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported variable type: </span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">vartype</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="c1"># add objective</span>
     <span class="n">objective</span> <span class="o">=</span> <span class="n">QuadExpr</span><span class="p">(</span><span class="n">quadratic_program</span><span class="o">.</span><span class="n">objective</span><span class="o">.</span><span class="n">constant</span><span class="p">)</span>
@@ -570,7 +570,7 @@
             <span class="n">mdl</span><span class="o">.</span><span class="n">addConstr</span><span class="p">(</span><span class="n">linear_expr</span> <span class="o">&lt;=</span> <span class="n">rhs</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="c1"># should never happen</span>
-            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unsupported constraint sense: </span><span class="si">{</span><span class="n">sense</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported constraint sense: </span><span class="si">{</span><span class="n">sense</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="c1"># add quadratic constraints</span>
     <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">q_constraint</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">quadratic_program</span><span class="o">.</span><span class="n">quadratic_constraints</span><span class="p">):</span>
@@ -596,7 +596,7 @@
             <span class="n">mdl</span><span class="o">.</span><span class="n">addConstr</span><span class="p">(</span><span class="n">quadratic_expr</span> <span class="o">&lt;=</span> <span class="n">rhs</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="c1"># should never happen</span>
-            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unsupported constraint sense: </span><span class="si">{</span><span class="n">sense</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported constraint sense: </span><span class="si">{</span><span class="n">sense</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="n">mdl</span><span class="o">.</span><span class="n">update</span><span class="p">()</span>
     <span class="k">return</span> <span class="n">mdl</span></div>
@@ -607,7 +607,7 @@
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.translators.from_gurobipy.html#qiskit_optimization.translators.from_gurobipy">[docs]</a>
 <span class="nd">@_optionals</span><span class="o">.</span><span class="n">HAS_GUROBIPY</span><span class="o">.</span><span class="n">require_in_call</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">from_gurobipy</span><span class="p">(</span><span class="n">model</span><span class="p">:</span> <span class="n">Model</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuadraticProgram</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Translate a gurobipy model into a quadratic program.</span>
+<span class="w">    </span><span class="sd">"""Translate a gurobipy model into a quadratic program.</span>
 
 <span class="sd">    Note that this supports only basic functions of gurobipy as follows:</span>
 
@@ -623,12 +623,12 @@
 
 <span class="sd">    Raises:</span>
 <span class="sd">        QiskitOptimizationError: if the model contains unsupported elements.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># pylint: disable=import-error</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">gurobipy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gp</span>
 
     <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">Model</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;The model is not compatible: </span><span class="si">{</span><span class="n">model</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"The model is not compatible: </span><span class="si">{</span><span class="n">model</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="n">quadratic_program</span> <span class="o">=</span> <span class="n">QuadraticProgram</span><span class="p">()</span>
 
@@ -649,7 +649,7 @@
         <span class="k">elif</span> <span class="n">x</span><span class="o">.</span><span class="n">VType</span> <span class="o">==</span> <span class="n">gp</span><span class="o">.</span><span class="n">GRB</span><span class="o">.</span><span class="n">INTEGER</span><span class="p">:</span>
             <span class="n">x_new</span> <span class="o">=</span> <span class="n">quadratic_program</span><span class="o">.</span><span class="n">integer_var</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">LB</span><span class="p">,</span> <span class="n">x</span><span class="o">.</span><span class="n">UB</span><span class="p">,</span> <span class="n">x</span><span class="o">.</span><span class="n">VarName</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unsupported variable type: </span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">VarName</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">VType</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported variable type: </span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">VarName</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">VType</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="n">var_names</span><span class="p">[</span><span class="n">x</span><span class="p">]</span> <span class="o">=</span> <span class="n">x_new</span><span class="o">.</span><span class="n">name</span>
 
     <span class="c1"># objective sense</span>
@@ -691,7 +691,7 @@
 
     <span class="c1"># check whether there are any general constraints</span>
     <span class="k">if</span> <span class="n">model</span><span class="o">.</span><span class="n">NumSOS</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">model</span><span class="o">.</span><span class="n">NumGenConstrs</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="s2">&quot;Unsupported constraint: SOS or General Constraint&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="s2">"Unsupported constraint: SOS or General Constraint"</span><span class="p">)</span>
 
     <span class="c1"># get linear constraints</span>
     <span class="k">for</span> <span class="n">l_constraint</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">getConstrs</span><span class="p">():</span>
@@ -706,13 +706,13 @@
             <span class="n">lhs</span><span class="p">[</span><span class="n">var_names</span><span class="p">[</span><span class="n">l_left_expr</span><span class="o">.</span><span class="n">getVar</span><span class="p">(</span><span class="n">i</span><span class="p">)]]</span> <span class="o">=</span> <span class="n">l_left_expr</span><span class="o">.</span><span class="n">getCoeff</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">sense</span> <span class="o">==</span> <span class="n">gp</span><span class="o">.</span><span class="n">GRB</span><span class="o">.</span><span class="n">EQUAL</span><span class="p">:</span>
-            <span class="n">quadratic_program</span><span class="o">.</span><span class="n">linear_constraint</span><span class="p">(</span><span class="n">lhs</span><span class="p">,</span> <span class="s2">&quot;==&quot;</span><span class="p">,</span> <span class="n">rhs</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+            <span class="n">quadratic_program</span><span class="o">.</span><span class="n">linear_constraint</span><span class="p">(</span><span class="n">lhs</span><span class="p">,</span> <span class="s2">"=="</span><span class="p">,</span> <span class="n">rhs</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
         <span class="k">elif</span> <span class="n">sense</span> <span class="o">==</span> <span class="n">gp</span><span class="o">.</span><span class="n">GRB</span><span class="o">.</span><span class="n">GREATER_EQUAL</span><span class="p">:</span>
-            <span class="n">quadratic_program</span><span class="o">.</span><span class="n">linear_constraint</span><span class="p">(</span><span class="n">lhs</span><span class="p">,</span> <span class="s2">&quot;&gt;=&quot;</span><span class="p">,</span> <span class="n">rhs</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+            <span class="n">quadratic_program</span><span class="o">.</span><span class="n">linear_constraint</span><span class="p">(</span><span class="n">lhs</span><span class="p">,</span> <span class="s2">"&gt;="</span><span class="p">,</span> <span class="n">rhs</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
         <span class="k">elif</span> <span class="n">sense</span> <span class="o">==</span> <span class="n">gp</span><span class="o">.</span><span class="n">GRB</span><span class="o">.</span><span class="n">LESS_EQUAL</span><span class="p">:</span>
-            <span class="n">quadratic_program</span><span class="o">.</span><span class="n">linear_constraint</span><span class="p">(</span><span class="n">lhs</span><span class="p">,</span> <span class="s2">&quot;&lt;=&quot;</span><span class="p">,</span> <span class="n">rhs</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+            <span class="n">quadratic_program</span><span class="o">.</span><span class="n">linear_constraint</span><span class="p">(</span><span class="n">lhs</span><span class="p">,</span> <span class="s2">"&lt;="</span><span class="p">,</span> <span class="n">rhs</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unsupported constraint sense: </span><span class="si">{</span><span class="n">l_constraint</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported constraint sense: </span><span class="si">{</span><span class="n">l_constraint</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="c1"># get quadratic constraints</span>
     <span class="k">for</span> <span class="n">q_constraint</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">getQConstrs</span><span class="p">():</span>
@@ -736,13 +736,13 @@
             <span class="n">quadratic</span><span class="p">[</span><span class="n">var1</span><span class="p">,</span> <span class="n">var2</span><span class="p">]</span> <span class="o">=</span> <span class="n">coeff</span>
 
         <span class="k">if</span> <span class="n">sense</span> <span class="o">==</span> <span class="n">gp</span><span class="o">.</span><span class="n">GRB</span><span class="o">.</span><span class="n">EQUAL</span><span class="p">:</span>
-            <span class="n">quadratic_program</span><span class="o">.</span><span class="n">quadratic_constraint</span><span class="p">(</span><span class="n">linear</span><span class="p">,</span> <span class="n">quadratic</span><span class="p">,</span> <span class="s2">&quot;==&quot;</span><span class="p">,</span> <span class="n">rhs</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+            <span class="n">quadratic_program</span><span class="o">.</span><span class="n">quadratic_constraint</span><span class="p">(</span><span class="n">linear</span><span class="p">,</span> <span class="n">quadratic</span><span class="p">,</span> <span class="s2">"=="</span><span class="p">,</span> <span class="n">rhs</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
         <span class="k">elif</span> <span class="n">sense</span> <span class="o">==</span> <span class="n">gp</span><span class="o">.</span><span class="n">GRB</span><span class="o">.</span><span class="n">GREATER_EQUAL</span><span class="p">:</span>
-            <span class="n">quadratic_program</span><span class="o">.</span><span class="n">quadratic_constraint</span><span class="p">(</span><span class="n">linear</span><span class="p">,</span> <span class="n">quadratic</span><span class="p">,</span> <span class="s2">&quot;&gt;=&quot;</span><span class="p">,</span> <span class="n">rhs</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+            <span class="n">quadratic_program</span><span class="o">.</span><span class="n">quadratic_constraint</span><span class="p">(</span><span class="n">linear</span><span class="p">,</span> <span class="n">quadratic</span><span class="p">,</span> <span class="s2">"&gt;="</span><span class="p">,</span> <span class="n">rhs</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
         <span class="k">elif</span> <span class="n">sense</span> <span class="o">==</span> <span class="n">gp</span><span class="o">.</span><span class="n">GRB</span><span class="o">.</span><span class="n">LESS_EQUAL</span><span class="p">:</span>
-            <span class="n">quadratic_program</span><span class="o">.</span><span class="n">quadratic_constraint</span><span class="p">(</span><span class="n">linear</span><span class="p">,</span> <span class="n">quadratic</span><span class="p">,</span> <span class="s2">&quot;&lt;=&quot;</span><span class="p">,</span> <span class="n">rhs</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+            <span class="n">quadratic_program</span><span class="o">.</span><span class="n">quadratic_constraint</span><span class="p">(</span><span class="n">linear</span><span class="p">,</span> <span class="n">quadratic</span><span class="p">,</span> <span class="s2">"&lt;="</span><span class="p">,</span> <span class="n">rhs</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unsupported constraint sense: </span><span class="si">{</span><span class="n">q_constraint</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported constraint sense: </span><span class="si">{</span><span class="n">q_constraint</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">quadratic_program</span></div>
 
@@ -770,7 +770,7 @@
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2018, 2025, Qiskit Optimization Development Team
+                Copyright &#169; 2018, 2026, Qiskit Optimization Development Team
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             

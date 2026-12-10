@@ -465,9 +465,9 @@
 <span class="c1"># copyright notice, and modified files need to carry a notice indicating</span>
 <span class="c1"># that they have been altered from the originals.</span>
 
-<span class="sd">&quot;&quot;&quot;Defines an abstract class for multi start optimizers. A multi start optimizer is an optimizer</span>
+<span class="sd">"""Defines an abstract class for multi start optimizers. A multi start optimizer is an optimizer</span>
 <span class="sd">that may run minimization algorithm for the several time with different initial guesses to achieve</span>
-<span class="sd">better results. This implementation is suitable for local optimizers.&quot;&quot;&quot;</span>
+<span class="sd">better results. This implementation is suitable for local optimizers."""</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
@@ -486,19 +486,19 @@
 <span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
 
 
-<span class="c1"># we disable a warning: &quot;Method &#39;a method&#39; is abstract in class &#39;OptimizationAlgorithm&#39; but</span>
+<span class="c1"># we disable a warning: "Method 'a method' is abstract in class 'OptimizationAlgorithm' but</span>
 <span class="c1"># is not overridden (abstract-method) since this class is not intended for instantiation</span>
 <span class="c1"># pylint: disable=W0223</span>
 <div class="viewcode-block" id="MultiStartOptimizer">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.algorithms.MultiStartOptimizer.html#qiskit_optimization.algorithms.MultiStartOptimizer">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">MultiStartOptimizer</span><span class="p">(</span><span class="n">OptimizationAlgorithm</span><span class="p">,</span> <span class="n">ABC</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    An abstract class that implements multi start optimization and should be sub-classed by</span>
 <span class="sd">    other optimizers.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">trials</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">clip</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">100.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Constructs an instance of this optimizer.</span>
 
 <span class="sd">        Args:</span>
@@ -512,10 +512,10 @@
 
 <span class="sd">        Raises:</span>
 <span class="sd">            ValueError: if the variable trials has a value smaller than 1.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">trials</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Number of trials should be 1 or higher, but was </span><span class="si">{</span><span class="n">trials</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Number of trials should be 1 or higher, but was </span><span class="si">{</span><span class="n">trials</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_trials</span> <span class="o">=</span> <span class="n">trials</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_clip</span> <span class="o">=</span> <span class="n">clip</span>
 
@@ -526,7 +526,7 @@
         <span class="n">minimize</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">Any</span><span class="p">]],</span>
         <span class="n">problem</span><span class="p">:</span> <span class="n">QuadraticProgram</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">OptimizationResult</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Applies a multi start method given a local optimizer.</span>
+<span class="w">        </span><span class="sd">"""Applies a multi start method given a local optimizer.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            minimize: A callable object that minimizes the problem specified</span>
@@ -534,7 +534,7 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            The result of the multi start algorithm applied to the problem.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">fval_sol</span> <span class="o">=</span> <span class="n">INFINITY</span>
         <span class="n">x_sol</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="n">rest_sol</span><span class="p">:</span> <span class="nb">tuple</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
@@ -555,7 +555,7 @@
             <span class="c1"># run optimization</span>
             <span class="n">t_0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
             <span class="n">x</span><span class="p">,</span> <span class="n">rest</span> <span class="o">=</span> <span class="n">minimize</span><span class="p">(</span><span class="n">x_0</span><span class="p">)</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;minimize done in: </span><span class="si">%s</span><span class="s2"> seconds&quot;</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">t_0</span><span class="p">))</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"minimize done in: </span><span class="si">%s</span><span class="s2"> seconds"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">t_0</span><span class="p">))</span>
 
             <span class="n">fval</span> <span class="o">=</span> <span class="n">problem</span><span class="o">.</span><span class="n">objective</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
             <span class="c1"># we minimize the objective</span>
@@ -571,43 +571,43 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">trials</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the number of trials for this optimizer.</span>
+<span class="w">        </span><span class="sd">"""Returns the number of trials for this optimizer.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            The number of trials.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_trials</span>
 
     <span class="nd">@trials</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">trials</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">trials</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Sets the number of trials.</span>
+<span class="w">        </span><span class="sd">"""Sets the number of trials.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            trials: The number of trials to set.</span>
 
 <span class="sd">        Raises:</span>
 <span class="sd">            ValueError: if the variable trials have a value smaller than 1.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">trials</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Number of trials should be 1 or higher, but was </span><span class="si">{</span><span class="n">trials</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Number of trials should be 1 or higher, but was </span><span class="si">{</span><span class="n">trials</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_trials</span> <span class="o">=</span> <span class="n">trials</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">clip</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the clip value for this optimizer.</span>
+<span class="w">        </span><span class="sd">"""Returns the clip value for this optimizer.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            The clip value.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_clip</span>
 
     <span class="nd">@clip</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">clip</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">clip</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Sets the clip value.</span>
+<span class="w">        </span><span class="sd">"""Sets the clip value.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            clip: The clip value to set.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_clip</span> <span class="o">=</span> <span class="n">clip</span></div>
 
 </pre></div>
@@ -634,7 +634,7 @@
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2018, 2025, Qiskit Optimization Development Team
+                Copyright &#169; 2018, 2026, Qiskit Optimization Development Team
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             

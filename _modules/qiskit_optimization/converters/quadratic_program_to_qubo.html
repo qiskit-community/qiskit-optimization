@@ -465,7 +465,7 @@
 <span class="c1"># copyright notice, and modified files need to carry a notice indicating</span>
 <span class="c1"># that they have been altered from the originals.</span>
 
-<span class="sd">&quot;&quot;&quot;A converter from quadratic program to a QUBO.&quot;&quot;&quot;</span>
+<span class="sd">"""A converter from quadratic program to a QUBO."""</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">cast</span>
@@ -485,7 +485,7 @@
 <div class="viewcode-block" id="QuadraticProgramToQubo">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.converters.QuadraticProgramToQubo.html#qiskit_optimization.converters.QuadraticProgramToQubo">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">QuadraticProgramToQubo</span><span class="p">(</span><span class="n">QuadraticProgramConverter</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert a given optimization problem to a new problem that is a QUBO.</span>
+<span class="w">    </span><span class="sd">"""Convert a given optimization problem to a new problem that is a QUBO.</span>
 
 <span class="sd">    Examples:</span>
 <span class="sd">        &gt;&gt;&gt; from qiskit_optimization.problems import QuadraticProgram</span>
@@ -494,20 +494,20 @@
 <span class="sd">        &gt;&gt;&gt; # define a problem</span>
 <span class="sd">        &gt;&gt;&gt; conv = QuadraticProgramToQubo()</span>
 <span class="sd">        &gt;&gt;&gt; problem2 = conv.convert(problem)</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">penalty</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Args:</span>
 <span class="sd">            penalty: Penalty factor to scale equality constraints that are added to objective.</span>
 <span class="sd">                If None is passed, a penalty factor will be automatically calculated on every</span>
 <span class="sd">                conversion.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_penalize_lin_eq_constraints</span> <span class="o">=</span> <span class="n">LinearEqualityToPenalty</span><span class="p">(</span><span class="n">penalty</span><span class="o">=</span><span class="n">penalty</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_penalize_lin_ineq_constraints</span> <span class="o">=</span> <span class="n">LinearInequalityToPenalty</span><span class="p">(</span><span class="n">penalty</span><span class="o">=</span><span class="n">penalty</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_converters</span> <span class="o">=</span> <span class="p">[</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_penalize_lin_ineq_constraints</span><span class="p">,</span>
-            <span class="n">InequalityToEquality</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">&quot;integer&quot;</span><span class="p">),</span>
+            <span class="n">InequalityToEquality</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"integer"</span><span class="p">),</span>
             <span class="n">IntegerToBinary</span><span class="p">(),</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_penalize_lin_eq_constraints</span><span class="p">,</span>
             <span class="n">MaximizeToMinimize</span><span class="p">(),</span>
@@ -516,7 +516,7 @@
 <div class="viewcode-block" id="QuadraticProgramToQubo.convert">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.converters.QuadraticProgramToQubo.html#qiskit_optimization.converters.QuadraticProgramToQubo.convert">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">convert</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">problem</span><span class="p">:</span> <span class="n">QuadraticProgram</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuadraticProgram</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Convert a problem with linear constraints into new one with a QUBO form.</span>
+<span class="w">        </span><span class="sd">"""Convert a problem with linear constraints into new one with a QUBO form.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            problem: The problem with linear constraints to be solved.</span>
@@ -526,12 +526,12 @@
 
 <span class="sd">        Raises:</span>
 <span class="sd">            QiskitOptimizationError: In case of an incompatible problem.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="c1"># analyze compatibility of problem</span>
         <span class="n">msg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_compatibility_msg</span><span class="p">(</span><span class="n">problem</span><span class="p">)</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Incompatible problem: </span><span class="si">{</span><span class="n">msg</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Incompatible problem: </span><span class="si">{</span><span class="n">msg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="k">for</span> <span class="n">conv</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_converters</span><span class="p">:</span>
             <span class="n">problem</span> <span class="o">=</span> <span class="n">conv</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="n">problem</span><span class="p">)</span>
@@ -541,14 +541,14 @@
 <div class="viewcode-block" id="QuadraticProgramToQubo.interpret">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.converters.QuadraticProgramToQubo.html#qiskit_optimization.converters.QuadraticProgramToQubo.interpret">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">interpret</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Convert a result of a converted problem into that of the original problem.</span>
+<span class="w">        </span><span class="sd">"""Convert a result of a converted problem into that of the original problem.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            x: The result of the converted problem.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            The result of the original problem.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">for</span> <span class="n">conv</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_converters</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]:</span>
             <span class="n">x</span> <span class="o">=</span> <span class="n">conv</span><span class="o">.</span><span class="n">interpret</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">cast</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span></div>
@@ -558,7 +558,7 @@
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.converters.QuadraticProgramToQubo.html#qiskit_optimization.converters.QuadraticProgramToQubo.get_compatibility_msg">[docs]</a>
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_compatibility_msg</span><span class="p">(</span><span class="n">problem</span><span class="p">:</span> <span class="n">QuadraticProgram</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Checks whether a given problem can be solved with this optimizer.</span>
+<span class="w">        </span><span class="sd">"""Checks whether a given problem can be solved with this optimizer.</span>
 
 <span class="sd">        Checks whether the given problem is compatible, i.e., whether the problem can be converted</span>
 <span class="sd">        to a QUBO, and otherwise, returns a message explaining the incompatibility.</span>
@@ -568,17 +568,17 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            A message describing the incompatibility.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="c1"># initialize message</span>
-        <span class="n">msg</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="n">msg</span> <span class="o">=</span> <span class="s2">""</span>
         <span class="c1"># check whether there are incompatible variable types</span>
         <span class="k">if</span> <span class="n">problem</span><span class="o">.</span><span class="n">get_num_continuous_vars</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="n">msg</span> <span class="o">+=</span> <span class="s2">&quot;Continuous variables are not supported! &quot;</span>
+            <span class="n">msg</span> <span class="o">+=</span> <span class="s2">"Continuous variables are not supported! "</span>
 
         <span class="c1"># check whether there are incompatible constraint types</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">problem</span><span class="o">.</span><span class="n">quadratic_constraints</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="n">msg</span> <span class="o">+=</span> <span class="s2">&quot;Quadratic constraints are not supported. &quot;</span>
+            <span class="n">msg</span> <span class="o">+=</span> <span class="s2">"Quadratic constraints are not supported. "</span>
         <span class="c1"># check whether there are float coefficients in constraints</span>
         <span class="n">compatible_with_integer_slack</span> <span class="o">=</span> <span class="kc">True</span>
         <span class="k">for</span> <span class="n">l_constraint</span> <span class="ow">in</span> <span class="n">problem</span><span class="o">.</span><span class="n">linear_constraints</span><span class="p">:</span>
@@ -593,8 +593,8 @@
             <span class="p">)</span> <span class="ow">or</span> <span class="nb">any</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">coef</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">coef</span><span class="o">.</span><span class="n">is_integer</span><span class="p">()</span> <span class="k">for</span> <span class="n">coef</span> <span class="ow">in</span> <span class="n">linear</span><span class="o">.</span><span class="n">values</span><span class="p">()):</span>
                 <span class="n">compatible_with_integer_slack</span> <span class="o">=</span> <span class="kc">False</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">compatible_with_integer_slack</span><span class="p">:</span>
-            <span class="n">msg</span> <span class="o">+=</span> <span class="s2">&quot;Can not convert inequality constraints to equality constraint because </span><span class="se">\</span>
-<span class="s2">                    float coefficients are in constraints. &quot;</span>
+            <span class="n">msg</span> <span class="o">+=</span> <span class="s2">"Can not convert inequality constraints to equality constraint because </span><span class="se">\</span>
+<span class="s2">                    float coefficients are in constraints. "</span>
 
         <span class="c1"># if an error occurred, return error message, otherwise, return the empty string</span>
         <span class="k">return</span> <span class="n">msg</span></div>
@@ -603,35 +603,35 @@
 <div class="viewcode-block" id="QuadraticProgramToQubo.is_compatible">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.converters.QuadraticProgramToQubo.html#qiskit_optimization.converters.QuadraticProgramToQubo.is_compatible">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">is_compatible</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">problem</span><span class="p">:</span> <span class="n">QuadraticProgram</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Checks whether a given problem can be solved with the optimizer implementing this method.</span>
+<span class="w">        </span><span class="sd">"""Checks whether a given problem can be solved with the optimizer implementing this method.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            problem: The optimization problem to check compatibility.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            Returns True if the problem is compatible, False otherwise.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_compatibility_msg</span><span class="p">(</span><span class="n">problem</span><span class="p">))</span> <span class="o">==</span> <span class="mi">0</span></div>
 
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">penalty</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the penalty factor used in conversion.</span>
+<span class="w">        </span><span class="sd">"""Returns the penalty factor used in conversion.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            The penalty factor used in conversion.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_penalize_lin_eq_constraints</span><span class="o">.</span><span class="n">penalty</span>
 
     <span class="nd">@penalty</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">penalty</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">penalty</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Set a new penalty factor.</span>
+<span class="w">        </span><span class="sd">"""Set a new penalty factor.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            penalty: The new penalty factor.</span>
 <span class="sd">                     If None is passed, a penalty factor will be automatically calculated on every</span>
 <span class="sd">                     conversion.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_penalize_lin_ineq_constraints</span><span class="o">.</span><span class="n">penalty</span> <span class="o">=</span> <span class="n">penalty</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_penalize_lin_eq_constraints</span><span class="o">.</span><span class="n">penalty</span> <span class="o">=</span> <span class="n">penalty</span></div>
 
@@ -659,7 +659,7 @@
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2018, 2025, Qiskit Optimization Development Team
+                Copyright &#169; 2018, 2026, Qiskit Optimization Development Team
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             

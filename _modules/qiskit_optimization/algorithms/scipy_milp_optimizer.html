@@ -465,7 +465,7 @@
 <span class="c1"># copyright notice, and modified files need to carry a notice indicating</span>
 <span class="c1"># that they have been altered from the originals.</span>
 
-<span class="sd">&quot;&quot;&quot;The SciPy MILP optimizer wrapped to be used within Qiskit optimization module.&quot;&quot;&quot;</span>
+<span class="sd">"""The SciPy MILP optimizer wrapped to be used within Qiskit optimization module."""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">warnings</span><span class="w"> </span><span class="kn">import</span> <span class="n">warn</span>
 
@@ -498,44 +498,44 @@
 <div class="viewcode-block" id="ScipyMilpOptimizer">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.algorithms.ScipyMilpOptimizer.html#qiskit_optimization.algorithms.ScipyMilpOptimizer">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ScipyMilpOptimizer</span><span class="p">(</span><span class="n">OptimizationAlgorithm</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;The MILP optimizer from Scipy wrapped as a Qiskit :class:`OptimizationAlgorithm`.</span>
+<span class="w">    </span><span class="sd">"""The MILP optimizer from Scipy wrapped as a Qiskit :class:`OptimizationAlgorithm`.</span>
 
 <span class="sd">    This class provides a wrapper for ``scipy.milp``</span>
 <span class="sd">    (https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.milp.html)</span>
 <span class="sd">    to be used within the optimization module.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">disp</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initializes the ScipyMILPOptimizer.</span>
+<span class="w">        </span><span class="sd">"""Initializes the ScipyMILPOptimizer.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            disp: Whether to print MILP output or not.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_disp</span> <span class="o">=</span> <span class="n">disp</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">disp</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the display setting.</span>
+<span class="w">        </span><span class="sd">"""Returns the display setting.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            Whether to print scipy.milp information or not.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_disp</span>
 
     <span class="nd">@disp</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">disp</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">disp</span><span class="p">:</span> <span class="nb">bool</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Set the display setting.</span>
+<span class="w">        </span><span class="sd">"""Set the display setting.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            disp: The display setting.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_disp</span> <span class="o">=</span> <span class="n">disp</span>
 
     <span class="c1"># pylint:disable=unused-argument</span>
 <div class="viewcode-block" id="ScipyMilpOptimizer.get_compatibility_msg">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.algorithms.ScipyMilpOptimizer.html#qiskit_optimization.algorithms.ScipyMilpOptimizer.get_compatibility_msg">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_compatibility_msg</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">problem</span><span class="p">:</span> <span class="n">QuadraticProgram</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Checks whether a given problem can be solved with this optimizer.</span>
+<span class="w">        </span><span class="sd">"""Checks whether a given problem can be solved with this optimizer.</span>
 
 <span class="sd">        Checks if the problem has only linear objective function and linear constraints.</span>
 <span class="sd">        The ``scipy.milp`` supports only linear objective function and linear constraints.</span>
@@ -545,13 +545,13 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            An empty string (if compatible) or a string describing the incompatibility.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">msg</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">if</span> <span class="n">problem</span><span class="o">.</span><span class="n">objective</span><span class="o">.</span><span class="n">quadratic</span><span class="o">.</span><span class="n">to_dict</span><span class="p">():</span>
-            <span class="n">msg</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;scipy.milp supports only linear objective function&quot;</span><span class="p">)</span>
+            <span class="n">msg</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"scipy.milp supports only linear objective function"</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">problem</span><span class="o">.</span><span class="n">quadratic_constraints</span><span class="p">:</span>
-            <span class="n">msg</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;scipy.milp supports only linear constraints&quot;</span><span class="p">)</span>
-        <span class="k">return</span> <span class="s2">&quot;; &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span></div>
+            <span class="n">msg</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"scipy.milp supports only linear constraints"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="s2">"; "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span></div>
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_generate_problem</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">problem</span><span class="p">:</span> <span class="n">QuadraticProgram</span><span class="p">):</span>
@@ -598,7 +598,7 @@
 <div class="viewcode-block" id="ScipyMilpOptimizer.solve">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.algorithms.ScipyMilpOptimizer.html#qiskit_optimization.algorithms.ScipyMilpOptimizer.solve">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">solve</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">problem</span><span class="p">:</span> <span class="n">QuadraticProgram</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">OptimizationResult</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Tries to solve the given problem using the optimizer.</span>
+<span class="w">        </span><span class="sd">"""Tries to solve the given problem using the optimizer.</span>
 
 <span class="sd">        Runs the optimizer to try to solve the optimization problem. If problem is not convex,</span>
 <span class="sd">        this optimizer may raise an exception due to incompatibility, depending on the settings.</span>
@@ -611,7 +611,7 @@
 
 <span class="sd">        Raises:</span>
 <span class="sd">            QiskitOptimizationError: If the problem is incompatible with the optimizer.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">scipy.optimize</span><span class="w"> </span><span class="kn">import</span> <span class="n">milp</span>  <span class="c1"># pylint: disable=no-name-in-module</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_verify_compatibility</span><span class="p">(</span><span class="n">problem</span><span class="p">)</span>
@@ -622,11 +622,11 @@
             <span class="n">integrality</span><span class="o">=</span><span class="n">integrality</span><span class="p">,</span>
             <span class="n">bounds</span><span class="o">=</span><span class="n">bounds</span><span class="p">,</span>
             <span class="n">constraints</span><span class="o">=</span><span class="n">constraints</span><span class="p">,</span>
-            <span class="n">options</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;disp&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_disp</span><span class="p">},</span>
+            <span class="n">options</span><span class="o">=</span><span class="p">{</span><span class="s2">"disp"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_disp</span><span class="p">},</span>
         <span class="p">)</span>
 
         <span class="k">if</span> <span class="n">raw_result</span><span class="o">.</span><span class="n">x</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">warn</span><span class="p">(</span><span class="s2">&quot;scipy.milp cannot solve the model. See `raw_results` for details.&quot;</span><span class="p">)</span>
+            <span class="n">warn</span><span class="p">(</span><span class="s2">"scipy.milp cannot solve the model. See `raw_results` for details."</span><span class="p">)</span>
             <span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">]</span> <span class="o">*</span> <span class="n">problem</span><span class="o">.</span><span class="n">get_num_vars</span><span class="p">()</span>
             <span class="n">status</span> <span class="o">=</span> <span class="n">OptimizationResultStatus</span><span class="o">.</span><span class="n">FAILURE</span>
         <span class="k">else</span><span class="p">:</span>
@@ -671,7 +671,7 @@
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2018, 2025, Qiskit Optimization Development Team
+                Copyright &#169; 2018, 2026, Qiskit Optimization Development Team
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             

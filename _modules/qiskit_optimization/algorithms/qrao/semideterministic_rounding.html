@@ -465,7 +465,7 @@
 <span class="c1"># copyright notice, and modified files need to carry a notice indicating</span>
 <span class="c1"># that they have been altered from the originals.</span>
 
-<span class="sd">&quot;&quot;&quot;Semi-deterministic rounding module&quot;&quot;&quot;</span>
+<span class="sd">"""Semi-deterministic rounding module"""</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -479,19 +479,19 @@
 <div class="viewcode-block" id="SemideterministicRounding">
 <a class="viewcode-back" href="../../../../stubs/qiskit_optimization.algorithms.qrao.SemideterministicRounding.html#qiskit_optimization.algorithms.qrao.SemideterministicRounding">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">SemideterministicRounding</span><span class="p">(</span><span class="n">RoundingScheme</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Semi-deterministic rounding scheme</span>
+<span class="w">    </span><span class="sd">"""Semi-deterministic rounding scheme</span>
 
-<span class="sd">    This is referred to as &quot;Pauli rounding&quot; in</span>
+<span class="sd">    This is referred to as "Pauli rounding" in</span>
 <span class="sd">    https://arxiv.org/abs/2111.03167.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">atol</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-8</span><span class="p">,</span> <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Args:</span>
 <span class="sd">            seed: Seed for random number generator, which is used to resolve</span>
 <span class="sd">                expectation values near zero to either +1 or -1.</span>
 <span class="sd">            atol: Absolute tolerance for determining whether an expectation value is zero.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_atol</span> <span class="o">=</span> <span class="n">atol</span>
@@ -499,7 +499,7 @@
 <div class="viewcode-block" id="SemideterministicRounding.round">
 <a class="viewcode-back" href="../../../../stubs/qiskit_optimization.algorithms.qrao.SemideterministicRounding.html#qiskit_optimization.algorithms.qrao.SemideterministicRounding.round">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rounding_context</span><span class="p">:</span> <span class="n">RoundingContext</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RoundingResult</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Perform semi-deterministic rounding</span>
+<span class="w">        </span><span class="sd">"""Perform semi-deterministic rounding</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            rounding_context: Rounding context containing information about the problem and solution.</span>
@@ -509,11 +509,11 @@
 
 <span class="sd">        Raises:</span>
 <span class="sd">            QiskitOptimizationError: If the expectation values are not available in the context.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">rounding_context</span><span class="o">.</span><span class="n">expectation_values</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span>
-                <span class="s2">&quot;Semi-deterministic rounding requires the expectation values of the &quot;</span><span class="p">,</span>
-                <span class="s2">&quot;``RoundingContext`` to be available, but they are not.&quot;</span><span class="p">,</span>
+                <span class="s2">"Semi-deterministic rounding requires the expectation values of the "</span><span class="p">,</span>
+                <span class="s2">"``RoundingContext`` to be available, but they are not."</span><span class="p">,</span>
             <span class="p">)</span>
 
         <span class="n">rounded_vars</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span>
@@ -565,7 +565,7 @@
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2018, 2025, Qiskit Optimization Development Team
+                Copyright &#169; 2018, 2026, Qiskit Optimization Development Team
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             

@@ -453,7 +453,16 @@
           </label>
         </div>
         <article role="main">
-          <br><br><br><section id="magicrounding">
+          <br><br><br><div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Qiskit Optimization is no longer officially supported by IBM</strong>.
+While you may continue to use or extend it under the Apache 2.0 license, please note that
+it is provided as-is and without official support. For a fully supported solution and
+extended mapping features, migrate to the
+<a class="reference external" href="https://github.com/Qiskit/qiskit-addon-opt-mapper">qiskit-addon-opt-mapper</a> library
+(<a class="reference external" href="https://qisk.it/migrate-to-opt-mapper">migration guide</a>).</p>
+</div>
+<section id="magicrounding">
 <h1>MagicRounding<a class="headerlink" href="#magicrounding" title="Link to this heading">¶</a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="qiskit_optimization.algorithms.qrao.MagicRounding">
@@ -467,7 +476,7 @@ requires a quantum backend, which can be either hardware or a simulator.</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>sampler</strong> (<em>BaseSamplerV1</em><em> | </em><em>BaseSamplerV2</em>) – Sampler to use for sampling the magic bases.</p></li>
-<li><p><strong>basis_sampling</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a>) – Method to use for sampling the magic bases.  Must
+<li><p><strong>basis_sampling</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – Method to use for sampling the magic bases.  Must
 be either <code class="docutils literal notranslate"><span class="pre">&quot;uniform&quot;</span></code> (default) or <code class="docutils literal notranslate"><span class="pre">&quot;weighted&quot;</span></code>.
 <code class="docutils literal notranslate"><span class="pre">&quot;uniform&quot;</span></code> samples all magic bases uniformly, and is the
 method described in <a class="reference external" href="https://arxiv.org/abs/2111.03167">https://arxiv.org/abs/2111.03167</a>.
@@ -476,15 +485,15 @@ Pauli expectation values from the minimum eigensolver.
 However, the approximation bounds given in
 <a class="reference external" href="https://arxiv.org/abs/2111.03167">https://arxiv.org/abs/2111.03167</a> apply only to <code class="docutils literal notranslate"><span class="pre">&quot;uniform&quot;</span></code>
 sampling.</p></li>
-<li><p><strong>seed</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a><em> | </em><em>None</em>) – Seed for random number generator, which is used to sample the
+<li><p><strong>seed</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> | </em><em>None</em>) – Seed for random number generator, which is used to sample the
 magic bases.</p></li>
 <li><p><strong>pass_manager</strong> (<em>BasePassManager</em><em> | </em><em>None</em>) – Pass manager to transpile the circuits</p></li>
 </ul>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
-<li><p><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(in Python v3.13)"><strong>ValueError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">basis_sampling</span></code> is not <code class="docutils literal notranslate"><span class="pre">&quot;uniform&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;weighted&quot;</span></code>.</p></li>
-<li><p><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(in Python v3.13)"><strong>ValueError</strong></a> – If the sampler is not configured with a number of shots.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">basis_sampling</span></code> is not <code class="docutils literal notranslate"><span class="pre">&quot;uniform&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;weighted&quot;</span></code>.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If the sampler is not configured with a number of shots.</p></li>
 </ul>
 </dd>
 </dl>
@@ -518,8 +527,8 @@ magic bases.</p></li>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
-<li><p><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(in Python v3.13)"><strong>ValueError</strong></a> – If the rounding context has no circuits.</p></li>
-<li><p><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(in Python v3.13)"><strong>ValueError</strong></a> – If the rounding context has no expectation values for magic rounding with the
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If the rounding context has no circuits.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If the rounding context has no expectation values for magic rounding with the
     weighted sampling.</p></li>
 <li><p><a class="reference internal" href="qiskit_optimization.QiskitOptimizationError.html#qiskit_optimization.QiskitOptimizationError" title="qiskit_optimization.QiskitOptimizationError"><strong>QiskitOptimizationError</strong></a> – If the magic rounding did not return the expected number of shots.</p></li>
 <li><p><a class="reference internal" href="qiskit_optimization.QiskitOptimizationError.html#qiskit_optimization.QiskitOptimizationError" title="qiskit_optimization.QiskitOptimizationError"><strong>QiskitOptimizationError</strong></a> – If the magic rounding did not return the expected number of bases.</p></li>
@@ -573,7 +582,7 @@ magic bases.</p></li>
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2018, 2025, Qiskit Optimization Development Team
+                Copyright &#169; 2018, 2026, Qiskit Optimization Development Team
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             

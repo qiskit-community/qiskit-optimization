@@ -465,7 +465,7 @@
 <span class="c1"># copyright notice, and modified files need to carry a notice indicating</span>
 <span class="c1"># that they have been altered from the originals.</span>
 
-<span class="sd">&quot;&quot;&quot;The quantum approximate optimization algorithm.&quot;&quot;&quot;</span>
+<span class="sd">"""The quantum approximate optimization algorithm."""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
@@ -485,7 +485,7 @@
 <div class="viewcode-block" id="QAOA">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.minimum_eigensolvers.QAOA.html#qiskit_optimization.minimum_eigensolvers.QAOA">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">QAOA</span><span class="p">(</span><span class="n">SamplingVQE</span><span class="p">):</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""</span>
 <span class="sd">    The Quantum Approximate Optimization Algorithm (QAOA).</span>
 <span class="sd">    QAOA is a well-known algorithm for finding approximate solutions to combinatorial-optimization</span>
 <span class="sd">    problems [1].</span>
@@ -522,15 +522,15 @@
 <span class="sd">            evaluation count, the optimizer parameters for the ansatz, the evaluated value, and</span>
 <span class="sd">            the metadata dictionary.</span>
 <span class="sd">    References:</span>
-<span class="sd">        [1]: Farhi, E., Goldstone, J., Gutmann, S., &quot;A Quantum Approximate Optimization Algorithm&quot;</span>
+<span class="sd">        [1]: Farhi, E., Goldstone, J., Gutmann, S., "A Quantum Approximate Optimization Algorithm"</span>
 <span class="sd">            `arXiv:1411.4028 &lt;https://arxiv.org/abs/1411.4028&gt;`__</span>
-<span class="sd">        [2]: Hen, I., Spedalieri, F. M.,  &quot;Quantum Annealing for Constrained Optimization&quot;</span>
+<span class="sd">        [2]: Hen, I., Spedalieri, F. M.,  "Quantum Annealing for Constrained Optimization"</span>
 <span class="sd">            `PhysRevApplied.5.034007 &lt;https://doi.org/10.1103/PhysRevApplied.5.034007&gt;`__</span>
-<span class="sd">        [3]: Hadfield, S. et al, &quot;From the Quantum Approximate Optimization Algorithm to a Quantum</span>
-<span class="sd">            Alternating Operator Ansatz&quot; `arXiv:1709.03489 &lt;https://arxiv.org/abs/1709.03489&gt;`__</span>
-<span class="sd">        [4]: Egger, D. J., Marecek, J., Woerner, S., &quot;Warm-starting quantum optimization&quot;</span>
+<span class="sd">        [3]: Hadfield, S. et al, "From the Quantum Approximate Optimization Algorithm to a Quantum</span>
+<span class="sd">            Alternating Operator Ansatz" `arXiv:1709.03489 &lt;https://arxiv.org/abs/1709.03489&gt;`__</span>
+<span class="sd">        [4]: Egger, D. J., Marecek, J., Woerner, S., "Warm-starting quantum optimization"</span>
 <span class="sd">            `arXiv: 2009.10095 &lt;https://arxiv.org/abs/2009.10095&gt;`__</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -545,7 +545,7 @@
         <span class="n">callback</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">int</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]],</span> <span class="kc">None</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">pass_manager</span><span class="p">:</span> <span class="n">BasePassManager</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sa">r</span><span class="sd">"""</span>
 <span class="sd">        Args:</span>
 <span class="sd">            sampler: The sampler primitive to sample the circuits.</span>
 <span class="sd">            optimizer: A classical optimizer to find the minimum energy. This can either be</span>
@@ -568,8 +568,8 @@
 <span class="sd">                These data are: the evaluation count, the optimizer parameters for the ansatz, the</span>
 <span class="sd">                evaluated value, the metadata dictionary.</span>
 <span class="sd">            pass_manager: A pass manager to transpile the circuits.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">validate_min</span><span class="p">(</span><span class="s2">&quot;reps&quot;</span><span class="p">,</span> <span class="n">reps</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="sd">        """</span>
+        <span class="n">validate_min</span><span class="p">(</span><span class="s2">"reps"</span><span class="p">,</span> <span class="n">reps</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">reps</span> <span class="o">=</span> <span class="n">reps</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">mixer</span> <span class="o">=</span> <span class="n">mixer</span>
@@ -633,7 +633,7 @@
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2018, 2025, Qiskit Optimization Development Team
+                Copyright &#169; 2018, 2026, Qiskit Optimization Development Team
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             

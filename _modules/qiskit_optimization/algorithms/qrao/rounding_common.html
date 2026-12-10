@@ -464,7 +464,7 @@
 <span class="c1"># Any modifications or derivative works of this code must retain this</span>
 <span class="c1"># copyright notice, and modified files need to carry a notice indicating</span>
 <span class="c1"># that they have been altered from the originals.</span>
-<span class="sd">&quot;&quot;&quot;Common classes for rounding schemes&quot;&quot;&quot;</span>
+<span class="sd">"""Common classes for rounding schemes"""</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ABC</span><span class="p">,</span> <span class="n">abstractmethod</span>
@@ -482,19 +482,19 @@
 <a class="viewcode-back" href="../../../../stubs/qiskit_optimization.algorithms.qrao.RoundingResult.html#qiskit_optimization.algorithms.qrao.RoundingResult">[docs]</a>
 <span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">RoundingResult</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Result of rounding&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Result of rounding"""</span>
 
     <span class="n">expectation_values</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">complex</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Expectation values&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Expectation values"""</span>
     <span class="n">samples</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">SolutionSample</span><span class="p">]</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;List of samples after rounding&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""List of samples after rounding"""</span>
     <span class="n">bases</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;The bases used for the magic rounding&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""The bases used for the magic rounding"""</span>
     <span class="n">basis_shots</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;The number of shots used for each basis for the magic rounding&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""The number of shots used for each basis for the magic rounding"""</span>
     <span class="n">basis_counts</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;The basis_counts represents the resulting counts obtained by measuring with the bases</span>
-<span class="sd">    corresponding to the number of shots specified in basis_shots for the magic rounding.&quot;&quot;&quot;</span></div>
+<span class="w">    </span><span class="sd">"""The basis_counts represents the resulting counts obtained by measuring with the bases</span>
+<span class="sd">    corresponding to the number of shots specified in basis_shots for the magic rounding."""</span></div>
 
 
 
@@ -502,30 +502,30 @@
 <a class="viewcode-back" href="../../../../stubs/qiskit_optimization.algorithms.qrao.RoundingContext.html#qiskit_optimization.algorithms.qrao.RoundingContext">[docs]</a>
 <span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">RoundingContext</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Information that is provided for rounding&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Information that is provided for rounding"""</span>
 
     <span class="n">encoding</span><span class="p">:</span> <span class="n">QuantumRandomAccessEncoding</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Encoding containing the problem information.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Encoding containing the problem information."""</span>
     <span class="n">expectation_values</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">complex</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Expectation values for the relaxed Hamiltonian.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Expectation values for the relaxed Hamiltonian."""</span>
     <span class="n">circuit</span><span class="p">:</span> <span class="n">QuantumCircuit</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Circuit corresponding to the encoding and expectation values.&quot;&quot;&quot;</span></div>
+<span class="w">    </span><span class="sd">"""Circuit corresponding to the encoding and expectation values."""</span></div>
 
 
 
 <div class="viewcode-block" id="RoundingScheme">
 <a class="viewcode-back" href="../../../../stubs/qiskit_optimization.algorithms.qrao.RoundingScheme.html#qiskit_optimization.algorithms.qrao.RoundingScheme">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">RoundingScheme</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Base class for a rounding scheme&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Base class for a rounding scheme"""</span>
 
 <div class="viewcode-block" id="RoundingScheme.round">
 <a class="viewcode-back" href="../../../../stubs/qiskit_optimization.algorithms.qrao.RoundingScheme.html#qiskit_optimization.algorithms.qrao.RoundingScheme.round">[docs]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rounding_context</span><span class="p">:</span> <span class="n">RoundingContext</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RoundingResult</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Perform rounding</span>
+<span class="w">        </span><span class="sd">"""Perform rounding</span>
 
 <span class="sd">        Returns: an instance of RoundingResult</span>
-<span class="sd">        &quot;&quot;&quot;</span></div>
+<span class="sd">        """</span></div>
 </div>
 
 </pre></div>
@@ -552,7 +552,7 @@
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2018, 2025, Qiskit Optimization Development Team
+                Copyright &#169; 2018, 2026, Qiskit Optimization Development Team
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             

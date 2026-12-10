@@ -465,7 +465,7 @@
 <span class="c1"># copyright notice, and modified files need to carry a notice indicating</span>
 <span class="c1"># that they have been altered from the originals.</span>
 
-<span class="sd">&quot;&quot;&quot;Interface for all objects that have a parent QuadraticProgram.&quot;&quot;&quot;</span>
+<span class="sd">"""Interface for all objects that have a parent QuadraticProgram."""</span>
 
 <span class="c1"># We import `problems` module not `QuadraticProgram` class</span>
 <span class="c1"># to resolve the circular import issue of sphinx.</span>
@@ -476,47 +476,47 @@
 <div class="viewcode-block" id="QuadraticProgramElement">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.problems.QuadraticProgramElement.html#qiskit_optimization.problems.QuadraticProgramElement">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">QuadraticProgramElement</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Interface class for all objects that have a parent QuadraticProgram.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Interface class for all objects that have a parent QuadraticProgram."""</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">quadratic_program</span><span class="p">:</span> <span class="s2">&quot;problems.QuadraticProgram&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize object with parent QuadraticProgram.</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">quadratic_program</span><span class="p">:</span> <span class="s2">"problems.QuadraticProgram"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Initialize object with parent QuadraticProgram.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            quadratic_program: The parent QuadraticProgram.</span>
 <span class="sd">        Raises:</span>
 <span class="sd">            TypeError: QuadraticProgram instance expected.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># pylint: disable=cyclic-import</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">.quadratic_program</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuadraticProgram</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">quadratic_program</span><span class="p">,</span> <span class="n">QuadraticProgram</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">&quot;QuadraticProgram instance expected&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"QuadraticProgram instance expected"</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_quadratic_program</span> <span class="o">=</span> <span class="n">quadratic_program</span>
 
     <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">quadratic_program</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;problems.QuadraticProgram&quot;</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the parent QuadraticProgram.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">quadratic_program</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"problems.QuadraticProgram"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Returns the parent QuadraticProgram.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            The parent QuadraticProgram.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_quadratic_program</span>
 
     <span class="nd">@quadratic_program</span><span class="o">.</span><span class="n">setter</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">quadratic_program</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">quadratic_program</span><span class="p">:</span> <span class="s2">&quot;problems.QuadraticProgram&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Sets the parent QuadraticProgram.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">quadratic_program</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">quadratic_program</span><span class="p">:</span> <span class="s2">"problems.QuadraticProgram"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Sets the parent QuadraticProgram.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            quadratic_program: The parent QuadraticProgram.</span>
 <span class="sd">        Raises:</span>
 <span class="sd">            TypeError: QuadraticProgram instance expected.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># pylint: disable=cyclic-import</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">.quadratic_program</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuadraticProgram</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">quadratic_program</span><span class="p">,</span> <span class="n">QuadraticProgram</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">&quot;QuadraticProgram instance expected&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"QuadraticProgram instance expected"</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_quadratic_program</span> <span class="o">=</span> <span class="n">quadratic_program</span></div>
 
@@ -544,7 +544,7 @@
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2018, 2025, Qiskit Optimization Development Team
+                Copyright &#169; 2018, 2026, Qiskit Optimization Development Team
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             

@@ -465,7 +465,7 @@
 <span class="c1"># copyright notice, and modified files need to carry a notice indicating</span>
 <span class="c1"># that they have been altered from the originals.</span>
 
-<span class="sd">&quot;&quot;&quot;The NumPy minimum eigensolver algorithm and result.&quot;&quot;&quot;</span>
+<span class="sd">"""The NumPy minimum eigensolver algorithm and result."""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
@@ -491,15 +491,15 @@
 <div class="viewcode-block" id="NumPyMinimumEigensolver">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.minimum_eigensolvers.NumPyMinimumEigensolver.html#qiskit_optimization.minimum_eigensolvers.NumPyMinimumEigensolver">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">NumPyMinimumEigensolver</span><span class="p">(</span><span class="n">MinimumEigensolver</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    The NumPy minimum eigensolver algorithm.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">filter_criterion</span><span class="p">:</span> <span class="n">FilterType</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Args:</span>
 <span class="sd">            filter_criterion: Callable that allows to filter eigenvalues/eigenstates. The minimum</span>
 <span class="sd">                eigensolver is only searching over feasible states and returns an eigenstate that</span>
@@ -507,14 +507,14 @@
 <span class="sd">                ``filter(eigenstate, eigenvalue, aux_values)`` and must return a boolean to indicate</span>
 <span class="sd">                whether to consider this value or not. If there is no feasible element, the result</span>
 <span class="sd">                can even be empty.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_eigensolver</span> <span class="o">=</span> <span class="n">NumPyEigensolver</span><span class="p">(</span><span class="n">filter_criterion</span><span class="o">=</span><span class="n">filter_criterion</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">filter_criterion</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FilterType</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the criterion for filtering eigenstates/eigenvalues.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Returns the criterion for filtering eigenstates/eigenvalues."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_eigensolver</span><span class="o">.</span><span class="n">filter_criterion</span>
 
     <span class="nd">@filter_criterion</span><span class="o">.</span><span class="n">setter</span>
@@ -549,7 +549,7 @@
                     <span class="mi">0</span>
                 <span class="p">]</span>  <span class="c1"># type: ignore[assignment]</span>
 
-        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;NumPy minimum eigensolver result: </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">result</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"NumPy minimum eigensolver result: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">result</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="n">result</span></div>
 </div>
@@ -559,7 +559,7 @@
 <div class="viewcode-block" id="NumPyMinimumEigensolverResult">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.minimum_eigensolvers.NumPyMinimumEigensolverResult.html#qiskit_optimization.minimum_eigensolvers.NumPyMinimumEigensolverResult">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">NumPyMinimumEigensolverResult</span><span class="p">(</span><span class="n">MinimumEigensolverResult</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;NumPy minimum eigensolver result.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""NumPy minimum eigensolver result."""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -567,7 +567,7 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">eigenstate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Statevector</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the eigenstate corresponding to the computed minimum eigenvalue.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Returns the eigenstate corresponding to the computed minimum eigenvalue."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_eigenstate</span>
 
     <span class="nd">@eigenstate</span><span class="o">.</span><span class="n">setter</span>
@@ -598,7 +598,7 @@
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2018, 2025, Qiskit Optimization Development Team
+                Copyright &#169; 2018, 2026, Qiskit Optimization Development Team
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             

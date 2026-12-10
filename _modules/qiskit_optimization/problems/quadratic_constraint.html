@@ -465,7 +465,7 @@
 <span class="c1"># copyright notice, and modified files need to carry a notice indicating</span>
 <span class="c1"># that they have been altered from the originals.</span>
 
-<span class="sd">&quot;&quot;&quot;Quadratic Constraint.&quot;&quot;&quot;</span>
+<span class="sd">"""Quadratic Constraint."""</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
@@ -481,7 +481,7 @@
 <div class="viewcode-block" id="QuadraticConstraint">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.problems.QuadraticConstraint.html#qiskit_optimization.problems.QuadraticConstraint">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">QuadraticConstraint</span><span class="p">(</span><span class="n">Constraint</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Representation of a quadratic constraint.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Representation of a quadratic constraint."""</span>
 
     <span class="c1"># Note: added, duplicating in effect that in Constraint, to avoid issues with Sphinx</span>
     <span class="n">Sense</span> <span class="o">=</span> <span class="n">ConstraintSense</span>
@@ -497,7 +497,7 @@
         <span class="n">sense</span><span class="p">:</span> <span class="n">ConstraintSense</span><span class="p">,</span>
         <span class="n">rhs</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Constructs a quadratic constraint, consisting of a linear and a quadratic term.</span>
+<span class="w">        </span><span class="sd">"""Constructs a quadratic constraint, consisting of a linear and a quadratic term.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            quadratic_program: The parent quadratic program.</span>
@@ -506,18 +506,18 @@
 <span class="sd">            quadratic: The coefficients specifying the linear part of the constraint.</span>
 <span class="sd">            sense: The sense of the constraint.</span>
 <span class="sd">            rhs: The right-hand-side of the constraint.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">quadratic_program</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">sense</span><span class="p">,</span> <span class="n">rhs</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_linear</span> <span class="o">=</span> <span class="n">LinearExpression</span><span class="p">(</span><span class="n">quadratic_program</span><span class="p">,</span> <span class="n">linear</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_quadratic</span> <span class="o">=</span> <span class="n">QuadraticExpression</span><span class="p">(</span><span class="n">quadratic_program</span><span class="p">,</span> <span class="n">quadratic</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">linear</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LinearExpression</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the linear expression corresponding to the left-hand-side of the constraint.</span>
+<span class="w">        </span><span class="sd">"""Returns the linear expression corresponding to the left-hand-side of the constraint.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            The left-hand-side linear expression.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_linear</span>
 
     <span class="nd">@linear</span><span class="o">.</span><span class="n">setter</span>
@@ -525,23 +525,23 @@
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">linear</span><span class="p">:</span> <span class="n">ndarray</span> <span class="o">|</span> <span class="n">spmatrix</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Sets the linear expression corresponding to the left-hand-side of the constraint.</span>
+<span class="w">        </span><span class="sd">"""Sets the linear expression corresponding to the left-hand-side of the constraint.</span>
 <span class="sd">        The coefficients can either be given by an array, a (sparse) 1d matrix, a list or a</span>
 <span class="sd">        dictionary.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            linear: The linear coefficients of the left-hand-side.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_linear</span> <span class="o">=</span> <span class="n">LinearExpression</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">quadratic_program</span><span class="p">,</span> <span class="n">linear</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">quadratic</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuadraticExpression</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the quadratic expression corresponding to the left-hand-side of the constraint.</span>
+<span class="w">        </span><span class="sd">"""Returns the quadratic expression corresponding to the left-hand-side of the constraint.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            The left-hand-side quadratic expression.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_quadratic</span>
 
     <span class="nd">@quadratic</span><span class="o">.</span><span class="n">setter</span>
@@ -551,26 +551,26 @@
             <span class="n">ndarray</span> <span class="o">|</span> <span class="n">spmatrix</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]]</span> <span class="o">|</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span><span class="p">],</span> <span class="nb">float</span><span class="p">]</span>
         <span class="p">),</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Sets the quadratic expression corresponding to the left-hand-side of the constraint.</span>
+<span class="w">        </span><span class="sd">"""Sets the quadratic expression corresponding to the left-hand-side of the constraint.</span>
 <span class="sd">        The coefficients can either be given by an array, a (sparse) matrix, a list or a</span>
 <span class="sd">        dictionary.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            quadratic: The quadratic coefficients of the left-hand-side.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_quadratic</span> <span class="o">=</span> <span class="n">QuadraticExpression</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">quadratic_program</span><span class="p">,</span> <span class="n">quadratic</span><span class="p">)</span>
 
 <div class="viewcode-block" id="QuadraticConstraint.evaluate">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.problems.QuadraticConstraint.html#qiskit_optimization.problems.QuadraticConstraint.evaluate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">evaluate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">ndarray</span> <span class="o">|</span> <span class="nb">list</span> <span class="o">|</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Evaluate the left-hand-side of the constraint.</span>
+<span class="w">        </span><span class="sd">"""Evaluate the left-hand-side of the constraint.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            x: The values of the variables to be evaluated.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            The left-hand-side of the constraint given the variable values.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">linear</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">quadratic</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">x</span><span class="p">)</span></div>
 
 
@@ -579,14 +579,14 @@
         <span class="kn">from</span><span class="w"> </span><span class="nn">..translators.prettyprint</span><span class="w"> </span><span class="kn">import</span> <span class="n">expr2str</span><span class="p">,</span> <span class="n">DEFAULT_TRUNCATE</span>
 
         <span class="n">lhs</span> <span class="o">=</span> <span class="n">expr2str</span><span class="p">(</span><span class="n">linear</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">linear</span><span class="p">,</span> <span class="n">quadratic</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">quadratic</span><span class="p">,</span> <span class="n">truncate</span><span class="o">=</span><span class="n">DEFAULT_TRUNCATE</span><span class="p">)</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;&lt;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">lhs</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">sense</span><span class="o">.</span><span class="n">label</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">rhs</span><span class="si">}</span><span class="s2"> &#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&#39;&gt;&quot;</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"&lt;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">lhs</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">sense</span><span class="o">.</span><span class="n">label</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">rhs</span><span class="si">}</span><span class="s2"> '</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">'&gt;"</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="c1"># pylint: disable=cyclic-import</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">..translators.prettyprint</span><span class="w"> </span><span class="kn">import</span> <span class="n">expr2str</span>
 
         <span class="n">lhs</span> <span class="o">=</span> <span class="n">expr2str</span><span class="p">(</span><span class="n">linear</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">linear</span><span class="p">,</span> <span class="n">quadratic</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">quadratic</span><span class="p">)</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">lhs</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">sense</span><span class="o">.</span><span class="n">label</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">rhs</span><span class="si">}</span><span class="s2"> &#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&#39;&quot;</span></div>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">lhs</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">sense</span><span class="o">.</span><span class="n">label</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">rhs</span><span class="si">}</span><span class="s2"> '</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">'"</span></div>
 
 </pre></div>
         </article>
@@ -612,7 +612,7 @@
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2018, 2025, Qiskit Optimization Development Team
+                Copyright &#169; 2018, 2026, Qiskit Optimization Development Team
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             

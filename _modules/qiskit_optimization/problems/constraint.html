@@ -465,7 +465,7 @@
 <span class="c1"># copyright notice, and modified files need to carry a notice indicating</span>
 <span class="c1"># that they have been altered from the originals.</span>
 
-<span class="sd">&quot;&quot;&quot;Abstract Constraint.&quot;&quot;&quot;</span>
+<span class="sd">"""Abstract Constraint."""</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">abstractmethod</span>
@@ -479,7 +479,7 @@
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">ConstraintSense</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Constraint Sense Type.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Constraint Sense Type."""</span>
 
     <span class="c1"># pylint: disable=invalid-name</span>
     <span class="n">LE</span> <span class="o">=</span> <span class="mi">0</span>
@@ -488,7 +488,7 @@
 
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">convert</span><span class="p">(</span><span class="n">sense</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">ConstraintSense</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ConstraintSense</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Convert a string into a corresponding sense of constraints</span>
+<span class="w">        </span><span class="sd">"""Convert a string into a corresponding sense of constraints</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            sense: A string or sense of constraints</span>
@@ -498,65 +498,65 @@
 
 <span class="sd">        Raises:</span>
 <span class="sd">            QiskitOptimizationError: if the input string is invalid.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">sense</span><span class="p">,</span> <span class="n">ConstraintSense</span><span class="p">):</span>
             <span class="k">return</span> <span class="n">sense</span>
         <span class="n">sense</span> <span class="o">=</span> <span class="n">sense</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">sense</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span>
-            <span class="s2">&quot;E&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;L&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;G&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;EQ&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;LE&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;GE&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;=&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;==&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;&lt;=&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;&lt;&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;&gt;=&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;&gt;&quot;</span><span class="p">,</span>
+            <span class="s2">"E"</span><span class="p">,</span>
+            <span class="s2">"L"</span><span class="p">,</span>
+            <span class="s2">"G"</span><span class="p">,</span>
+            <span class="s2">"EQ"</span><span class="p">,</span>
+            <span class="s2">"LE"</span><span class="p">,</span>
+            <span class="s2">"GE"</span><span class="p">,</span>
+            <span class="s2">"="</span><span class="p">,</span>
+            <span class="s2">"=="</span><span class="p">,</span>
+            <span class="s2">"&lt;="</span><span class="p">,</span>
+            <span class="s2">"&lt;"</span><span class="p">,</span>
+            <span class="s2">"&gt;="</span><span class="p">,</span>
+            <span class="s2">"&gt;"</span><span class="p">,</span>
         <span class="p">]:</span>
-            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Invalid sense: </span><span class="si">{</span><span class="n">sense</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">sense</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;E&quot;</span><span class="p">,</span> <span class="s2">&quot;EQ&quot;</span><span class="p">,</span> <span class="s2">&quot;=&quot;</span><span class="p">,</span> <span class="s2">&quot;==&quot;</span><span class="p">]:</span>
+            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Invalid sense: </span><span class="si">{</span><span class="n">sense</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">sense</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"E"</span><span class="p">,</span> <span class="s2">"EQ"</span><span class="p">,</span> <span class="s2">"="</span><span class="p">,</span> <span class="s2">"=="</span><span class="p">]:</span>
             <span class="k">return</span> <span class="n">ConstraintSense</span><span class="o">.</span><span class="n">EQ</span>
-        <span class="k">elif</span> <span class="n">sense</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;L&quot;</span><span class="p">,</span> <span class="s2">&quot;LE&quot;</span><span class="p">,</span> <span class="s2">&quot;&lt;=&quot;</span><span class="p">,</span> <span class="s2">&quot;&lt;&quot;</span><span class="p">]:</span>
+        <span class="k">elif</span> <span class="n">sense</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"L"</span><span class="p">,</span> <span class="s2">"LE"</span><span class="p">,</span> <span class="s2">"&lt;="</span><span class="p">,</span> <span class="s2">"&lt;"</span><span class="p">]:</span>
             <span class="k">return</span> <span class="n">ConstraintSense</span><span class="o">.</span><span class="n">LE</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">ConstraintSense</span><span class="o">.</span><span class="n">GE</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">label</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Label of the constraint sense</span>
+<span class="w">        </span><span class="sd">"""Label of the constraint sense</span>
 
 <span class="sd">        Returns:</span>
-<span class="sd">            The label of the constraint sense (&#39;&lt;=&#39;, &#39;&gt;=&#39;, or &#39;==&#39;)</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">            The label of the constraint sense ('&lt;=', '&gt;=', or '==')</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="bp">self</span> <span class="ow">is</span> <span class="n">ConstraintSense</span><span class="o">.</span><span class="n">LE</span><span class="p">:</span>
-            <span class="k">return</span> <span class="s2">&quot;&lt;=&quot;</span>
+            <span class="k">return</span> <span class="s2">"&lt;="</span>
         <span class="k">elif</span> <span class="bp">self</span> <span class="ow">is</span> <span class="n">ConstraintSense</span><span class="o">.</span><span class="n">GE</span><span class="p">:</span>
-            <span class="k">return</span> <span class="s2">&quot;&gt;=&quot;</span>
+            <span class="k">return</span> <span class="s2">"&gt;="</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">return</span> <span class="s2">&quot;==&quot;</span>
+            <span class="k">return</span> <span class="s2">"=="</span>
 
 
 <div class="viewcode-block" id="Constraint">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.problems.Constraint.html#qiskit_optimization.problems.Constraint">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Constraint</span><span class="p">(</span><span class="n">QuadraticProgramElement</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Abstract Constraint Class.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Abstract Constraint Class."""</span>
 
     <span class="n">Sense</span> <span class="o">=</span> <span class="n">ConstraintSense</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">quadratic_program</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">sense</span><span class="p">:</span> <span class="n">ConstraintSense</span><span class="p">,</span> <span class="n">rhs</span><span class="p">:</span> <span class="nb">float</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initializes the constraint.</span>
+<span class="w">        </span><span class="sd">"""Initializes the constraint.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            quadratic_program: The parent QuadraticProgram.</span>
 <span class="sd">            name: The name of the constraint.</span>
 <span class="sd">            sense: The sense of the constraint.</span>
 <span class="sd">            rhs: The right-hand-side of the constraint.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">quadratic_program</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_name</span> <span class="o">=</span> <span class="n">name</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_sense</span> <span class="o">=</span> <span class="n">sense</span>
@@ -564,61 +564,61 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the name of the constraint.</span>
+<span class="w">        </span><span class="sd">"""Returns the name of the constraint.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            The name of the constraint.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_name</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">sense</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ConstraintSense</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the sense of the constraint.</span>
+<span class="w">        </span><span class="sd">"""Returns the sense of the constraint.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            The sense of the constraint.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sense</span>
 
     <span class="nd">@sense</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">sense</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sense</span><span class="p">:</span> <span class="n">ConstraintSense</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Sets the sense of the constraint.</span>
+<span class="w">        </span><span class="sd">"""Sets the sense of the constraint.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            sense: The sense of the constraint.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_sense</span> <span class="o">=</span> <span class="n">sense</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">rhs</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the right-hand-side of the constraint.</span>
+<span class="w">        </span><span class="sd">"""Returns the right-hand-side of the constraint.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            The right-hand-side of the constraint.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rhs</span>
 
     <span class="nd">@rhs</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">rhs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rhs</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Sets the right-hand-side of the constraint.</span>
+<span class="w">        </span><span class="sd">"""Sets the right-hand-side of the constraint.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            rhs: The right-hand-side of the constraint.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_rhs</span> <span class="o">=</span> <span class="n">rhs</span>
 
 <div class="viewcode-block" id="Constraint.evaluate">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.problems.Constraint.html#qiskit_optimization.problems.Constraint.evaluate">[docs]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">evaluate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">ndarray</span> <span class="o">|</span> <span class="nb">list</span> <span class="o">|</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Evaluate left-hand-side of constraint for given values of variables.</span>
+<span class="w">        </span><span class="sd">"""Evaluate left-hand-side of constraint for given values of variables.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            x: The values to be used for the variables.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            The left-hand-side of the constraint.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">()</span></div>
 </div>
 
@@ -646,7 +646,7 @@
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2018, 2025, Qiskit Optimization Development Team
+                Copyright &#169; 2018, 2026, Qiskit Optimization Development Team
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             

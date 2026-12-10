@@ -465,7 +465,7 @@
 <span class="c1"># copyright notice, and modified files need to carry a notice indicating</span>
 <span class="c1"># that they have been altered from the originals.</span>
 
-<span class="sd">&quot;&quot;&quot;The converter to map integer variables in a quadratic program to binary variables.&quot;&quot;&quot;</span>
+<span class="sd">"""The converter to map integer variables in a quadratic program to binary variables."""</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
@@ -482,7 +482,7 @@
 <div class="viewcode-block" id="IntegerToBinary">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.converters.IntegerToBinary.html#qiskit_optimization.converters.IntegerToBinary">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">IntegerToBinary</span><span class="p">(</span><span class="n">QuadraticProgramConverter</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert a :class:`~qiskit_optimization.problems.QuadraticProgram` into new one by encoding</span>
+<span class="w">    </span><span class="sd">"""Convert a :class:`~qiskit_optimization.problems.QuadraticProgram` into new one by encoding</span>
 <span class="sd">    integer with binary variables.</span>
 
 <span class="sd">    This bounded-coefficient encoding used in this converted is proposed in [1], Eq. (5).</span>
@@ -491,27 +491,27 @@
 <span class="sd">        &gt;&gt;&gt; from qiskit_optimization.problems import QuadraticProgram</span>
 <span class="sd">        &gt;&gt;&gt; from qiskit_optimization.converters import IntegerToBinary</span>
 <span class="sd">        &gt;&gt;&gt; problem = QuadraticProgram()</span>
-<span class="sd">        &gt;&gt;&gt; var = problem.integer_var(name=&#39;x&#39;, lowerbound=0, upperbound=10)</span>
+<span class="sd">        &gt;&gt;&gt; var = problem.integer_var(name='x', lowerbound=0, upperbound=10)</span>
 <span class="sd">        &gt;&gt;&gt; conv = IntegerToBinary()</span>
 <span class="sd">        &gt;&gt;&gt; problem2 = conv.convert(problem)</span>
 
 <span class="sd">    References:</span>
 <span class="sd">        [1]: Sahar Karimi, Pooya Ronagh (2017), Practical Integer-to-Binary Mapping for Quantum</span>
 <span class="sd">            Annealers. arxiv.org:1706.01945.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
-    <span class="n">_delimiter</span> <span class="o">=</span> <span class="s2">&quot;@&quot;</span>  <span class="c1"># users are supposed not to use this character in variable names</span>
+    <span class="n">_delimiter</span> <span class="o">=</span> <span class="s2">"@"</span>  <span class="c1"># users are supposed not to use this character in variable names</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_src</span><span class="p">:</span> <span class="n">QuadraticProgram</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_dst</span><span class="p">:</span> <span class="n">QuadraticProgram</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_conv</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Variable</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">{}</span>
-        <span class="c1"># e.g., self._conv = {x: [(&#39;x@1&#39;, 1), (&#39;x@2&#39;, 2)]}</span>
+        <span class="c1"># e.g., self._conv = {x: [('x@1', 1), ('x@2', 2)]}</span>
 
 <div class="viewcode-block" id="IntegerToBinary.convert">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.converters.IntegerToBinary.html#qiskit_optimization.converters.IntegerToBinary.convert">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">convert</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">problem</span><span class="p">:</span> <span class="n">QuadraticProgram</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuadraticProgram</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Convert an integer problem into a new problem with binary variables.</span>
+<span class="w">        </span><span class="sd">"""Convert an integer problem into a new problem with binary variables.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            problem: The problem to be solved, that may contain integer variables.</span>
@@ -521,7 +521,7 @@
 
 <span class="sd">        Raises:</span>
 <span class="sd">            QiskitOptimizationError: if variable or constraint type is not supported.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="c1"># Copy original QP as reference.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_src</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">problem</span><span class="p">)</span>
@@ -544,7 +544,7 @@
                     <span class="k">elif</span> <span class="n">x</span><span class="o">.</span><span class="n">vartype</span> <span class="o">==</span> <span class="n">Variable</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">BINARY</span><span class="p">:</span>
                         <span class="bp">self</span><span class="o">.</span><span class="n">_dst</span><span class="o">.</span><span class="n">binary_var</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
                     <span class="k">else</span><span class="p">:</span>
-                        <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unsupported variable type </span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">vartype</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                        <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported variable type </span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">vartype</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
             <span class="bp">self</span><span class="o">.</span><span class="n">_substitute_int_var</span><span class="p">()</span>
 
@@ -674,7 +674,7 @@
 <div class="viewcode-block" id="IntegerToBinary.interpret">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.converters.IntegerToBinary.html#qiskit_optimization.converters.IntegerToBinary.interpret">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">interpret</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Convert back the converted problem (binary variables)</span>
+<span class="w">        </span><span class="sd">"""Convert back the converted problem (binary variables)</span>
 <span class="sd">        to the original (integer variables).</span>
 
 <span class="sd">        Args:</span>
@@ -682,7 +682,7 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            The result of the original problem.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># interpret integer values</span>
         <span class="n">sol</span> <span class="o">=</span> <span class="p">{</span><span class="n">var</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">var</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_dst</span><span class="o">.</span><span class="n">variables</span><span class="p">)}</span>
         <span class="n">new_x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_src</span><span class="o">.</span><span class="n">get_num_vars</span><span class="p">())</span>
@@ -718,7 +718,7 @@
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2018, 2025, Qiskit Optimization Development Team
+                Copyright &#169; 2018, 2026, Qiskit Optimization Development Team
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             

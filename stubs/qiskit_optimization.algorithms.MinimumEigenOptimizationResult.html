@@ -453,7 +453,16 @@
           </label>
         </div>
         <article role="main">
-          <br><br><br><section id="minimumeigenoptimizationresult">
+          <br><br><br><div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Qiskit Optimization is no longer officially supported by IBM</strong>.
+While you may continue to use or extend it under the Apache 2.0 license, please note that
+it is provided as-is and without official support. For a fully supported solution and
+extended mapping features, migrate to the
+<a class="reference external" href="https://github.com/Qiskit/qiskit-addon-opt-mapper">qiskit-addon-opt-mapper</a> library
+(<a class="reference external" href="https://qisk.it/migrate-to-opt-mapper">migration guide</a>).</p>
+</div>
+<section id="minimumeigenoptimizationresult">
 <h1>MinimumEigenOptimizationResult<a class="headerlink" href="#minimumeigenoptimizationresult" title="Link to this heading">¶</a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="qiskit_optimization.algorithms.MinimumEigenOptimizationResult">
@@ -463,14 +472,14 @@
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>x</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)"><em>list</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><em>float</em></a><em>] </em><em>| </em><em>np.ndarray</em><em> | </em><em>None</em>) – the optimal value found by <code class="docutils literal notranslate"><span class="pre">SamplingMinimumEigensolver</span></code> or <code class="docutils literal notranslate"><span class="pre">NumPyMinimumEigensolver</span></code>.</p></li>
-<li><p><strong>fval</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><em>float</em></a><em> | </em><em>None</em>) – the optimal function value.</p></li>
-<li><p><strong>variables</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)"><em>list</em></a><em>[</em><a class="reference internal" href="qiskit_optimization.problems.Variable.html#qiskit_optimization.problems.Variable" title="qiskit_optimization.problems.Variable"><em>Variable</em></a><em>]</em>) – the list of variables of the optimization problem.</p></li>
+<li><p><strong>x</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>] </em><em>| </em><em>np.ndarray</em><em> | </em><em>None</em>) – the optimal value found by <code class="docutils literal notranslate"><span class="pre">SamplingMinimumEigensolver</span></code> or <code class="docutils literal notranslate"><span class="pre">NumPyMinimumEigensolver</span></code>.</p></li>
+<li><p><strong>fval</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> | </em><em>None</em>) – the optimal function value.</p></li>
+<li><p><strong>variables</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em>[</em><a class="reference internal" href="qiskit_optimization.problems.Variable.html#qiskit_optimization.problems.Variable" title="qiskit_optimization.problems.Variable"><em>Variable</em></a><em>]</em>) – the list of variables of the optimization problem.</p></li>
 <li><p><strong>status</strong> (<a class="reference internal" href="qiskit_optimization.algorithms.OptimizationResultStatus.html#qiskit_optimization.algorithms.OptimizationResultStatus" title="qiskit_optimization.algorithms.OptimizationResultStatus"><em>OptimizationResultStatus</em></a>) – the termination status of the optimization algorithm.</p></li>
 <li><p><strong>min_eigen_solver_result</strong> (<em>MinimumEigensolverResult</em><em> | </em><em>None</em>) – the result obtained from the underlying algorithm.</p></li>
-<li><p><strong>samples</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)"><em>list</em></a><em>[</em><a class="reference internal" href="qiskit_optimization.algorithms.SolutionSample.html#qiskit_optimization.algorithms.SolutionSample" title="qiskit_optimization.algorithms.SolutionSample"><em>SolutionSample</em></a><em>] </em><em>| </em><em>None</em>) – the x values, the objective function value of the original problem,
+<li><p><strong>samples</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em>[</em><a class="reference internal" href="qiskit_optimization.algorithms.SolutionSample.html#qiskit_optimization.algorithms.SolutionSample" title="qiskit_optimization.algorithms.SolutionSample"><em>SolutionSample</em></a><em>] </em><em>| </em><em>None</em>) – the x values, the objective function value of the original problem,
 the probability, and the status of sampling.</p></li>
-<li><p><strong>raw_samples</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)"><em>list</em></a><em>[</em><a class="reference internal" href="qiskit_optimization.algorithms.SolutionSample.html#qiskit_optimization.algorithms.SolutionSample" title="qiskit_optimization.algorithms.SolutionSample"><em>SolutionSample</em></a><em>] </em><em>| </em><em>None</em>) – the x values of the QUBO, the objective function value of the QUBO,
+<li><p><strong>raw_samples</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em>[</em><a class="reference internal" href="qiskit_optimization.algorithms.SolutionSample.html#qiskit_optimization.algorithms.SolutionSample" title="qiskit_optimization.algorithms.SolutionSample"><em>SolutionSample</em></a><em>] </em><em>| </em><em>None</em>) – the x values of the QUBO, the objective function value of the QUBO,
 and the probability of sampling.</p></li>
 </ul>
 </dd>
@@ -595,7 +604,7 @@ and the probability of sampling.</p></li>
 <dd class="field-odd"><p>A correlation matrix.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.3)"><em>ndarray</em></a></p>
+<dd class="field-even"><p><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -609,7 +618,7 @@ and the probability of sampling.</p></li>
 <dd class="field-odd"><p>A pretty printed string representing the result.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)">str</a></p>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -659,7 +668,7 @@ and the probability of sampling.</p></li>
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2018, 2025, Qiskit Optimization Development Team
+                Copyright &#169; 2018, 2026, Qiskit Optimization Development Team
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             

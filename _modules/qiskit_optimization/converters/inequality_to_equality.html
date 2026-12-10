@@ -464,7 +464,7 @@
 <span class="c1"># Any modifications or derivative works of this code must retain this</span>
 <span class="c1"># copyright notice, and modified files need to carry a notice indicating</span>
 <span class="c1"># that they have been altered from the originals.</span>
-<span class="sd">&quot;&quot;&quot;The inequality to equality converter.&quot;&quot;&quot;</span>
+<span class="sd">"""The inequality to equality converter."""</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
@@ -485,7 +485,7 @@
 <div class="viewcode-block" id="InequalityToEquality">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.converters.InequalityToEquality.html#qiskit_optimization.converters.InequalityToEquality">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">InequalityToEquality</span><span class="p">(</span><span class="n">QuadraticProgramConverter</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert inequality constraints into equality constraints by introducing slack variables.</span>
+<span class="w">    </span><span class="sd">"""Convert inequality constraints into equality constraints by introducing slack variables.</span>
 
 <span class="sd">    Examples:</span>
 <span class="sd">        &gt;&gt;&gt; from qiskit_optimization.problems import QuadraticProgram</span>
@@ -494,19 +494,19 @@
 <span class="sd">        &gt;&gt;&gt; # define a problem</span>
 <span class="sd">        &gt;&gt;&gt; conv = InequalityToEquality()</span>
 <span class="sd">        &gt;&gt;&gt; problem2 = conv.convert(problem)</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
-    <span class="n">_delimiter</span> <span class="o">=</span> <span class="s2">&quot;@&quot;</span>  <span class="c1"># users are supposed not to use this character in variable names</span>
+    <span class="n">_delimiter</span> <span class="o">=</span> <span class="s2">"@"</span>  <span class="c1"># users are supposed not to use this character in variable names</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mode</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;auto&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mode</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"auto"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Args:</span>
 <span class="sd">            mode: To choose the type of slack variables. There are 3 options for mode.</span>
 
-<span class="sd">                - &#39;integer&#39;: All slack variables will be integer variables.</span>
-<span class="sd">                - &#39;continuous&#39;: All slack variables will be continuous variables.</span>
-<span class="sd">                - &#39;auto&#39;: Use integer variables if possible, otherwise use continuous variables.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">                - 'integer': All slack variables will be integer variables.</span>
+<span class="sd">                - 'continuous': All slack variables will be continuous variables.</span>
+<span class="sd">                - 'auto': Use integer variables if possible, otherwise use continuous variables.</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_src</span><span class="p">:</span> <span class="n">QuadraticProgram</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_dst</span><span class="p">:</span> <span class="n">QuadraticProgram</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_mode</span> <span class="o">=</span> <span class="n">mode</span>
@@ -514,7 +514,7 @@
 <div class="viewcode-block" id="InequalityToEquality.convert">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.converters.InequalityToEquality.html#qiskit_optimization.converters.InequalityToEquality.convert">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">convert</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">problem</span><span class="p">:</span> <span class="n">QuadraticProgram</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuadraticProgram</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Convert a problem with inequality constraints into one with only equality constraints.</span>
+<span class="w">        </span><span class="sd">"""Convert a problem with inequality constraints into one with only equality constraints.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            problem: The problem to be solved, that may contain inequality constraints.</span>
@@ -526,14 +526,14 @@
 <span class="sd">            QiskitOptimizationError: If a variable type is not supported.</span>
 <span class="sd">            QiskitOptimizationError: If an unsupported mode is selected.</span>
 <span class="sd">            QiskitOptimizationError: If an unsupported sense is specified.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_src</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">problem</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_dst</span> <span class="o">=</span> <span class="n">QuadraticProgram</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">problem</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
 
         <span class="c1"># set a converting mode</span>
         <span class="n">mode</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mode</span>
-        <span class="k">if</span> <span class="n">mode</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;integer&quot;</span><span class="p">,</span> <span class="s2">&quot;continuous&quot;</span><span class="p">,</span> <span class="s2">&quot;auto&quot;</span><span class="p">]:</span>
-            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unsupported mode is selected: </span><span class="si">{</span><span class="n">mode</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">mode</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"integer"</span><span class="p">,</span> <span class="s2">"continuous"</span><span class="p">,</span> <span class="s2">"auto"</span><span class="p">]:</span>
+            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported mode is selected: </span><span class="si">{</span><span class="n">mode</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="c1"># Copy variables</span>
         <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_src</span><span class="o">.</span><span class="n">variables</span><span class="p">:</span>
@@ -546,7 +546,7 @@
                     <span class="n">name</span><span class="o">=</span><span class="n">x</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">lowerbound</span><span class="o">=</span><span class="n">x</span><span class="o">.</span><span class="n">lowerbound</span><span class="p">,</span> <span class="n">upperbound</span><span class="o">=</span><span class="n">x</span><span class="o">.</span><span class="n">upperbound</span>
                 <span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unsupported variable type </span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">vartype</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported variable type </span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">vartype</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="c1"># Note: QuadraticProgram needs to add all variables before adding any constraints.</span>
 
@@ -561,8 +561,8 @@
                 <span class="n">new_linear_constraints</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_add_slack_var_linear_constraint</span><span class="p">(</span><span class="n">lin_const</span><span class="p">))</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;Internal error: type of sense in </span><span class="si">{</span><span class="n">lin_const</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> is not supported: &quot;</span>
-                    <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">lin_const</span><span class="o">.</span><span class="n">sense</span><span class="si">}</span><span class="s2">&quot;</span>
+                    <span class="sa">f</span><span class="s2">"Internal error: type of sense in </span><span class="si">{</span><span class="n">lin_const</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> is not supported: "</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">lin_const</span><span class="o">.</span><span class="n">sense</span><span class="si">}</span><span class="s2">"</span>
                 <span class="p">)</span>
 
         <span class="c1"># Add slack variables to quadratic constraints</span>
@@ -584,8 +584,8 @@
                 <span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;Internal error: type of sense in </span><span class="si">{</span><span class="n">quad_const</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> is not supported: &quot;</span>
-                    <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">quad_const</span><span class="o">.</span><span class="n">sense</span><span class="si">}</span><span class="s2">&quot;</span>
+                    <span class="sa">f</span><span class="s2">"Internal error: type of sense in </span><span class="si">{</span><span class="n">quad_const</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> is not supported: "</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">quad_const</span><span class="o">.</span><span class="n">sense</span><span class="si">}</span><span class="s2">"</span>
                 <span class="p">)</span>
 
         <span class="c1"># Copy the objective function</span>
@@ -615,17 +615,17 @@
 
         <span class="n">any_float</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_any_float</span><span class="p">(</span><span class="n">linear</span><span class="o">.</span><span class="n">to_array</span><span class="p">())</span>
         <span class="n">mode</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mode</span>
-        <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">&quot;integer&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">"integer"</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">any_float</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s1">&#39;&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1">&quot; contains float coefficients. &#39;</span>
-                    <span class="s1">&#39;We can not use an integer slack variable for &quot;</span><span class="si">{name}</span><span class="s1">&quot;&#39;</span>
+                    <span class="sa">f</span><span class="s1">'"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1">" contains float coefficients. '</span>
+                    <span class="s1">'We can not use an integer slack variable for "</span><span class="si">{name}</span><span class="s1">"'</span>
                 <span class="p">)</span>
-        <span class="k">elif</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">&quot;auto&quot;</span><span class="p">:</span>
-            <span class="n">mode</span> <span class="o">=</span> <span class="s2">&quot;continuous&quot;</span> <span class="k">if</span> <span class="n">any_float</span> <span class="k">else</span> <span class="s2">&quot;integer&quot;</span>
+        <span class="k">elif</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">"auto"</span><span class="p">:</span>
+            <span class="n">mode</span> <span class="o">=</span> <span class="s2">"continuous"</span> <span class="k">if</span> <span class="n">any_float</span> <span class="k">else</span> <span class="s2">"integer"</span>
 
         <span class="n">new_rhs</span> <span class="o">=</span> <span class="n">constraint</span><span class="o">.</span><span class="n">rhs</span>
-        <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">&quot;integer&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">"integer"</span><span class="p">:</span>
             <span class="c1"># If rhs is float number, round up/down to the nearest integer.</span>
             <span class="k">if</span> <span class="n">sense</span> <span class="o">==</span> <span class="n">Constraint</span><span class="o">.</span><span class="n">Sense</span><span class="o">.</span><span class="n">LE</span><span class="p">:</span>
                 <span class="n">new_rhs</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">new_rhs</span><span class="p">)</span>
@@ -650,14 +650,14 @@
         <span class="n">new_linear</span> <span class="o">=</span> <span class="n">linear</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(</span><span class="n">use_name</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">var_ub</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
             <span class="c1"># Add a slack variable.</span>
-            <span class="n">mode_name</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;integer&quot;</span><span class="p">:</span> <span class="s2">&quot;int&quot;</span><span class="p">,</span> <span class="s2">&quot;continuous&quot;</span><span class="p">:</span> <span class="s2">&quot;continuous&quot;</span><span class="p">}</span>
-            <span class="n">slack_name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}{</span><span class="bp">self</span><span class="o">.</span><span class="n">_delimiter</span><span class="si">}{</span><span class="n">mode_name</span><span class="p">[</span><span class="n">mode</span><span class="p">]</span><span class="si">}</span><span class="s2">_slack&quot;</span>
-            <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">&quot;integer&quot;</span><span class="p">:</span>
+            <span class="n">mode_name</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"integer"</span><span class="p">:</span> <span class="s2">"int"</span><span class="p">,</span> <span class="s2">"continuous"</span><span class="p">:</span> <span class="s2">"continuous"</span><span class="p">}</span>
+            <span class="n">slack_name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}{</span><span class="bp">self</span><span class="o">.</span><span class="n">_delimiter</span><span class="si">}{</span><span class="n">mode_name</span><span class="p">[</span><span class="n">mode</span><span class="p">]</span><span class="si">}</span><span class="s2">_slack"</span>
+            <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">"integer"</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_dst</span><span class="o">.</span><span class="n">integer_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">slack_name</span><span class="p">,</span> <span class="n">lowerbound</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">upperbound</span><span class="o">=</span><span class="n">var_ub</span><span class="p">)</span>
-            <span class="k">elif</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">&quot;continuous&quot;</span><span class="p">:</span>
+            <span class="k">elif</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">"continuous"</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_dst</span><span class="o">.</span><span class="n">continuous_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">slack_name</span><span class="p">,</span> <span class="n">lowerbound</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">upperbound</span><span class="o">=</span><span class="n">var_ub</span><span class="p">)</span>
             <span class="n">new_linear</span><span class="p">[</span><span class="n">slack_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">sign</span>
-        <span class="k">return</span> <span class="n">new_linear</span><span class="p">,</span> <span class="s2">&quot;==&quot;</span><span class="p">,</span> <span class="n">new_rhs</span><span class="p">,</span> <span class="n">name</span>
+        <span class="k">return</span> <span class="n">new_linear</span><span class="p">,</span> <span class="s2">"=="</span><span class="p">,</span> <span class="n">new_rhs</span><span class="p">,</span> <span class="n">name</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_add_slack_var_quadratic_constraint</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">constraint</span><span class="p">:</span> <span class="n">QuadraticConstraint</span><span class="p">):</span>
         <span class="n">quadratic</span> <span class="o">=</span> <span class="n">constraint</span><span class="o">.</span><span class="n">quadratic</span>
@@ -667,17 +667,17 @@
 
         <span class="n">any_float</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_any_float</span><span class="p">(</span><span class="n">linear</span><span class="o">.</span><span class="n">to_array</span><span class="p">())</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_any_float</span><span class="p">(</span><span class="n">quadratic</span><span class="o">.</span><span class="n">to_array</span><span class="p">())</span>
         <span class="n">mode</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mode</span>
-        <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">&quot;integer&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">"integer"</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">any_float</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s1">&#39;&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1">&quot; contains float coefficients. &#39;</span>
-                    <span class="s1">&#39;We can not use an integer slack variable for &quot;</span><span class="si">{name}</span><span class="s1">&quot;&#39;</span>
+                    <span class="sa">f</span><span class="s1">'"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1">" contains float coefficients. '</span>
+                    <span class="s1">'We can not use an integer slack variable for "</span><span class="si">{name}</span><span class="s1">"'</span>
                 <span class="p">)</span>
-        <span class="k">elif</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">&quot;auto&quot;</span><span class="p">:</span>
-            <span class="n">mode</span> <span class="o">=</span> <span class="s2">&quot;continuous&quot;</span> <span class="k">if</span> <span class="n">any_float</span> <span class="k">else</span> <span class="s2">&quot;integer&quot;</span>
+        <span class="k">elif</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">"auto"</span><span class="p">:</span>
+            <span class="n">mode</span> <span class="o">=</span> <span class="s2">"continuous"</span> <span class="k">if</span> <span class="n">any_float</span> <span class="k">else</span> <span class="s2">"integer"</span>
 
         <span class="n">new_rhs</span> <span class="o">=</span> <span class="n">constraint</span><span class="o">.</span><span class="n">rhs</span>
-        <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">&quot;integer&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">"integer"</span><span class="p">:</span>
             <span class="c1"># If rhs is float number, round up/down to the nearest integer.</span>
             <span class="k">if</span> <span class="n">sense</span> <span class="o">==</span> <span class="n">Constraint</span><span class="o">.</span><span class="n">Sense</span><span class="o">.</span><span class="n">LE</span><span class="p">:</span>
                 <span class="n">new_rhs</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">new_rhs</span><span class="p">)</span>
@@ -703,26 +703,26 @@
         <span class="n">new_linear</span> <span class="o">=</span> <span class="n">linear</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(</span><span class="n">use_name</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">var_ub</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
             <span class="c1"># Add a slack variable.</span>
-            <span class="n">mode_name</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;integer&quot;</span><span class="p">:</span> <span class="s2">&quot;int&quot;</span><span class="p">,</span> <span class="s2">&quot;continuous&quot;</span><span class="p">:</span> <span class="s2">&quot;continuous&quot;</span><span class="p">}</span>
-            <span class="n">slack_name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}{</span><span class="bp">self</span><span class="o">.</span><span class="n">_delimiter</span><span class="si">}{</span><span class="n">mode_name</span><span class="p">[</span><span class="n">mode</span><span class="p">]</span><span class="si">}</span><span class="s2">_slack&quot;</span>
-            <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">&quot;integer&quot;</span><span class="p">:</span>
+            <span class="n">mode_name</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"integer"</span><span class="p">:</span> <span class="s2">"int"</span><span class="p">,</span> <span class="s2">"continuous"</span><span class="p">:</span> <span class="s2">"continuous"</span><span class="p">}</span>
+            <span class="n">slack_name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}{</span><span class="bp">self</span><span class="o">.</span><span class="n">_delimiter</span><span class="si">}{</span><span class="n">mode_name</span><span class="p">[</span><span class="n">mode</span><span class="p">]</span><span class="si">}</span><span class="s2">_slack"</span>
+            <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">"integer"</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_dst</span><span class="o">.</span><span class="n">integer_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">slack_name</span><span class="p">,</span> <span class="n">lowerbound</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">upperbound</span><span class="o">=</span><span class="n">var_ub</span><span class="p">)</span>
-            <span class="k">elif</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">&quot;continuous&quot;</span><span class="p">:</span>
+            <span class="k">elif</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">"continuous"</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_dst</span><span class="o">.</span><span class="n">continuous_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">slack_name</span><span class="p">,</span> <span class="n">lowerbound</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">upperbound</span><span class="o">=</span><span class="n">var_ub</span><span class="p">)</span>
             <span class="n">new_linear</span><span class="p">[</span><span class="n">slack_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">sign</span>
-        <span class="k">return</span> <span class="n">new_linear</span><span class="p">,</span> <span class="n">quadratic</span><span class="o">.</span><span class="n">coefficients</span><span class="p">,</span> <span class="s2">&quot;==&quot;</span><span class="p">,</span> <span class="n">new_rhs</span><span class="p">,</span> <span class="n">name</span>
+        <span class="k">return</span> <span class="n">new_linear</span><span class="p">,</span> <span class="n">quadratic</span><span class="o">.</span><span class="n">coefficients</span><span class="p">,</span> <span class="s2">"=="</span><span class="p">,</span> <span class="n">new_rhs</span><span class="p">,</span> <span class="n">name</span>
 
 <div class="viewcode-block" id="InequalityToEquality.interpret">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.converters.InequalityToEquality.html#qiskit_optimization.converters.InequalityToEquality.interpret">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">interpret</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Convert a result of a converted problem into that of the original problem.</span>
+<span class="w">        </span><span class="sd">"""Convert a result of a converted problem into that of the original problem.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            x: The result of the converted problem or the given result in case of FAILURE.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            The result of the original problem.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># convert back the optimization result into that of the original problem</span>
         <span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="n">var</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">var</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_dst</span><span class="o">.</span><span class="n">variables</span><span class="p">]</span>
 
@@ -736,7 +736,7 @@
 
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_any_float</span><span class="p">(</span><span class="n">values</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check whether the list contains float or not.</span>
+<span class="w">        </span><span class="sd">"""Check whether the list contains float or not.</span>
 <span class="sd">        This method is used to check whether a constraint contain float coefficients or not.</span>
 
 <span class="sd">        Args:</span>
@@ -744,25 +744,25 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            bool: If the constraint contains float coefficients, this returns True, else False.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="nb">any</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">v</span><span class="o">.</span><span class="n">is_integer</span><span class="p">()</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">values</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">mode</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the mode of the converter</span>
+<span class="w">        </span><span class="sd">"""Returns the mode of the converter</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            The mode of the converter used for additional slack variables</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mode</span>
 
     <span class="nd">@mode</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">mode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mode</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Set a new mode for the converter</span>
+<span class="w">        </span><span class="sd">"""Set a new mode for the converter</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            mode: The new mode for the converter</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_mode</span> <span class="o">=</span> <span class="n">mode</span></div>
 
 </pre></div>
@@ -789,7 +789,7 @@
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2018, 2025, Qiskit Optimization Development Team
+                Copyright &#169; 2018, 2026, Qiskit Optimization Development Team
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             

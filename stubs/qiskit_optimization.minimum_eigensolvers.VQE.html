@@ -453,7 +453,16 @@
           </label>
         </div>
         <article role="main">
-          <br><br><br><section id="vqe">
+          <br><br><br><div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Qiskit Optimization is no longer officially supported by IBM</strong>.
+While you may continue to use or extend it under the Apache 2.0 license, please note that
+it is provided as-is and without official support. For a fully supported solution and
+extended mapping features, migrate to the
+<a class="reference external" href="https://github.com/Qiskit/qiskit-addon-opt-mapper">qiskit-addon-opt-mapper</a> library
+(<a class="reference external" href="https://qisk.it/migrate-to-opt-mapper">migration guide</a>).</p>
+</div>
+<section id="vqe">
 <h1>VQE<a class="headerlink" href="#vqe" title="Link to this heading">¶</a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="qiskit_optimization.minimum_eigensolvers.VQE">
@@ -495,7 +504,7 @@ that the expectation value of the operator on the corresponding state approaches
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">partial</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">scipy.optimize</span><span class="w"> </span><span class="kn">import</span> <span class="n">minimize</span>
 
-<span class="n">optimizer</span> <span class="o">=</span> <span class="n">partial</span><span class="p">(</span><span class="n">minimize</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">&quot;L-BFGS-B&quot;</span><span class="p">)</span>
+<span class="n">optimizer</span> <span class="o">=</span> <span class="n">partial</span><span class="p">(</span><span class="n">minimize</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"L-BFGS-B"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>The following attributes can be set via the initializer but can also be read and updated once
@@ -557,7 +566,7 @@ evaluation count, the optimizer parameters for the ansatz, the evaluated mean, a
 metadata dictionary.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Callable[[<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)">int</a>, np.ndarray, <a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)">float</a>, <a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.13)">dict</a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)">str</a>, Any]], None] | None</p>
+<dd class="field-odd"><p>Callable[[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)">int</a>, np.ndarray, <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)">float</a>, <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)">dict</a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a>, Any]], None] | None</p>
 </dd>
 </dl>
 </dd></dl>
@@ -588,7 +597,7 @@ optimizer. The length of the initial point must match the number of <a class="re
 parameters. If <code class="docutils literal notranslate"><span class="pre">None</span></code>, a random point will be generated within certain parameter
 bounds. <code class="docutils literal notranslate"><span class="pre">VQE</span></code> will look to the ansatz for these bounds. If the ansatz does not
 specify bounds, bounds of <span class="math notranslate nohighlight">\(-2\pi\)</span>, <span class="math notranslate nohighlight">\(2\pi\)</span> will be used.</p></li>
-<li><p><strong>callback</strong> (<em>Callable</em><em>[</em><em>[</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a><em>, </em><em>np.ndarray</em><em>, </em><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.13)"><em>dict</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.13)"><em>str</em></a><em>, </em><em>Any</em><em>]</em><em>]</em><em>, </em><em>None</em><em>] </em><em>| </em><em>None</em>) – A callback that can access the intermediate data at each optimization step.
+<li><p><strong>callback</strong> (<em>Callable</em><em>[</em><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>np.ndarray</em><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>Any</em><em>]</em><em>]</em><em>, </em><em>None</em><em>] </em><em>| </em><em>None</em>) – A callback that can access the intermediate data at each optimization step.
 These data are: the evaluation count, the optimizer parameters for the ansatz, the
 estimated value, and the metadata dictionary.</p></li>
 <li><p><strong>pass_manager</strong> (<em>BasePassManager</em><em> | </em><em>None</em>) – A pass manager to transpile the circuits.</p></li>
@@ -611,7 +620,7 @@ While an <code class="docutils literal notranslate"><span class="pre">operator</
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>operator</strong> (<em>BaseOperator</em>) – Qubit operator of the observable.</p></li>
-<li><p><strong>aux_operators</strong> (<em>ListOrDict</em><em>[</em><em>BaseOperator</em><em>] </em><em>| </em><em>None</em>) – Optional list of auxiliary operators to be evaluated with the
+<li><p><strong>aux_operators</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em>[</em><em>BaseOperator</em><em> | </em><em>None</em><em>] </em><em>| </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>BaseOperator</em><em>] </em><em>| </em><em>None</em>) – Optional list of auxiliary operators to be evaluated with the
 parameters of the minimum eigenvalue main result and their expectation values
 returned. For instance in chemistry these can be dipole operators and total particle
 count operators, so we can get values for these at the ground state.</p></li>
@@ -621,7 +630,7 @@ count operators, so we can get values for these at the ground state.</p></li>
 <dd class="field-even"><p>A minimum eigensolver result.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="qiskit_optimization.minimum_eigensolvers.VQEResult.html#qiskit_optimization.minimum_eigensolvers.VQEResult" title="qiskit_optimization.minimum_eigensolvers.VQEResult">VQEResult</a></p>
+<dd class="field-odd"><p><a class="reference internal" href="qiskit_optimization.minimum_eigensolvers.VQEResult.html#qiskit_optimization.minimum_eigensolvers.VQEResult" title="qiskit_optimization.minimum_eigensolvers.vqe.VQEResult"><em>VQEResult</em></a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -638,7 +647,7 @@ be ignored.</p>
 <dd class="field-odd"><p>True if aux_operator expectations can be evaluated, False otherwise</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.13)">bool</a></p>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)">bool</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -688,7 +697,7 @@ be ignored.</p>
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2018, 2025, Qiskit Optimization Development Team
+                Copyright &#169; 2018, 2026, Qiskit Optimization Development Team
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             

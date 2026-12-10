@@ -453,18 +453,27 @@
           </label>
         </div>
         <article role="main">
-          <br><br><br><section id="quantumrandomaccessencoding">
+          <br><br><br><div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Qiskit Optimization is no longer officially supported by IBM</strong>.
+While you may continue to use or extend it under the Apache 2.0 license, please note that
+it is provided as-is and without official support. For a fully supported solution and
+extended mapping features, migrate to the
+<a class="reference external" href="https://github.com/Qiskit/qiskit-addon-opt-mapper">qiskit-addon-opt-mapper</a> library
+(<a class="reference external" href="https://qisk.it/migrate-to-opt-mapper">migration guide</a>).</p>
+</div>
+<section id="quantumrandomaccessencoding">
 <h1>QuantumRandomAccessEncoding<a class="headerlink" href="#quantumrandomaccessencoding" title="Link to this heading">¶</a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="qiskit_optimization.algorithms.qrao.QuantumRandomAccessEncoding">
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">QuantumRandomAccessEncoding</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">max_vars_per_qubit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/qiskit_optimization/algorithms/qrao/quantum_random_access_encoding.html#QuantumRandomAccessEncoding"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qiskit_optimization.algorithms.qrao.QuantumRandomAccessEncoding" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/functions.html#object" title="(in Python v3.13)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
 <p>This class specifies a Quantum Random Access Code that can be used to encode
 the binary variables of a QUBO (quadratic unconstrained binary optimization
 problem).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>max_vars_per_qubit</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a>) – The maximum number of decision variables per qubit.
+<dd class="field-odd"><p><strong>max_vars_per_qubit</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – The maximum number of decision variables per qubit.
 Integer values 1, 2 and 3 are supported (default to 3).</p>
 </dd>
 </dl>
@@ -511,7 +520,7 @@ Integer values 1, 2 and 3 are supported (default to 3).</p>
 <dd><p>Relaxed Hamiltonian offset</p>
 <dl class="field-list simple">
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#RuntimeError" title="(in Python v3.13)"><strong>RuntimeError</strong></a> – If the offset has not been set yet. Use the <code class="docutils literal notranslate"><span class="pre">encode</span></code> method to construct
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#RuntimeError" title="(in Python v3.15)"><strong>RuntimeError</strong></a> – If the offset has not been set yet. Use the <code class="docutils literal notranslate"><span class="pre">encode</span></code> method to construct
     the Hamiltonian, or make sure that the objective function has been set.</p>
 </dd>
 </dl>
@@ -523,7 +532,7 @@ Integer values 1, 2 and 3 are supported (default to 3).</p>
 <dd><p>The <code class="docutils literal notranslate"><span class="pre">QuadraticProgram</span></code>  encoding a QUBO optimization problem</p>
 <dl class="field-list simple">
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#RuntimeError" title="(in Python v3.13)"><strong>RuntimeError</strong></a> – If the <code class="docutils literal notranslate"><span class="pre">QuadraticProgram</span></code> has not been set yet. Use the <code class="docutils literal notranslate"><span class="pre">encode</span></code>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#RuntimeError" title="(in Python v3.15)"><strong>RuntimeError</strong></a> – If the <code class="docutils literal notranslate"><span class="pre">QuadraticProgram</span></code> has not been set yet. Use the <code class="docutils literal notranslate"><span class="pre">encode</span></code>
     method to set the problem.</p>
 </dd>
 </dl>
@@ -541,7 +550,7 @@ Integer values 1, 2 and 3 are supported (default to 3).</p>
 <dd><p>Relaxed Hamiltonian operator.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#RuntimeError" title="(in Python v3.13)"><strong>RuntimeError</strong></a> – If the objective function has not been set yet. Use the <code class="docutils literal notranslate"><span class="pre">encode</span></code> method
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#RuntimeError" title="(in Python v3.15)"><strong>RuntimeError</strong></a> – If the objective function has not been set yet. Use the <code class="docutils literal notranslate"><span class="pre">encode</span></code> method
     to construct the Hamiltonian, or make sure that the objective function has been set.</p>
 </dd>
 </dl>
@@ -595,13 +604,13 @@ commutes with the QRAC encoding.</p>
 <dd><p>Generate a circuit that prepares the state corresponding to the given binary string.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>x</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.13)"><em>list</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.13)"><em>int</em></a><em>]</em>) – A list of binary values to be encoded into the state.</p>
+<dd class="field-odd"><p><strong>x</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>]</em>) – A list of binary values to be encoded into the state.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>A QuantumCircuit that prepares the state corresponding to the given binary string.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit" title="(in Qiskit v2.1)"><em>QuantumCircuit</em></a></p>
+<dd class="field-odd"><p><a class="reference external" href="https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit" title="(in Qiskit v2.6)"><em>QuantumCircuit</em></a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -651,7 +660,7 @@ commutes with the QRAC encoding.</p>
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2018, 2025, Qiskit Optimization Development Team
+                Copyright &#169; 2018, 2026, Qiskit Optimization Development Team
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             

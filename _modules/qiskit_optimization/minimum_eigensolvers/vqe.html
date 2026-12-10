@@ -465,7 +465,7 @@
 <span class="c1"># copyright notice, and modified files need to carry a notice indicating</span>
 <span class="c1"># that they have been altered from the originals.</span>
 
-<span class="sd">&quot;&quot;&quot;The variational quantum eigensolver algorithm.&quot;&quot;&quot;</span>
+<span class="sd">"""The variational quantum eigensolver algorithm."""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
@@ -499,7 +499,7 @@
 <div class="viewcode-block" id="VQE">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.minimum_eigensolvers.VQE.html#qiskit_optimization.minimum_eigensolvers.VQE">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">VQE</span><span class="p">(</span><span class="n">VariationalAlgorithm</span><span class="p">,</span> <span class="n">MinimumEigensolver</span><span class="p">):</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;The Variational Quantum Eigensolver (VQE) algorithm.</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""The Variational Quantum Eigensolver (VQE) algorithm.</span>
 
 <span class="sd">    VQE is a hybrid quantum-classical algorithm that uses a variational technique to find the</span>
 <span class="sd">    minimum eigenvalue of a given Hamiltonian operator :math:`H`.</span>
@@ -518,7 +518,7 @@
 
 <span class="sd">    The :attr:`estimator` is used to compute this expectation value for every optimization step.</span>
 
-<span class="sd">    The optimizer can either be one of Qiskit&#39;s optimizers, such as</span>
+<span class="sd">    The optimizer can either be one of Qiskit's optimizers, such as</span>
 <span class="sd">    :class:`~qiskit_optimization.optimizers.SPSA` or a callable with the following signature:</span>
 
 <span class="sd">    .. code-block:: python</span>
@@ -545,7 +545,7 @@
 <span class="sd">        from functools import partial</span>
 <span class="sd">        from scipy.optimize import minimize</span>
 
-<span class="sd">        optimizer = partial(minimize, method=&quot;L-BFGS-B&quot;)</span>
+<span class="sd">        optimizer = partial(minimize, method="L-BFGS-B")</span>
 
 <span class="sd">    The following attributes can be set via the initializer but can also be read and updated once</span>
 <span class="sd">    the VQE object has been constructed.</span>
@@ -566,9 +566,9 @@
 <span class="sd">        pass_manager: A pass manager to transpile the circuits.</span>
 
 <span class="sd">    References:</span>
-<span class="sd">        [1]: Peruzzo, A., et al, &quot;A variational eigenvalue solver on a quantum processor&quot;</span>
+<span class="sd">        [1]: Peruzzo, A., et al, "A variational eigenvalue solver on a quantum processor"</span>
 <span class="sd">            `arXiv:1304.3061 &lt;https://arxiv.org/abs/1304.3061&gt;`__</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -581,7 +581,7 @@
         <span class="n">callback</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">int</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]],</span> <span class="kc">None</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">pass_manager</span><span class="p">:</span> <span class="n">BasePassManager</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sa">r</span><span class="sd">"""</span>
 <span class="sd">        Args:</span>
 <span class="sd">            estimator: The estimator primitive to compute the expectation value of the</span>
 <span class="sd">                Hamiltonian operator.</span>
@@ -599,7 +599,7 @@
 <span class="sd">                These data are: the evaluation count, the optimizer parameters for the ansatz, the</span>
 <span class="sd">                estimated value, and the metadata dictionary.</span>
 <span class="sd">            pass_manager: A pass manager to transpile the circuits.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">estimator</span> <span class="o">=</span> <span class="n">estimator</span>
@@ -614,7 +614,7 @@
 
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">estimator</span><span class="p">,</span> <span class="n">BaseEstimatorV1</span><span class="p">):</span>
             <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
-                <span class="s2">&quot;Using Estimator V1 is deprecated since 0.7.0. Instead use Estimator V2.&quot;</span><span class="p">,</span>
+                <span class="s2">"Using Estimator V1 is deprecated since 0.7.0. Instead use Estimator V2."</span><span class="p">,</span>
                 <span class="n">category</span><span class="o">=</span><span class="ne">DeprecationWarning</span><span class="p">,</span>
                 <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
             <span class="p">)</span>
@@ -625,9 +625,9 @@
             <span class="ow">and</span> <span class="n">pass_manager</span> <span class="ow">is</span> <span class="kc">None</span>
         <span class="p">):</span>
             <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
-                <span class="s2">&quot;Using Estimator V2 (other than StatevectorEstimator) without a pass_manager &quot;</span>
-                <span class="s2">&quot;may result in an error. Consider providing a pass_manager for proper &quot;</span>
-                <span class="s2">&quot;circuit transpilation.&quot;</span><span class="p">,</span>
+                <span class="s2">"Using Estimator V2 (other than StatevectorEstimator) without a pass_manager "</span>
+                <span class="s2">"may result in an error. Consider providing a pass_manager for proper "</span>
+                <span class="s2">"circuit transpilation."</span><span class="p">,</span>
                 <span class="n">category</span><span class="o">=</span><span class="ne">UserWarning</span><span class="p">,</span>
                 <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
             <span class="p">)</span>
@@ -699,7 +699,7 @@
         <span class="n">optimizer_time</span> <span class="o">=</span> <span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">start_time</span>
 
         <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
-            <span class="s2">&quot;Optimization complete in </span><span class="si">%s</span><span class="s2"> seconds.</span><span class="se">\n</span><span class="s2">Found optimal point </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span>
+            <span class="s2">"Optimization complete in </span><span class="si">%s</span><span class="s2"> seconds.</span><span class="se">\n</span><span class="s2">Found optimal point </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span>
             <span class="n">optimizer_time</span><span class="p">,</span>
             <span class="n">optimizer_result</span><span class="o">.</span><span class="n">x</span><span class="p">,</span>
         <span class="p">)</span>
@@ -734,7 +734,7 @@
         <span class="n">ansatz</span><span class="p">:</span> <span class="n">QuantumCircuit</span><span class="p">,</span>
         <span class="n">operator</span><span class="p">:</span> <span class="n">BaseOperator</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="nb">float</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns a function handle to evaluate the energy at given parameters for the ansatz.</span>
+<span class="w">        </span><span class="sd">"""Returns a function handle to evaluate the energy at given parameters for the ansatz.</span>
 <span class="sd">        This is the objective function to be passed to the optimizer that is used for evaluation.</span>
 
 <span class="sd">        Args:</span>
@@ -746,7 +746,7 @@
 
 <span class="sd">        Raises:</span>
 <span class="sd">            AlgorithmError: If the primitive job to evaluate the energy fails.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">num_parameters</span> <span class="o">=</span> <span class="n">ansatz</span><span class="o">.</span><span class="n">num_parameters</span>
 
         <span class="c1"># avoid creating an instance variable to remain stateless regarding results</span>
@@ -768,7 +768,7 @@
                     <span class="n">estimator_result</span> <span class="o">=</span> <span class="n">job</span><span class="o">.</span><span class="n">result</span><span class="p">()</span>
                 <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
                     <span class="k">raise</span> <span class="n">AlgorithmError</span><span class="p">(</span>
-                        <span class="s2">&quot;The primitive job to evaluate the energy failed!&quot;</span>
+                        <span class="s2">"The primitive job to evaluate the energy failed!"</span>
                     <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
 
                 <span class="n">values</span> <span class="o">=</span> <span class="n">estimator_result</span><span class="o">.</span><span class="n">values</span>
@@ -779,7 +779,7 @@
                     <span class="n">estimator_result</span> <span class="o">=</span> <span class="n">job</span><span class="o">.</span><span class="n">result</span><span class="p">()</span>
                 <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
                     <span class="k">raise</span> <span class="n">AlgorithmError</span><span class="p">(</span>
-                        <span class="s2">&quot;The primitive job to evaluate the energy failed!&quot;</span>
+                        <span class="s2">"The primitive job to evaluate the energy failed!"</span>
                     <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
 
                 <span class="n">values</span> <span class="o">=</span> <span class="n">estimator_result</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">evs</span>
@@ -803,7 +803,7 @@
         <span class="n">ansatz</span><span class="p">:</span> <span class="n">QuantumCircuit</span><span class="p">,</span>
         <span class="n">operator</span><span class="p">:</span> <span class="n">BaseOperator</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get a function handle to evaluate the gradient at given parameters for the ansatz.</span>
+<span class="w">        </span><span class="sd">"""Get a function handle to evaluate the gradient at given parameters for the ansatz.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            ansatz: The ansatz preparing the quantum state.</span>
@@ -814,7 +814,7 @@
 
 <span class="sd">        Raises:</span>
 <span class="sd">            AlgorithmError: If the primitive job to evaluate the gradient fails.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">gradient</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">None</span>
 
@@ -824,31 +824,31 @@
                 <span class="n">job</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gradient</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="n">ansatz</span><span class="p">],</span> <span class="p">[</span><span class="n">operator</span><span class="p">],</span> <span class="p">[</span><span class="n">parameters</span><span class="p">])</span>
                 <span class="n">gradients</span> <span class="o">=</span> <span class="n">job</span><span class="o">.</span><span class="n">result</span><span class="p">()</span><span class="o">.</span><span class="n">gradients</span>
             <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="n">AlgorithmError</span><span class="p">(</span><span class="s2">&quot;The primitive job to evaluate the gradient failed!&quot;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+                <span class="k">raise</span> <span class="n">AlgorithmError</span><span class="p">(</span><span class="s2">"The primitive job to evaluate the gradient failed!"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
 
             <span class="k">return</span> <span class="n">gradients</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 
         <span class="k">return</span> <span class="n">evaluate_gradient</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_check_operator_ansatz</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">operator</span><span class="p">:</span> <span class="n">BaseOperator</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check that the number of qubits of operator and ansatz match and that the ansatz is</span>
+<span class="w">        </span><span class="sd">"""Check that the number of qubits of operator and ansatz match and that the ansatz is</span>
 <span class="sd">        parameterized.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">operator</span><span class="o">.</span><span class="n">num_qubits</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ansatz</span><span class="o">.</span><span class="n">num_qubits</span><span class="p">:</span>
             <span class="k">try</span><span class="p">:</span>
                 <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
-                    <span class="s2">&quot;Trying to resize ansatz to match operator on </span><span class="si">%s</span><span class="s2"> qubits.&quot;</span><span class="p">,</span> <span class="n">operator</span><span class="o">.</span><span class="n">num_qubits</span>
+                    <span class="s2">"Trying to resize ansatz to match operator on </span><span class="si">%s</span><span class="s2"> qubits."</span><span class="p">,</span> <span class="n">operator</span><span class="o">.</span><span class="n">num_qubits</span>
                 <span class="p">)</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">ansatz</span><span class="o">.</span><span class="n">num_qubits</span> <span class="o">=</span> <span class="n">operator</span><span class="o">.</span><span class="n">num_qubits</span>
             <span class="k">except</span> <span class="ne">AttributeError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="n">AlgorithmError</span><span class="p">(</span>
-                    <span class="s2">&quot;The number of qubits of the ansatz does not match the &quot;</span>
-                    <span class="s2">&quot;operator, and the ansatz does not allow setting the &quot;</span>
-                    <span class="s2">&quot;number of qubits using `num_qubits`.&quot;</span>
+                    <span class="s2">"The number of qubits of the ansatz does not match the "</span>
+                    <span class="s2">"operator, and the ansatz does not allow setting the "</span>
+                    <span class="s2">"number of qubits using `num_qubits`."</span>
                 <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
 
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">ansatz</span><span class="o">.</span><span class="n">num_parameters</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">AlgorithmError</span><span class="p">(</span><span class="s2">&quot;The ansatz must be parameterized, but has no free parameters.&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">AlgorithmError</span><span class="p">(</span><span class="s2">"The ansatz must be parameterized, but has no free parameters."</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_build_vqe_result</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -876,7 +876,7 @@
 <div class="viewcode-block" id="VQEResult">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.minimum_eigensolvers.VQEResult.html#qiskit_optimization.minimum_eigensolvers.VQEResult">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">VQEResult</span><span class="p">(</span><span class="n">VariationalResult</span><span class="p">,</span> <span class="n">MinimumEigensolverResult</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;The Variational Quantum Eigensolver (VQE) result.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""The Variational Quantum Eigensolver (VQE) result."""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -884,7 +884,7 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">cost_function_evals</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;The number of cost optimizer evaluations.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""The number of cost optimizer evaluations."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cost_function_evals</span>
 
     <span class="nd">@cost_function_evals</span><span class="o">.</span><span class="n">setter</span>
@@ -915,7 +915,7 @@
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2018, 2025, Qiskit Optimization Development Team
+                Copyright &#169; 2018, 2026, Qiskit Optimization Development Team
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             

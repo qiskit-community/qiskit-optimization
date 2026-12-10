@@ -453,7 +453,16 @@
           </label>
         </div>
         <article role="main">
-          <br><br><br><section id="quantum-random-access-optimization-qiskit-optimization-algorithms-qrao">
+          <br><br><br><div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Qiskit Optimization is no longer officially supported by IBM</strong>.
+While you may continue to use or extend it under the Apache 2.0 license, please note that
+it is provided as-is and without official support. For a fully supported solution and
+extended mapping features, migrate to the
+<a class="reference external" href="https://github.com/Qiskit/qiskit-addon-opt-mapper">qiskit-addon-opt-mapper</a> library
+(<a class="reference external" href="https://qisk.it/migrate-to-opt-mapper">migration guide</a>).</p>
+</div>
+<section id="quantum-random-access-optimization-qiskit-optimization-algorithms-qrao">
 <span id="module-qiskit_optimization.algorithms.qrao"></span><span id="qiskit-optimization-algorithms-qrao"></span><h1>Quantum Random Access Optimization (<a class="reference internal" href="#module-qiskit_optimization.algorithms.qrao" title="qiskit_optimization.algorithms.qrao"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qiskit_optimization.algorithms.qrao</span></code></a>)<a class="headerlink" href="#quantum-random-access-optimization-qiskit-optimization-algorithms-qrao" title="Link to this heading">¶</a></h1>
 <p>The Quantum Random Access Optimization (QRAO) module is designed to enable users to leverage a new
 quantum method for combinatorial optimization problems [1]. This approach incorporates
@@ -494,10 +503,10 @@ obtained from different rounding schemes applied to a potential ground state.</p
 <span class="kn">from</span><span class="w"> </span><span class="nn">qiskit_optimization.problems</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuadraticProgram</span>
 
 <span class="n">problem</span> <span class="o">=</span> <span class="n">QuadraticProgram</span><span class="p">()</span>
-<span class="n">problem</span><span class="o">.</span><span class="n">binary_var</span><span class="p">(</span><span class="s2">&quot;x&quot;</span><span class="p">)</span>
-<span class="n">problem</span><span class="o">.</span><span class="n">binary_var</span><span class="p">(</span><span class="s2">&quot;y&quot;</span><span class="p">)</span>
-<span class="n">problem</span><span class="o">.</span><span class="n">binary_var</span><span class="p">(</span><span class="s2">&quot;z&quot;</span><span class="p">)</span>
-<span class="n">problem</span><span class="o">.</span><span class="n">minimize</span><span class="p">(</span><span class="n">linear</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;x&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">&quot;z&quot;</span><span class="p">:</span> <span class="mi">3</span><span class="p">})</span>
+<span class="n">problem</span><span class="o">.</span><span class="n">binary_var</span><span class="p">(</span><span class="s2">"x"</span><span class="p">)</span>
+<span class="n">problem</span><span class="o">.</span><span class="n">binary_var</span><span class="p">(</span><span class="s2">"y"</span><span class="p">)</span>
+<span class="n">problem</span><span class="o">.</span><span class="n">binary_var</span><span class="p">(</span><span class="s2">"z"</span><span class="p">)</span>
+<span class="n">problem</span><span class="o">.</span><span class="n">minimize</span><span class="p">(</span><span class="n">linear</span><span class="o">=</span><span class="p">{</span><span class="s2">"x"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">:</span> <span class="mi">3</span><span class="p">})</span>
 
 <span class="n">ansatz</span> <span class="o">=</span> <span class="n">RealAmplitudes</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
 <span class="n">vqe</span> <span class="o">=</span> <span class="n">VQE</span><span class="p">(</span>
@@ -611,7 +620,7 @@ obtained from different rounding schemes applied to a potential ground state.</p
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2018, 2025, Qiskit Optimization Development Team
+                Copyright &#169; 2018, 2026, Qiskit Optimization Development Team
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             

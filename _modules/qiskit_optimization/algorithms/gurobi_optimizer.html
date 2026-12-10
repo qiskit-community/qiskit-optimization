@@ -465,7 +465,7 @@
 <span class="c1"># copyright notice, and modified files need to carry a notice indicating</span>
 <span class="c1"># that they have been altered from the originals.</span>
 
-<span class="sd">&quot;&quot;&quot;The Gurobi optimizer wrapped to be used within Qiskit optimization module.&quot;&quot;&quot;</span>
+<span class="sd">"""The Gurobi optimizer wrapped to be used within Qiskit optimization module."""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">qiskit_optimization.optionals</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">_optionals</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">QiskitOptimizationError</span>
@@ -478,7 +478,7 @@
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.algorithms.GurobiOptimizer.html#qiskit_optimization.algorithms.GurobiOptimizer">[docs]</a>
 <span class="nd">@_optionals</span><span class="o">.</span><span class="n">HAS_GUROBIPY</span><span class="o">.</span><span class="n">require_in_instance</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">GurobiOptimizer</span><span class="p">(</span><span class="n">OptimizationAlgorithm</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;The Gurobi optimizer wrapped as a Qiskit :class:`OptimizationAlgorithm`.</span>
+<span class="w">    </span><span class="sd">"""The Gurobi optimizer wrapped as a Qiskit :class:`OptimizationAlgorithm`.</span>
 
 <span class="sd">    This class provides a wrapper for ``gurobipy``</span>
 <span class="sd">    to be used within the optimization module.</span>
@@ -496,48 +496,48 @@
 <span class="sd">        ...     close = write = flush = writelines = noop</span>
 <span class="sd">        &gt;&gt;&gt; sys.stdout = DevNull()</span>
 <span class="sd">        &gt;&gt;&gt; result = optimizer.solve(problem)</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">disp</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initializes the GurobiOptimizer.</span>
+<span class="w">        </span><span class="sd">"""Initializes the GurobiOptimizer.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            disp: Whether to print Gurobi output or not.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_disp</span> <span class="o">=</span> <span class="n">disp</span>
 
 <div class="viewcode-block" id="GurobiOptimizer.is_gurobi_installed">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.algorithms.GurobiOptimizer.html#qiskit_optimization.algorithms.GurobiOptimizer.is_gurobi_installed">[docs]</a>
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">is_gurobi_installed</span><span class="p">():</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns True if gurobi is installed&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Returns True if gurobi is installed"""</span>
         <span class="k">return</span> <span class="n">_optionals</span><span class="o">.</span><span class="n">HAS_GUROBIPY</span></div>
 
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">disp</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the display setting.</span>
+<span class="w">        </span><span class="sd">"""Returns the display setting.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            Whether to print Gurobi information or not.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_disp</span>
 
     <span class="nd">@disp</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">disp</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">disp</span><span class="p">:</span> <span class="nb">bool</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Set the display setting.</span>
+<span class="w">        </span><span class="sd">"""Set the display setting.</span>
 <span class="sd">        Args:</span>
 <span class="sd">            disp: The display setting.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_disp</span> <span class="o">=</span> <span class="n">disp</span>
 
     <span class="c1"># pylint:disable=unused-argument</span>
 <div class="viewcode-block" id="GurobiOptimizer.get_compatibility_msg">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.algorithms.GurobiOptimizer.html#qiskit_optimization.algorithms.GurobiOptimizer.get_compatibility_msg">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_compatibility_msg</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">problem</span><span class="p">:</span> <span class="n">QuadraticProgram</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Checks whether a given problem can be solved with this optimizer.</span>
+<span class="w">        </span><span class="sd">"""Checks whether a given problem can be solved with this optimizer.</span>
 
-<span class="sd">        Returns ``&#39;&#39;`` since Gurobi accepts all problems that can be modeled using the</span>
+<span class="sd">        Returns ``''`` since Gurobi accepts all problems that can be modeled using the</span>
 <span class="sd">        ``QuadraticProgram``. Gurobi will also solve non-convex problems.</span>
 
 <span class="sd">        Args:</span>
@@ -545,14 +545,14 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            An empty string.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="s2">&quot;&quot;</span></div>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="s2">""</span></div>
 
 
 <div class="viewcode-block" id="GurobiOptimizer.solve">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.algorithms.GurobiOptimizer.html#qiskit_optimization.algorithms.GurobiOptimizer.solve">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">solve</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">problem</span><span class="p">:</span> <span class="n">QuadraticProgram</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">OptimizationResult</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Tries to solves the given problem using the optimizer.</span>
+<span class="w">        </span><span class="sd">"""Tries to solves the given problem using the optimizer.</span>
 
 <span class="sd">        Runs the optimizer to try to solve the optimization problem. If problem is not convex,</span>
 <span class="sd">        this optimizer may raise an exception due to incompatibility, depending on the settings.</span>
@@ -565,7 +565,7 @@
 
 <span class="sd">        Raises:</span>
 <span class="sd">            QiskitOptimizationError: If the problem is incompatible with the optimizer.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># pylint: disable=import-error</span>
         <span class="kn">import</span><span class="w"> </span><span class="nn">gurobipy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gp</span>
 
@@ -622,7 +622,7 @@
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2018, 2025, Qiskit Optimization Development Team
+                Copyright &#169; 2018, 2026, Qiskit Optimization Development Team
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             

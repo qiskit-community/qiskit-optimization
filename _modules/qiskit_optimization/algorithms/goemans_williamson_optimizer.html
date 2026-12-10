@@ -465,10 +465,10 @@
 <span class="c1"># copyright notice, and modified files need to carry a notice indicating</span>
 <span class="c1"># that they have been altered from the originals.</span>
 
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <span class="sd">Implementation of the Goemans-Williamson algorithm as an optimizer.</span>
 <span class="sd">Requires CVXPY to run.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">cast</span>
@@ -492,10 +492,10 @@
 <div class="viewcode-block" id="GoemansWilliamsonOptimizationResult">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.algorithms.GoemansWilliamsonOptimizationResult.html#qiskit_optimization.algorithms.GoemansWilliamsonOptimizationResult">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">GoemansWilliamsonOptimizationResult</span><span class="p">(</span><span class="n">OptimizationResult</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Contains results of the Goemans-Williamson algorithm. The properties ``x`` and ``fval`` contain</span>
 <span class="sd">    values of just one solution. Explore ``samples`` for all possible solutions.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>  <span class="c1"># pylint: disable=too-many-positional-arguments</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -506,7 +506,7 @@
         <span class="n">samples</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">SolutionSample</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">sdp_solution</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Args:</span>
 <span class="sd">            x: the optimal value found in the optimization.</span>
 <span class="sd">            fval: the optimal function value.</span>
@@ -514,16 +514,16 @@
 <span class="sd">            status: the termination status of the optimization algorithm.</span>
 <span class="sd">            samples: the solution samples.</span>
 <span class="sd">            sdp_solution: an SDP solution of the problem.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">fval</span><span class="p">,</span> <span class="n">variables</span><span class="p">,</span> <span class="n">status</span><span class="p">,</span> <span class="n">samples</span><span class="o">=</span><span class="n">samples</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_sdp_solution</span> <span class="o">=</span> <span class="n">sdp_solution</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">sdp_solution</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Returns:</span>
 <span class="sd">            Returns an SDP solution of the problem.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sdp_solution</span></div>
 
 
@@ -532,7 +532,7 @@
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.algorithms.GoemansWilliamsonOptimizer.html#qiskit_optimization.algorithms.GoemansWilliamsonOptimizer">[docs]</a>
 <span class="nd">@_optionals</span><span class="o">.</span><span class="n">HAS_CVXPY</span><span class="o">.</span><span class="n">require_in_instance</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">GoemansWilliamsonOptimizer</span><span class="p">(</span><span class="n">OptimizationAlgorithm</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Goemans-Williamson algorithm to approximate the max-cut of a problem.</span>
 <span class="sd">    The quadratic program for max-cut is given by:</span>
 
@@ -540,7 +540,7 @@
 
 <span class="sd">    Therefore the quadratic term encodes the negative of the adjacency matrix of</span>
 <span class="sd">    the graph.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -549,14 +549,14 @@
         <span class="n">unique_cuts</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
         <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Args:</span>
 <span class="sd">            num_cuts: Number of cuts to generate.</span>
 <span class="sd">            sort_cuts: True if sort cuts by their values.</span>
 <span class="sd">            unique_cuts: The solve method returns only unique cuts, thus there may be less cuts</span>
 <span class="sd">                than ``num_cuts``.</span>
 <span class="sd">            seed: A seed value for the random number generator.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_num_cuts</span> <span class="o">=</span> <span class="n">num_cuts</span>
@@ -567,20 +567,20 @@
 <div class="viewcode-block" id="GoemansWilliamsonOptimizer.get_compatibility_msg">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.algorithms.GoemansWilliamsonOptimizer.html#qiskit_optimization.algorithms.GoemansWilliamsonOptimizer.get_compatibility_msg">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_compatibility_msg</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">problem</span><span class="p">:</span> <span class="n">QuadraticProgram</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Checks whether a given problem can be solved with the optimizer implementing this method.</span>
+<span class="w">        </span><span class="sd">"""Checks whether a given problem can be solved with the optimizer implementing this method.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            problem: The optimization problem to check compatibility.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            Returns the incompatibility message. If the message is empty no issues were found.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">message</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+<span class="sd">        """</span>
+        <span class="n">message</span> <span class="o">=</span> <span class="s2">""</span>
         <span class="k">if</span> <span class="n">problem</span><span class="o">.</span><span class="n">get_num_binary_vars</span><span class="p">()</span> <span class="o">!=</span> <span class="n">problem</span><span class="o">.</span><span class="n">get_num_vars</span><span class="p">():</span>
             <span class="n">message</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Only binary variables are supported, while the total number of variables &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">problem</span><span class="o">.</span><span class="n">get_num_vars</span><span class="p">()</span><span class="si">}</span><span class="s2"> and there are </span><span class="si">{</span><span class="n">problem</span><span class="o">.</span><span class="n">get_num_binary_vars</span><span class="p">()</span><span class="si">}</span><span class="s2"> &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;binary variables across them&quot;</span>
+                <span class="sa">f</span><span class="s2">"Only binary variables are supported, while the total number of variables "</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">problem</span><span class="o">.</span><span class="n">get_num_vars</span><span class="p">()</span><span class="si">}</span><span class="s2"> and there are </span><span class="si">{</span><span class="n">problem</span><span class="o">.</span><span class="n">get_num_binary_vars</span><span class="p">()</span><span class="si">}</span><span class="s2"> "</span>
+                <span class="sa">f</span><span class="s2">"binary variables across them"</span>
             <span class="p">)</span>
         <span class="k">return</span> <span class="n">message</span></div>
 
@@ -588,7 +588,7 @@
 <div class="viewcode-block" id="GoemansWilliamsonOptimizer.solve">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.algorithms.GoemansWilliamsonOptimizer.html#qiskit_optimization.algorithms.GoemansWilliamsonOptimizer.solve">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">solve</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">problem</span><span class="p">:</span> <span class="n">QuadraticProgram</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">OptimizationResult</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Returns a list of cuts generated according to the Goemans-Williamson algorithm.</span>
 
 <span class="sd">        Args:</span>
@@ -596,7 +596,7 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            cuts: A list of generated cuts.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># pylint: disable=import-error</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">cvxpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">DCPError</span><span class="p">,</span> <span class="n">DGPError</span><span class="p">,</span> <span class="n">SolverError</span>
 
@@ -610,7 +610,7 @@
         <span class="k">try</span><span class="p">:</span>
             <span class="n">chi</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_solve_max_cut_sdp</span><span class="p">(</span><span class="n">adj_matrix</span><span class="p">)</span>
         <span class="k">except</span> <span class="p">(</span><span class="n">DCPError</span><span class="p">,</span> <span class="n">DGPError</span><span class="p">,</span> <span class="n">SolverError</span><span class="p">):</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">&quot;Can&#39;t solve SDP problem&quot;</span><span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"Can't solve SDP problem"</span><span class="p">)</span>
             <span class="k">return</span> <span class="n">GoemansWilliamsonOptimizationResult</span><span class="p">(</span>
                 <span class="n">x</span><span class="o">=</span><span class="p">[],</span>
                 <span class="n">fval</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
@@ -657,10 +657,10 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">_get_unique_cuts</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">solutions</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Returns:</span>
 <span class="sd">            Unique Goemans-Williamson cuts.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="c1"># Remove symmetry in the cuts to chose the unique ones.</span>
         <span class="c1"># Cuts 010 and 101 are symmetric(same cut), so we convert all cuts</span>
@@ -675,7 +675,7 @@
         <span class="n">seen_cuts</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
         <span class="n">unique_cuts</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">cut</span> <span class="ow">in</span> <span class="n">solutions</span><span class="p">:</span>
-            <span class="n">cut_str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">_</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">cut</span><span class="p">[</span><span class="mi">0</span><span class="p">]])</span>
+            <span class="n">cut_str</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">_</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">cut</span><span class="p">[</span><span class="mi">0</span><span class="p">]])</span>
             <span class="k">if</span> <span class="n">cut_str</span> <span class="ow">in</span> <span class="n">seen_cuts</span><span class="p">:</span>
                 <span class="k">continue</span>
 
@@ -686,7 +686,7 @@
 
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_extract_adjacency_matrix</span><span class="p">(</span><span class="n">problem</span><span class="p">:</span> <span class="n">QuadraticProgram</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Extracts the adjacency matrix from the given quadratic program.</span>
 
 <span class="sd">        Args:</span>
@@ -694,14 +694,14 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            adjacency matrix of the graph.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">adj_matrix</span> <span class="o">=</span> <span class="o">-</span><span class="n">problem</span><span class="o">.</span><span class="n">objective</span><span class="o">.</span><span class="n">quadratic</span><span class="o">.</span><span class="n">coefficients</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span>
         <span class="n">adj_matrix</span> <span class="o">=</span> <span class="p">(</span><span class="n">adj_matrix</span> <span class="o">+</span> <span class="n">adj_matrix</span><span class="o">.</span><span class="n">T</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
 
         <span class="k">return</span> <span class="n">adj_matrix</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_solve_max_cut_sdp</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">adj_matrix</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Calculates the maximum weight cut by generating |V| vectors with a vector program,</span>
 <span class="sd">        then generating a random plane that cuts the vertices. This is the Goemans-Williamson</span>
 <span class="sd">        algorithm that gives a .878-approximation.</span>
@@ -709,7 +709,7 @@
 <span class="sd">        Returns:</span>
 <span class="sd">            chi: a list of length |V| where the i-th element is +1 or -1, representing which</span>
 <span class="sd">                set the i-th vertex is in. Returns None if an error occurs.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># pylint: disable=import-error</span>
         <span class="kn">import</span><span class="w"> </span><span class="nn">cvxpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cvx</span>
 
@@ -733,7 +733,7 @@
         <span class="k">return</span> <span class="n">x</span><span class="o">.</span><span class="n">value</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_generate_random_cuts</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">chi</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">num_vertices</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Random hyperplane partitions vertices.</span>
 
 <span class="sd">        Args:</span>
@@ -743,7 +743,7 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            An array of random cuts.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">eigenvalues</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">eigh</span><span class="p">(</span><span class="n">chi</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
         <span class="k">if</span> <span class="nb">min</span><span class="p">(</span><span class="n">eigenvalues</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
             <span class="n">chi</span> <span class="o">=</span> <span class="n">chi</span> <span class="o">+</span> <span class="p">(</span><span class="mf">1.001</span> <span class="o">*</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">eigenvalues</span><span class="p">))</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">identity</span><span class="p">(</span><span class="n">num_vertices</span><span class="p">))</span>
@@ -759,7 +759,7 @@
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.algorithms.GoemansWilliamsonOptimizer.html#qiskit_optimization.algorithms.GoemansWilliamsonOptimizer.max_cut_value">[docs]</a>
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">max_cut_value</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">adj_matrix</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Compute the value of a cut from an adjacency matrix and a list of binary values.</span>
+<span class="w">        </span><span class="sd">"""Compute the value of a cut from an adjacency matrix and a list of binary values.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            x: a list of binary value in numpy array.</span>
@@ -767,7 +767,7 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            float: value of the cut.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">cut_matrix</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">x</span><span class="p">))</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">adj_matrix</span> <span class="o">*</span> <span class="n">cut_matrix</span><span class="p">)</span></div>
 </div>
@@ -796,7 +796,7 @@
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2018, 2025, Qiskit Optimization Development Team
+                Copyright &#169; 2018, 2026, Qiskit Optimization Development Team
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             

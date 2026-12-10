@@ -465,7 +465,7 @@
 <span class="c1"># copyright notice, and modified files need to carry a notice indicating</span>
 <span class="c1"># that they have been altered from the originals.</span>
 
-<span class="sd">&quot;&quot;&quot;GroverOptimizer module&quot;&quot;&quot;</span>
+<span class="sd">"""GroverOptimizer module"""</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
@@ -498,7 +498,7 @@
 <div class="viewcode-block" id="GroverOptimizer">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.algorithms.GroverOptimizer.html#qiskit_optimization.algorithms.GroverOptimizer">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">GroverOptimizer</span><span class="p">(</span><span class="n">OptimizationAlgorithm</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Uses Grover Adaptive Search (GAS) to find the minimum of a QUBO function.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Uses Grover Adaptive Search (GAS) to find the minimum of a QUBO function."""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>  <span class="c1"># pylint: disable=too-many-positional-arguments</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -509,7 +509,7 @@
         <span class="n">sampler</span><span class="p">:</span> <span class="n">BaseSamplerV1</span> <span class="o">|</span> <span class="n">BaseSamplerV2</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">pass_manager</span><span class="p">:</span> <span class="n">BasePassManager</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Args:</span>
 <span class="sd">            num_value_qubits: The number of value qubits.</span>
 <span class="sd">            num_iterations: The number of iterations the algorithm will search with</span>
@@ -525,7 +525,7 @@
 <span class="sd">        Raises:</span>
 <span class="sd">            ValueError: If both a quantum instance and sampler are set.</span>
 <span class="sd">            TypeError: When there one of converters is an invalid type.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_num_value_qubits</span> <span class="o">=</span> <span class="n">num_value_qubits</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_num_key_qubits</span> <span class="o">=</span> <span class="mi">0</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_n_iterations</span> <span class="o">=</span> <span class="n">num_iterations</span>
@@ -536,7 +536,7 @@
 
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">sampler</span><span class="p">,</span> <span class="n">BaseSamplerV1</span><span class="p">):</span>
             <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
-                <span class="s2">&quot;Using Sampler V1 is deprecated since 0.7.0. Instead use Sampler V2.&quot;</span><span class="p">,</span>
+                <span class="s2">"Using Sampler V1 is deprecated since 0.7.0. Instead use Sampler V2."</span><span class="p">,</span>
                 <span class="n">category</span><span class="o">=</span><span class="ne">DeprecationWarning</span><span class="p">,</span>
                 <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
             <span class="p">)</span>
@@ -547,9 +547,9 @@
             <span class="ow">and</span> <span class="n">pass_manager</span> <span class="ow">is</span> <span class="kc">None</span>
         <span class="p">):</span>
             <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
-                <span class="s2">&quot;Using Sampler V2 (other than StatevectorSampler) without a pass_manager &quot;</span>
-                <span class="s2">&quot;may result in an error. Consider providing a pass_manager for proper &quot;</span>
-                <span class="s2">&quot;circuit transpilation.&quot;</span><span class="p">,</span>
+                <span class="s2">"Using Sampler V2 (other than StatevectorSampler) without a pass_manager "</span>
+                <span class="s2">"may result in an error. Consider providing a pass_manager for proper "</span>
+                <span class="s2">"circuit transpilation."</span><span class="p">,</span>
                 <span class="n">category</span><span class="o">=</span><span class="ne">UserWarning</span><span class="p">,</span>
                 <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
             <span class="p">)</span>
@@ -557,7 +557,7 @@
 <div class="viewcode-block" id="GroverOptimizer.get_compatibility_msg">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.algorithms.GroverOptimizer.html#qiskit_optimization.algorithms.GroverOptimizer.get_compatibility_msg">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_compatibility_msg</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">problem</span><span class="p">:</span> <span class="n">QuadraticProgram</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Checks whether a given problem can be solved with this optimizer.</span>
+<span class="w">        </span><span class="sd">"""Checks whether a given problem can be solved with this optimizer.</span>
 
 <span class="sd">        Checks whether the given problem is compatible, i.e., whether the problem can be converted</span>
 <span class="sd">        to a QUBO, and otherwise, returns a message explaining the incompatibility.</span>
@@ -567,7 +567,7 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            A message describing the incompatibility.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="n">QuadraticProgramToQubo</span><span class="o">.</span><span class="n">get_compatibility_msg</span><span class="p">(</span><span class="n">problem</span><span class="p">)</span></div>
 
 
@@ -591,23 +591,23 @@
         <span class="k">if</span> <span class="n">qr_key_value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">qr_key_value</span> <span class="o">=</span> <span class="n">QuantumRegister</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_num_key_qubits</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">_num_value_qubits</span><span class="p">)</span>
 
-        <span class="n">oracle_bit</span> <span class="o">=</span> <span class="n">QuantumRegister</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;oracle&quot;</span><span class="p">)</span>
+        <span class="n">oracle_bit</span> <span class="o">=</span> <span class="n">QuantumRegister</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"oracle"</span><span class="p">)</span>
         <span class="n">oracle</span> <span class="o">=</span> <span class="n">QuantumCircuit</span><span class="p">(</span><span class="n">qr_key_value</span><span class="p">,</span> <span class="n">oracle_bit</span><span class="p">)</span>
         <span class="n">oracle</span><span class="o">.</span><span class="n">z</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_num_key_qubits</span><span class="p">)</span>  <span class="c1"># recognize negative values.</span>
 
         <span class="k">def</span><span class="w"> </span><span class="nf">is_good_state</span><span class="p">(</span><span class="n">measurement</span><span class="p">):</span>
-<span class="w">            </span><span class="sd">&quot;&quot;&quot;Check whether ``measurement`` is a good state or not.&quot;&quot;&quot;</span>
+<span class="w">            </span><span class="sd">"""Check whether ``measurement`` is a good state or not."""</span>
             <span class="n">value</span> <span class="o">=</span> <span class="n">measurement</span><span class="p">[</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_num_key_qubits</span> <span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_num_key_qubits</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">_num_value_qubits</span>
             <span class="p">]</span>
-            <span class="k">return</span> <span class="n">value</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;1&quot;</span>
+            <span class="k">return</span> <span class="n">value</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"1"</span>
 
         <span class="k">return</span> <span class="n">oracle</span><span class="p">,</span> <span class="n">is_good_state</span>
 
 <div class="viewcode-block" id="GroverOptimizer.solve">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.algorithms.GroverOptimizer.html#qiskit_optimization.algorithms.GroverOptimizer.solve">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">solve</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">problem</span><span class="p">:</span> <span class="n">QuadraticProgram</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">OptimizationResult</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Tries to solve the given problem using the grover optimizer.</span>
+<span class="w">        </span><span class="sd">"""Tries to solve the given problem using the grover optimizer.</span>
 
 <span class="sd">        Runs the optimizer to try to solve the optimization problem. If the problem cannot be,</span>
 <span class="sd">        converted to a QUBO, this optimizer raises an exception due to incompatibility.</span>
@@ -623,9 +623,9 @@
 <span class="sd">            ValueError: If both a quantum instance and sampler are set.</span>
 <span class="sd">            AttributeError: If the quantum instance has not been set.</span>
 <span class="sd">            QiskitOptimizationError: If the problem is incompatible with the optimizer.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sampler</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;A sampler must be provided.&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"A sampler must be provided."</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_verify_compatibility</span><span class="p">(</span><span class="n">problem</span><span class="p">)</span>
 
@@ -653,7 +653,7 @@
         <span class="n">samples</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="n">raw_samples</span> <span class="o">=</span> <span class="kc">None</span>
 
-        <span class="c1"># Variables for stopping if we&#39;ve hit the rotation max.</span>
+        <span class="c1"># Variables for stopping if we've hit the rotation max.</span>
         <span class="n">rotations</span> <span class="o">=</span> <span class="mi">0</span>
         <span class="n">max_rotations</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mi">4</span><span class="p">))</span>
 
@@ -678,8 +678,8 @@
                 <span class="n">loops_with_no_improvement</span> <span class="o">+=</span> <span class="mi">1</span>
                 <span class="n">rotation_count</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">algorithm_globals</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">m</span><span class="p">))</span>
                 <span class="n">rotations</span> <span class="o">+=</span> <span class="n">rotation_count</span>
-                <span class="c1"># Apply Grover&#39;s Algorithm to find values below the threshold.</span>
-                <span class="c1"># TODO: Utilize Grover&#39;s incremental feature - requires changes to Grover.</span>
+                <span class="c1"># Apply Grover's Algorithm to find values below the threshold.</span>
+                <span class="c1"># TODO: Utilize Grover's incremental feature - requires changes to Grover.</span>
                 <span class="n">amp_problem</span> <span class="o">=</span> <span class="n">AmplificationProblem</span><span class="p">(</span>
                     <span class="n">oracle</span><span class="o">=</span><span class="n">oracle</span><span class="p">,</span>
                     <span class="n">state_preparation</span><span class="o">=</span><span class="n">a_operator</span><span class="p">,</span>
@@ -695,14 +695,14 @@
                 <span class="n">k</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">outcome</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="n">n_key</span><span class="p">],</span> <span class="mi">2</span><span class="p">)</span>
                 <span class="n">v</span> <span class="o">=</span> <span class="n">outcome</span><span class="p">[</span><span class="n">n_key</span> <span class="p">:</span> <span class="n">n_key</span> <span class="o">+</span> <span class="n">n_value</span><span class="p">]</span>
                 <span class="n">int_v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bin_to_int</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">n_value</span><span class="p">)</span> <span class="o">+</span> <span class="n">threshold</span>
-                <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Outcome: </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">outcome</span><span class="p">)</span>
-                <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Value Q(x): </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">int_v</span><span class="p">)</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Outcome: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">outcome</span><span class="p">)</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Value Q(x): </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">int_v</span><span class="p">)</span>
                 <span class="c1"># If the value is an improvement, we update the iteration parameters (e.g. oracle).</span>
                 <span class="k">if</span> <span class="n">int_v</span> <span class="o">&lt;</span> <span class="n">optimum_value</span><span class="p">:</span>
                     <span class="n">optimum_key</span> <span class="o">=</span> <span class="n">k</span>
                     <span class="n">optimum_value</span> <span class="o">=</span> <span class="n">int_v</span>
-                    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Current Optimum Key: </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">optimum_key</span><span class="p">)</span>
-                    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Current Optimum Value: </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">optimum_value</span><span class="p">)</span>
+                    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Current Optimum Key: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">optimum_key</span><span class="p">)</span>
+                    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Current Optimum Value: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">optimum_value</span><span class="p">)</span>
                     <span class="n">improvement_found</span> <span class="o">=</span> <span class="kc">True</span>
                     <span class="n">threshold</span> <span class="o">=</span> <span class="n">optimum_value</span>
 
@@ -723,9 +723,9 @@
                 <span class="k">else</span><span class="p">:</span>
                     <span class="c1"># Using Durr and Hoyer method, increase m.</span>
                     <span class="n">m</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">m</span> <span class="o">*</span> <span class="mi">8</span> <span class="o">/</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">2</span> <span class="o">**</span> <span class="p">(</span><span class="n">n_key</span> <span class="o">/</span> <span class="mi">2</span><span class="p">))))</span>
-                    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;No Improvement. M: </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span>
+                    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"No Improvement. M: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span>
 
-                    <span class="c1"># Check if we&#39;ve already seen this value.</span>
+                    <span class="c1"># Check if we've already seen this value.</span>
                     <span class="k">if</span> <span class="n">k</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">keys_measured</span><span class="p">:</span>
                         <span class="n">keys_measured</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
 
@@ -742,13 +742,13 @@
                 <span class="n">operations</span> <span class="o">=</span> <span class="n">circuit</span><span class="o">.</span><span class="n">count_ops</span><span class="p">()</span>
                 <span class="n">operation_count</span><span class="p">[</span><span class="n">iteration</span><span class="p">]</span> <span class="o">=</span> <span class="n">operations</span>
                 <span class="n">iteration</span> <span class="o">+=</span> <span class="mi">1</span>
-                <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Operation Count: </span><span class="si">%s</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">operations</span><span class="p">)</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Operation Count: </span><span class="si">%s</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">operations</span><span class="p">)</span>
 
-        <span class="c1"># If the constant is 0 and we didn&#39;t find a negative, the answer is likely 0.</span>
+        <span class="c1"># If the constant is 0 and we didn't find a negative, the answer is likely 0.</span>
         <span class="k">if</span> <span class="n">optimum_value</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">orig_constant</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="n">optimum_key</span> <span class="o">=</span> <span class="mi">0</span>
 
-        <span class="n">opt_x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span> <span class="k">if</span> <span class="n">s</span> <span class="o">==</span> <span class="s2">&quot;1&quot;</span> <span class="k">else</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">optimum_key</span><span class="si">:{</span><span class="n">n_key</span><span class="si">}</span><span class="s2">b</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">])</span>
+        <span class="n">opt_x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span> <span class="k">if</span> <span class="n">s</span> <span class="o">==</span> <span class="s2">"1"</span> <span class="k">else</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">optimum_key</span><span class="si">:{</span><span class="n">n_key</span><span class="si">}</span><span class="s2">b</span><span class="si">}</span><span class="s2">"</span><span class="p">])</span>
         <span class="c1"># Compute function value of minimization QUBO</span>
         <span class="n">fval</span> <span class="o">=</span> <span class="n">problem_init</span><span class="o">.</span><span class="n">objective</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">opt_x</span><span class="p">)</span>
 
@@ -772,14 +772,14 @@
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_measure</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">circuit</span><span class="p">:</span> <span class="n">QuantumCircuit</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get probabilities from the given backend, and picks a random outcome.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Get probabilities from the given backend, and picks a random outcome."""</span>
         <span class="n">probs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_prob_dist</span><span class="p">(</span><span class="n">circuit</span><span class="p">)</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Frequencies: </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">probs</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Frequencies: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">probs</span><span class="p">)</span>
         <span class="c1"># Pick a random outcome.</span>
         <span class="k">return</span> <span class="n">algorithm_globals</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">probs</span><span class="o">.</span><span class="n">keys</span><span class="p">()),</span> <span class="mi">1</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">probs</span><span class="o">.</span><span class="n">values</span><span class="p">()))[</span><span class="mi">0</span><span class="p">]</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_get_prob_dist</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">qc</span><span class="p">:</span> <span class="n">QuantumCircuit</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Gets probabilities from a given backend.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Gets probabilities from a given backend."""</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pass_manager</span><span class="p">:</span>
             <span class="n">qc</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pass_manager</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">qc</span><span class="p">)</span>
 
@@ -789,7 +789,7 @@
         <span class="k">try</span><span class="p">:</span>
             <span class="n">result</span> <span class="o">=</span> <span class="n">job</span><span class="o">.</span><span class="n">result</span><span class="p">()</span>
         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="s2">&quot;Sampler job failed.&quot;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="s2">"Sampler job failed."</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">PrimitiveResult</span><span class="p">):</span>
             <span class="c1"># SamplerV2</span>
             <span class="n">counts</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">qc</span><span class="o">.</span><span class="n">cregs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">get_counts</span><span class="p">()</span>
@@ -806,8 +806,8 @@
 
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_bin_to_int</span><span class="p">(</span><span class="n">v</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">num_value_bits</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Converts a binary string of n bits using two&#39;s complement to an integer.&quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="n">v</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;1&quot;</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Converts a binary string of n bits using two's complement to an integer."""</span>
+        <span class="k">if</span> <span class="n">v</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"1"</span><span class="p">):</span>
             <span class="n">int_v</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">-</span> <span class="mi">2</span><span class="o">**</span><span class="n">num_value_bits</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">int_v</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
@@ -819,7 +819,7 @@
 <div class="viewcode-block" id="GroverOptimizationResult">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.algorithms.GroverOptimizationResult.html#qiskit_optimization.algorithms.GroverOptimizationResult">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">GroverOptimizationResult</span><span class="p">(</span><span class="n">OptimizationResult</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;A result object for Grover Optimization methods.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""A result object for Grover Optimization methods."""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>  <span class="c1"># pylint: disable=too-many-positional-arguments</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -835,7 +835,7 @@
         <span class="n">samples</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">SolutionSample</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">raw_samples</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">SolutionSample</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Constructs a result object with the specific Grover properties.</span>
 
 <span class="sd">        Args:</span>
@@ -853,7 +853,7 @@
 <span class="sd">                the probability, and the status of sampling.</span>
 <span class="sd">            raw_samples: the x values of the QUBO, the objective function value of the</span>
 <span class="sd">                minimization QUBO, and the probability of sampling.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
             <span class="n">x</span><span class="o">=</span><span class="n">x</span><span class="p">,</span>
             <span class="n">fval</span><span class="o">=</span><span class="n">fval</span><span class="p">,</span>
@@ -871,56 +871,56 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">operation_counts</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the operation counts.</span>
+<span class="w">        </span><span class="sd">"""Get the operation counts.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            The counts of each operation performed per iteration.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_operation_counts</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">n_input_qubits</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Getter of n_input_qubits</span>
+<span class="w">        </span><span class="sd">"""Getter of n_input_qubits</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            The number of qubits used to represent the input.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_n_input_qubits</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">n_output_qubits</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Getter of n_output_qubits</span>
+<span class="w">        </span><span class="sd">"""Getter of n_output_qubits</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            The number of qubits used to represent the output.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_n_output_qubits</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">intermediate_fval</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Getter of the intermediate fval</span>
+<span class="w">        </span><span class="sd">"""Getter of the intermediate fval</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            The intermediate value of fval before interpret.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_intermediate_fval</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">threshold</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Getter of the threshold of Grover algorithm.</span>
+<span class="w">        </span><span class="sd">"""Getter of the threshold of Grover algorithm.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            The threshold of Grover algorithm.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_threshold</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">raw_samples</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">SolutionSample</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the list of raw solution samples of ``GroverOptimizer``.</span>
+<span class="w">        </span><span class="sd">"""Returns the list of raw solution samples of ``GroverOptimizer``.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            The list of raw solution samples of ``GroverOptimizer``.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_raw_samples</span></div>
 
 </pre></div>
@@ -947,7 +947,7 @@
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2018, 2025, Qiskit Optimization Development Team
+                Copyright &#169; 2018, 2026, Qiskit Optimization Development Team
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             

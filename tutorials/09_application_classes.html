@@ -454,7 +454,16 @@
           </label>
         </div>
         <article role="main">
-          <div class="admonition note">
+          <div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Qiskit Optimization is no longer officially supported by IBM</strong>.
+While you may continue to use or extend it under the Apache 2.0 license, please note that
+it is provided as-is and without official support. For a fully supported solution and
+extended mapping features, migrate to the
+<a class="reference external" href="https://github.com/Qiskit/qiskit-addon-opt-mapper">qiskit-addon-opt-mapper</a> library
+(<a class="reference external" href="https://qisk.it/migrate-to-opt-mapper">migration guide</a>).</p>
+</div>
+<div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>This page was generated from <a class="reference external" href="https://github.com/qiskit-community/qiskit-optimization/blob/stable/0.7/docs/tutorials/09_application_classes.ipynb">docs/tutorials/09_application_classes.ipynb</a>.</p>
 </div>
@@ -534,7 +543,7 @@
 <p>We introduce examples of the vertex cover problem and the knapsack problem in this page.</p>
 <p>Examples of the max-cut problem and the traveling salesman problem are available in <a class="reference internal" href="06_examples_max_cut_and_tsp.html"><span class="doc">Max-Cut and Traveling Salesman Problem</span></a>.</p>
 <p>We first import packages necessary for application classes.</p>
-<div class="nbinput docutils container">
+<div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
 </pre></div>
 </div>
@@ -545,15 +554,6 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">qiskit_optimization.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">algorithm_globals</span>
 </pre></div>
 </div>
-</div>
-<div class="nboutput nblast docutils container">
-<div class="prompt empty docutils container">
-</div>
-<div class="output_area stderr docutils container">
-<div class="highlight"><pre>
-/tmp/ipykernel_16661/1976341966.py:1: DeprecationWarning: Using Qiskit with Python 3.9 is deprecated as of the 2.1.0 release. Support for running Qiskit with Python 3.9 will be removed in the 2.3.0 release, which coincides with when Python 3.9 goes end of life.
-  from qiskit.primitives import StatevectorSampler
-</pre></div></div>
 </div>
 </section>
 <section id="Vertex-cover-problem">
@@ -619,15 +619,15 @@ Minimize
 
 Subject to
   Linear constraints (9)
-    x_1 + x_2 &gt;= 1  &#39;c0&#39;
-    x_1 + x_4 &gt;= 1  &#39;c1&#39;
-    x_1 + x_3 &gt;= 1  &#39;c2&#39;
-    x_2 + x_3 &gt;= 1  &#39;c3&#39;
-    x_0 + x_2 &gt;= 1  &#39;c4&#39;
-    x_0 + x_4 &gt;= 1  &#39;c5&#39;
-    x_0 + x_5 &gt;= 1  &#39;c6&#39;
-    x_4 + x_5 &gt;= 1  &#39;c7&#39;
-    x_3 + x_5 &gt;= 1  &#39;c8&#39;
+    x_0 + x_4 &gt;= 1  &#39;c0&#39;
+    x_0 + x_2 &gt;= 1  &#39;c1&#39;
+    x_0 + x_5 &gt;= 1  &#39;c2&#39;
+    x_1 + x_2 &gt;= 1  &#39;c3&#39;
+    x_1 + x_4 &gt;= 1  &#39;c4&#39;
+    x_1 + x_3 &gt;= 1  &#39;c5&#39;
+    x_2 + x_3 &gt;= 1  &#39;c6&#39;
+    x_3 + x_5 &gt;= 1  &#39;c7&#39;
+    x_4 + x_5 &gt;= 1  &#39;c8&#39;
 
   Binary variables (6)
     x_0 x_1 x_2 x_3 x_4 x_5
@@ -643,7 +643,7 @@ Subject to
 <span class="n">meo</span> <span class="o">=</span> <span class="n">MinimumEigenOptimizer</span><span class="p">(</span><span class="n">min_eigen_solver</span><span class="o">=</span><span class="n">NumPyMinimumEigensolver</span><span class="p">())</span>
 <span class="n">result</span> <span class="o">=</span> <span class="n">meo</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">qp</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">prettyprint</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">solution:&quot;</span><span class="p">,</span> <span class="n">prob</span><span class="o">.</span><span class="n">interpret</span><span class="p">(</span><span class="n">result</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">solution:"</span><span class="p">,</span> <span class="n">prob</span><span class="o">.</span><span class="n">interpret</span><span class="p">(</span><span class="n">result</span><span class="p">))</span>
 <span class="n">prob</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">pos</span><span class="o">=</span><span class="n">pos</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -677,8 +677,8 @@ solution: [2, 3, 4, 5]
 <span class="p">)</span>
 <span class="n">result</span> <span class="o">=</span> <span class="n">meo</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">qp</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">prettyprint</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">solution:&quot;</span><span class="p">,</span> <span class="n">prob</span><span class="o">.</span><span class="n">interpret</span><span class="p">(</span><span class="n">result</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">time:&quot;</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">min_eigen_solver_result</span><span class="o">.</span><span class="n">optimizer_time</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">solution:"</span><span class="p">,</span> <span class="n">prob</span><span class="o">.</span><span class="n">interpret</span><span class="p">(</span><span class="n">result</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">time:"</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">min_eigen_solver_result</span><span class="o">.</span><span class="n">optimizer_time</span><span class="p">)</span>
 <span class="n">prob</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">pos</span><span class="o">=</span><span class="n">pos</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -694,7 +694,7 @@ status: SUCCESS
 
 solution: [1, 2, 4, 5]
 
-time: 0.27957653999328613
+time: 0.19823384284973145
 </pre></div></div>
 </div>
 <div class="nboutput nblast docutils container">
@@ -753,7 +753,7 @@ Subject to
 <span class="n">meo</span> <span class="o">=</span> <span class="n">MinimumEigenOptimizer</span><span class="p">(</span><span class="n">min_eigen_solver</span><span class="o">=</span><span class="n">NumPyMinimumEigensolver</span><span class="p">())</span>
 <span class="n">result</span> <span class="o">=</span> <span class="n">meo</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">qp</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">prettyprint</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">solution:&quot;</span><span class="p">,</span> <span class="n">prob</span><span class="o">.</span><span class="n">interpret</span><span class="p">(</span><span class="n">result</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">solution:"</span><span class="p">,</span> <span class="n">prob</span><span class="o">.</span><span class="n">interpret</span><span class="p">(</span><span class="n">result</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -779,8 +779,8 @@ solution: [0, 1, 3]
 <span class="p">)</span>
 <span class="n">result</span> <span class="o">=</span> <span class="n">meo</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">qp</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">prettyprint</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">solution:&quot;</span><span class="p">,</span> <span class="n">prob</span><span class="o">.</span><span class="n">interpret</span><span class="p">(</span><span class="n">result</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">time:&quot;</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">min_eigen_solver_result</span><span class="o">.</span><span class="n">optimizer_time</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">solution:"</span><span class="p">,</span> <span class="n">prob</span><span class="o">.</span><span class="n">interpret</span><span class="p">(</span><span class="n">result</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">time:"</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">min_eigen_solver_result</span><span class="o">.</span><span class="n">optimizer_time</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -795,7 +795,7 @@ status: SUCCESS
 
 solution: [0, 1, 3]
 
-time: 0.4461205005645752
+time: 0.3006901741027832
 </pre></div></div>
 </div>
 </section>
@@ -892,7 +892,7 @@ Subject to
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># qubit Hamiltonian and offset</span>
 <span class="n">op</span><span class="p">,</span> <span class="n">offset</span> <span class="o">=</span> <span class="n">qubo</span><span class="o">.</span><span class="n">to_ising</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;num qubits: </span><span class="si">{</span><span class="n">op</span><span class="o">.</span><span class="n">num_qubits</span><span class="si">}</span><span class="s2">, offset: </span><span class="si">{</span><span class="n">offset</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"num qubits: </span><span class="si">{</span><span class="n">op</span><span class="o">.</span><span class="n">num_qubits</span><span class="si">}</span><span class="s2">, offset: </span><span class="si">{</span><span class="n">offset</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">op</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -930,13 +930,13 @@ SparsePauliOp([&#39;IIIIIIIIZ&#39;, &#39;IIIIIIIZI&#39;, &#39;IIIIIIZII&#39;, &#
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area rendered_html docutils container">
-<h3>Version Information</h3><table><tr><th>Software</th><th>Version</th></tr><tr><td><code>qiskit</code></td><td>2.1.2</td></tr><tr><td><code>qiskit_optimization</code></td><td>0.7.0</td></tr><tr><th colspan='2'>System information</th></tr><tr><td>Python version</td><td>3.9.23</td></tr><tr><td>OS</td><td>Linux</td></tr><tr><td colspan='2'>Wed Aug 20 14:17:35 2025 UTC</td></tr></table></div>
+<h3>Version Information</h3><table><tr><th>Software</th><th>Version</th></tr><tr><td><code>qiskit</code></td><td>2.6.3</td></tr><tr><td><code>qiskit_optimization</code></td><td>0.7.0</td></tr><tr><th colspan='2'>System information</th></tr><tr><td>Python version</td><td>3.10.22</td></tr><tr><td>OS</td><td>Linux</td></tr><tr><td colspan='2'>Thu Dec 10 14:14:54 2026 UTC</td></tr></table></div>
 </div>
 <div class="nboutput nblast docutils container">
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area rendered_html docutils container">
-<div style='width: 100%; background-color:#d5d9e0;padding-left: 10px; padding-bottom: 10px; padding-right: 10px; padding-top: 5px'><h3>This code is a part of a Qiskit project</h3><p>&copy; Copyright IBM 2017, 2025.</p><p>This code is licensed under the Apache License, Version 2.0. You may<br>obtain a copy of this license in the LICENSE.txt file in the root directory<br> of this source tree or at http://www.apache.org/licenses/LICENSE-2.0.<p>Any modifications or derivative works of this code must retain this<br>copyright notice, and modified files need to carry a notice indicating<br>that they have been altered from the originals.</p></div></div>
+<div style='width: 100%; background-color:#d5d9e0;padding-left: 10px; padding-bottom: 10px; padding-right: 10px; padding-top: 5px'><h3>This code is a part of a Qiskit project</h3><p>&copy; Copyright IBM 2017, 2026.</p><p>This code is licensed under the Apache License, Version 2.0. You may<br>obtain a copy of this license in the LICENSE.txt file in the root directory<br> of this source tree or at http://www.apache.org/licenses/LICENSE-2.0.<p>Any modifications or derivative works of this code must retain this<br>copyright notice, and modified files need to carry a notice indicating<br>that they have been altered from the originals.</p></div></div>
 </div>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
@@ -990,7 +990,7 @@ SparsePauliOp([&#39;IIIIIIIIZ&#39;, &#39;IIIIIIIZI&#39;, &#39;IIIIIIZII&#39;, &#
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2018, 2025, Qiskit Optimization Development Team
+                Copyright &#169; 2018, 2026, Qiskit Optimization Development Team
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             

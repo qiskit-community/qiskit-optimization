@@ -453,7 +453,16 @@
           </label>
         </div>
         <article role="main">
-          <br><br><br><section id="from-docplex-mp">
+          <br><br><br><div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Qiskit Optimization is no longer officially supported by IBM</strong>.
+While you may continue to use or extend it under the Apache 2.0 license, please note that
+it is provided as-is and without official support. For a fully supported solution and
+extended mapping features, migrate to the
+<a class="reference external" href="https://github.com/Qiskit/qiskit-addon-opt-mapper">qiskit-addon-opt-mapper</a> library
+(<a class="reference external" href="https://qisk.it/migrate-to-opt-mapper">migration guide</a>).</p>
+</div>
+<section id="from-docplex-mp">
 <h1>from_docplex_mp<a class="headerlink" href="#from-docplex-mp" title="Link to this heading">¶</a></h1>
 <dl class="py function">
 <dt class="sig sig-object py" id="qiskit_optimization.translators.from_docplex_mp">
@@ -469,8 +478,8 @@
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>model</strong> (<em>Model</em>) – The docplex.mp model to be loaded.</p></li>
-<li><p><strong>indicator_big_m</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.13)"><em>float</em></a><em> | </em><em>None</em>) – The big-M value used for the big-M formulation to convert
+<li><p><strong>model</strong> (<a class="reference external" href="https://ibmdecisionoptimization.github.io/docplex-doc/mp/docplex.mp.model.html#docplex.mp.model.Model" title="(in DOcplex.MP: Mathematical Programming Modeling for Python vV2.32)"><em>Model</em></a>) – The docplex.mp model to be loaded.</p></li>
+<li><p><strong>indicator_big_m</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> | </em><em>None</em>) – The big-M value used for the big-M formulation to convert
 indicator constraints into linear constraints.
 If <code class="docutils literal notranslate"><span class="pre">None</span></code>, it is automatically derived from the model.</p></li>
 </ul>
@@ -482,7 +491,7 @@ If <code class="docutils literal notranslate"><span class="pre">None</span></cod
 <dd class="field-odd"><p><a class="reference internal" href="qiskit_optimization.QiskitOptimizationError.html#qiskit_optimization.QiskitOptimizationError" title="qiskit_optimization.QiskitOptimizationError"><strong>QiskitOptimizationError</strong></a> – if the model contains unsupported elements.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="qiskit_optimization.QuadraticProgram.html#qiskit_optimization.QuadraticProgram" title="qiskit_optimization.QuadraticProgram">QuadraticProgram</a></p>
+<dd class="field-even"><p><a class="reference internal" href="qiskit_optimization.QuadraticProgram.html#qiskit_optimization.QuadraticProgram" title="qiskit_optimization.problems.quadratic_program.QuadraticProgram"><em>QuadraticProgram</em></a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -530,7 +539,7 @@ If <code class="docutils literal notranslate"><span class="pre">None</span></cod
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2018, 2025, Qiskit Optimization Development Team
+                Copyright &#169; 2018, 2026, Qiskit Optimization Development Team
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             

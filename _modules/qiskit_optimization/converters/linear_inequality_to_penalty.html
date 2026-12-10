@@ -465,7 +465,7 @@
 <span class="c1"># copyright notice, and modified files need to carry a notice indicating</span>
 <span class="c1"># that they have been altered from the originals.</span>
 
-<span class="sd">&quot;&quot;&quot;Converter to convert a problem with inequality constraints to unconstrained with penalty terms.&quot;&quot;&quot;</span>
+<span class="sd">"""Converter to convert a problem with inequality constraints to unconstrained with penalty terms."""</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
@@ -485,7 +485,7 @@
 <div class="viewcode-block" id="LinearInequalityToPenalty">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.converters.LinearInequalityToPenalty.html#qiskit_optimization.converters.LinearInequalityToPenalty">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">LinearInequalityToPenalty</span><span class="p">(</span><span class="n">QuadraticProgramConverter</span><span class="p">):</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Convert linear inequality constraints to penalty terms of the objective function.</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Convert linear inequality constraints to penalty terms of the objective function.</span>
 
 <span class="sd">    There are some linear constraints which do not require slack variables to</span>
 <span class="sd">    construct penalty terms [1]. This class supports the following inequality constraints.</span>
@@ -511,15 +511,15 @@
 <span class="sd">             A Tutorial on Formulating and Using QUBO Models,</span>
 <span class="sd">             `arXiv:1811.11538 &lt;https://arxiv.org/abs/1811.11538&gt;`_.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">penalty</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Args:</span>
 <span class="sd">            penalty: Penalty factor to scale equality constraints that are added to objective.</span>
 <span class="sd">                     If None is passed, a penalty factor will be automatically calculated on</span>
 <span class="sd">                     every conversion.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_src_num_vars</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_dst</span><span class="p">:</span> <span class="n">QuadraticProgram</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
@@ -529,7 +529,7 @@
 <div class="viewcode-block" id="LinearInequalityToPenalty.convert">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.converters.LinearInequalityToPenalty.html#qiskit_optimization.converters.LinearInequalityToPenalty.convert">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">convert</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">problem</span><span class="p">:</span> <span class="n">QuadraticProgram</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuadraticProgram</span><span class="p">:</span>
-<span class="w">        </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Convert inequality constraints into penalty terms of the objective function.</span>
+<span class="w">        </span><span class="sa">r</span><span class="sd">"""Convert inequality constraints into penalty terms of the objective function.</span>
 
 <span class="sd">        This methods converts the following patterns where x, y, and :math:`x_i` are binary variables</span>
 <span class="sd">        and P is a penalty factor.</span>
@@ -552,7 +552,7 @@
 
 <span class="sd">        Raises:</span>
 <span class="sd">            QiskitOptimizationError: If an unsupported-type variable exists.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="c1"># create empty QuadraticProgram model</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_src_num_vars</span> <span class="o">=</span> <span class="n">problem</span><span class="o">.</span><span class="n">get_num_vars</span><span class="p">()</span>
@@ -573,7 +573,7 @@
             <span class="k">elif</span> <span class="n">x</span><span class="o">.</span><span class="n">vartype</span> <span class="o">==</span> <span class="n">Variable</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">INTEGER</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_dst</span><span class="o">.</span><span class="n">integer_var</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">lowerbound</span><span class="p">,</span> <span class="n">x</span><span class="o">.</span><span class="n">upperbound</span><span class="p">,</span> <span class="n">x</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unsupported vartype: </span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">vartype</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported vartype: </span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">vartype</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="c1"># get original objective terms</span>
         <span class="n">offset</span> <span class="o">=</span> <span class="n">problem</span><span class="o">.</span><span class="n">objective</span><span class="o">.</span><span class="n">constant</span>
@@ -645,7 +645,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">_conversion_table</span><span class="p">(</span>
         <span class="n">constraint</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Construct conversion matrix for special constraint.</span>
+<span class="w">        </span><span class="sd">"""Construct conversion matrix for special constraint.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            Return conversion table which is used to construct</span>
@@ -653,7 +653,7 @@
 
 <span class="sd">        Raises:</span>
 <span class="sd">            QiskitOptimizationError: if the constraint is invalid.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="n">vars_dict</span> <span class="o">=</span> <span class="n">constraint</span><span class="o">.</span><span class="n">linear</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span>
         <span class="n">coeffs</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">vars_dict</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
@@ -681,7 +681,7 @@
         <span class="k">elif</span> <span class="n">rhs</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">num_vars</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;Internal error: invalid number of variables </span><span class="si">{</span><span class="n">num_vars</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">constraint</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span>
+                    <span class="sa">f</span><span class="s2">"Internal error: invalid number of variables </span><span class="si">{</span><span class="n">num_vars</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">constraint</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span>
                 <span class="p">)</span>
             <span class="n">quadratic</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]])</span>
             <span class="k">if</span> <span class="n">sense</span> <span class="o">==</span> <span class="n">ConstraintSense</span><span class="o">.</span><span class="n">GE</span><span class="p">:</span>
@@ -697,18 +697,18 @@
                 <span class="k">else</span><span class="p">:</span>
                     <span class="n">linear</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Internal error: invalid constraint </span><span class="si">{</span><span class="n">constraint</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Internal error: invalid constraint </span><span class="si">{</span><span class="n">constraint</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="n">offset</span><span class="p">,</span> <span class="n">linear</span><span class="p">,</span> <span class="n">quadratic</span><span class="p">,</span> <span class="n">varmap</span>
 
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_is_matched_constraint</span><span class="p">(</span><span class="n">problem</span><span class="p">,</span> <span class="n">constraint</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Determine if constraint is special or not.</span>
+<span class="w">        </span><span class="sd">"""Determine if constraint is special or not.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            True: when constraint is special</span>
 <span class="sd">            False: when constraint is not special</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="n">params</span> <span class="o">=</span> <span class="n">constraint</span><span class="o">.</span><span class="n">linear</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span>
         <span class="n">num_vars</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
@@ -739,14 +739,14 @@
 
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_auto_define_penalty</span><span class="p">(</span><span class="n">problem</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Automatically define the penalty coefficient.</span>
+<span class="w">        </span><span class="sd">"""Automatically define the penalty coefficient.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            Return the minimum valid penalty factor calculated</span>
 <span class="sd">            from the upper bound and the lower bound of the objective function.</span>
 <span class="sd">            If a constraint has a float coefficient,</span>
 <span class="sd">            return the default value for the penalty factor.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="n">default_penalty</span> <span class="o">=</span> <span class="mf">1e5</span>
 
@@ -758,10 +758,10 @@
             <span class="n">terms</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">constraint</span><span class="o">.</span><span class="n">linear</span><span class="o">.</span><span class="n">to_array</span><span class="p">()</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
         <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">term</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">term</span><span class="o">.</span><span class="n">is_integer</span><span class="p">()</span> <span class="k">for</span> <span class="n">term</span> <span class="ow">in</span> <span class="n">terms</span><span class="p">):</span>
             <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-                <span class="s2">&quot;Warning: Using </span><span class="si">%f</span><span class="s2"> for the penalty coefficient because &quot;</span>
-                <span class="s2">&quot;a float coefficient exists in constraints. </span><span class="se">\n</span><span class="s2">&quot;</span>
-                <span class="s2">&quot;The value could be too small. &quot;</span>
-                <span class="s2">&quot;If so, set the penalty coefficient manually.&quot;</span><span class="p">,</span>
+                <span class="s2">"Warning: Using </span><span class="si">%f</span><span class="s2"> for the penalty coefficient because "</span>
+                <span class="s2">"a float coefficient exists in constraints. </span><span class="se">\n</span><span class="s2">"</span>
+                <span class="s2">"The value could be too small. "</span>
+                <span class="s2">"If so, set the penalty coefficient manually."</span><span class="p">,</span>
                 <span class="n">default_penalty</span><span class="p">,</span>
             <span class="p">)</span>
             <span class="k">return</span> <span class="n">default_penalty</span>
@@ -773,7 +773,7 @@
 <div class="viewcode-block" id="LinearInequalityToPenalty.interpret">
 <a class="viewcode-back" href="../../../stubs/qiskit_optimization.converters.LinearInequalityToPenalty.html#qiskit_optimization.converters.LinearInequalityToPenalty.interpret">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">interpret</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Convert the result of the converted problem back to that of the original problem</span>
+<span class="w">        </span><span class="sd">"""Convert the result of the converted problem back to that of the original problem</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            x: The result of the converted problem or the given result in case of FAILURE.</span>
@@ -784,35 +784,35 @@
 <span class="sd">        Raises:</span>
 <span class="sd">            QiskitOptimizationError: if the number of variables in the result differs from</span>
 <span class="sd">                                     that of the original problem.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_src_num_vars</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">QiskitOptimizationError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;The number of variables in the passed result (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="si">}</span><span class="s2">) differs from &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;that of the original problem (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_src_num_vars</span><span class="si">}</span><span class="s2">).&quot;</span>
+                <span class="sa">f</span><span class="s2">"The number of variables in the passed result (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="si">}</span><span class="s2">) differs from "</span>
+                <span class="sa">f</span><span class="s2">"that of the original problem (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_src_num_vars</span><span class="si">}</span><span class="s2">)."</span>
             <span class="p">)</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">x</span><span class="p">)</span></div>
 
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">penalty</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the penalty factor used in conversion.</span>
+<span class="w">        </span><span class="sd">"""Returns the penalty factor used in conversion.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            The penalty factor used in conversion.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_penalty</span>
 
     <span class="nd">@penalty</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">penalty</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">penalty</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Set a new penalty factor.</span>
+<span class="w">        </span><span class="sd">"""Set a new penalty factor.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            penalty: The new penalty factor.</span>
 <span class="sd">                     If None is passed, a penalty factor will be automatically calculated</span>
 <span class="sd">                     on every conversion.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_penalty</span> <span class="o">=</span> <span class="n">penalty</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_should_define_penalty</span> <span class="o">=</span> <span class="n">penalty</span> <span class="ow">is</span> <span class="kc">None</span></div>
@@ -841,7 +841,7 @@
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2018, 2025, Qiskit Optimization Development Team
+                Copyright &#169; 2018, 2026, Qiskit Optimization Development Team
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             
