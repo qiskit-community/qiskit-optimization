@@ -53,6 +53,14 @@ rst_prolog = """
 
     <br><br><br>
 
+.. warning::
+    **Qiskit Optimization is no longer officially supported by IBM**.
+    While you may continue to use or extend it under the Apache 2.0 license, please note that
+    it is provided as-is and without official support. For a fully supported solution and
+    extended mapping features, migrate to the
+    `qiskit-addon-opt-mapper <https://github.com/Qiskit/qiskit-addon-opt-mapper>`__ library
+    (`migration guide <https://qisk.it/migrate-to-opt-mapper>`__).
+
 .. |version| replace:: {0}
 """.format(
     release
@@ -64,6 +72,14 @@ nbsphinx_prolog = """
 
     .. role:: raw-html(raw)
         :format: html
+
+    .. warning::
+        **Qiskit Optimization is no longer officially supported by IBM**.
+        While you may continue to use or extend it under the Apache 2.0 license, please note that
+        it is provided as-is and without official support. For a fully supported solution and
+        extended mapping features, migrate to the
+        `qiskit-addon-opt-mapper <https://github.com/Qiskit/qiskit-addon-opt-mapper>`__ library
+        (`migration guide <https://qisk.it/migrate-to-opt-mapper>`__).
 
     .. note::
         This page was generated from `docs/{{ docname }}`__.
